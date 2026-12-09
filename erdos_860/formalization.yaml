@@ -2,9 +2,8 @@
 version: v0.4
 project:
   name: 'Erdos Problem 860: Erdos-Selfridge Lower Bound h(n) > (3 - o(1))n'
-  description: 'Lean 4 formalization of the Erdos-Selfridge lower bound toward Erdos
-    Problem 860: limsup h(n)/n >= 3, i.e. for all eps > 0 there exist infinitely many
-    n with (3 - eps)*n <= h(n).'
+  description: 'Lean 4 formalization of the Erdos-Selfridge lower bound toward Erdos Problem 860: limsup
+    h(n)/n >= 3, i.e. for all eps > 0 there exist infinitely many n with (3 - eps)*n <= h(n).'
   authors:
   - znhjsnb
   license: Apache-2.0
@@ -29,8 +28,8 @@ related_formalizations:
   relationship: builds-on
   note: Formalizes Erdos860.erdos_860.variants.erdos_selfridge_lower from FormalConjectures/ErdosProblems/860.lean.
 status:
-  scope: Proves Erdos860.erdos_860.variants.erdos_selfridge_lower in full without
-    sorry or nonstandard axioms.
+  scope: Proves Erdos860.erdos_860.variants.erdos_selfridge_lower in full without sorry or nonstandard
+    axioms.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -41,20 +40,38 @@ automation:
   methods:
   - method: agent
     models:
-    - automated proof generation pipeline
-    framework: Lean 4 + Mathlib
-    tool_setup: Generated in an automated Lean 4 proof pipeline and verified against
-      the target statement using only standard Lean axioms.
-  notes: Prepared for Palomar mechanical verification with lake comparator and human
-    editorial review.
+    - gpt-6.2-astra
+    framework: OpenAI Codex CLI
+    tool_setup: Automated Lean 4 proof synthesis and cleanup pipeline using OpenAI Codex CLI (gpt-6.2-astra)
+      to generate and repair Solution.lean against the frozen FormalConjectures target (FormalConjectures/ErdosProblems/860.lean)
+      over Mathlib, followed by remote Lean v4.33.1 compilation verification and Lake Comparator checking
+      (nanoda + con-ron) allowing only standard axioms (propext, Classical.choice, Quot.sound). Per-problem
+      intermediate attempt transcripts and any unrecorded earlier draft provenance are unavailable.
+    cost:
+      wall_time: unavailable (not tracked per problem)
+      spend_usd: unavailable (subscription usage, not tracked per problem)
+      hardware: local orchestration + cloud Lean v4.33.1 verification
+    prompting_notes: Instructed Codex CLI (gpt-6.2-astra) to prove the frozen Challenge theorem without
+      sorry, exact?, native_decide, or nonstandard axioms; exact per-run prompts are unavailable.
+  notes: Automated proof generation and repair used OpenAI Codex CLI (gpt-6.2-astra), with Lean v4.33.1
+    build checks and Palomar Lake Comparator verification (nanoda + con-ron). Completed human checks prior
+    to submission were limited to maintainer znhjsnb verifying statement alignment against FormalConjectures/ErdosProblems/860.lean,
+    checking that Solution.lean uses no sorry, exact?, native_decide, or custom axioms, and preparing
+    repository metadata. No independent human mathematical peer review or human editorial review has been
+    completed; any upstream google-deepmind/formal-conjectures PR review is only a potential planned step
+    and has not taken place. Palomar editorial review and verification are automated.
 fidelity:
   divergences: None known. Uses the exact theorem signature from FormalConjectures/ErdosProblems/860.lean.
 review:
   status: self-assessed
   reviewers:
   - znhjsnb
-  notes: Checked statement match against FormalConjectures/ErdosProblems/860.lean
-    and verified no sorry, exact?, native_decide, or custom axioms are used in Solution.lean.
+  notes: 'Completed pre-submission checking by maintainer znhjsnb only (self-assessment, not independent
+    human peer review): verified statement signature alignment with FormalConjectures/ErdosProblems/860.lean,
+    checked Solution.lean for zero sorry, exact?, native_decide, or nonstandard axioms, and assembled
+    submission metadata. Any external human review (e.g., future upstream formal-conjectures PR review)
+    is planned/optional and not yet completed. Palomar mechanical verification and editorial review are
+    automated.'
 alignment:
   namespace: Erdos860
   statements:
@@ -63,5 +80,5 @@ alignment:
     module: Challenge
     status: proved
     note: Exact statement match to FormalConjectures/ErdosProblems/860.lean.
-acknowledgements: Lean 4, Mathlib, Thomas Bloom's Erdos Problems database, and the
-  Google DeepMind Formal Conjectures repository.
+acknowledgements: Lean 4, Mathlib, Thomas Bloom's Erdos Problems database, and the Google DeepMind Formal
+  Conjectures repository.

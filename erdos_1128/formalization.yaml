@@ -1,72 +1,87 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
-version: "v0.4"
-
+version: v0.4
 project:
-  name: "Erdos Problem 1128: Explicit Prikry-Mills Counterexample on omega_1"
-  description: >-
-    Lean 4 formalization of the explicit Prikry-Mills 2-colouring on omega_1^3 with no countable monochromatic box: there exists a 2-colouring f on {o : Ordinal // o < omega_1}^3 such that every box A_1 x B_1 x C_1 with #A_1 = #B_1 = #C_1 = aleph_0 contains both colours. The proof chooses countable-to-N injections below each gamma < omega_1 and uses the regularity of omega_1.
+  name: 'Erdos Problem 1128: Explicit Prikry-Mills Counterexample on omega_1'
+  description: 'Lean 4 formalization of the explicit Prikry-Mills 2-colouring on omega_1^3 with no countable
+    monochromatic box: there exists a 2-colouring f on {o : Ordinal // o < omega_1}^3 such that every
+    box A_1 x B_1 x C_1 with #A_1 = #B_1 = #C_1 = aleph_0 contains both colours. The proof chooses countable-to-N
+    injections below each gamma < omega_1 and uses the regularity of omega_1.'
   authors:
-    - "znhjsnb"
-  license: "Apache-2.0"
+  - znhjsnb
+  license: Apache-2.0
   responsible_maintainers:
-    - "znhjsnb"
-
+  - znhjsnb
 classification:
-  arxiv: ["math.LO", "math.CO"]
-  msc2020: ["03E02", "05D10"]
-
+  arxiv:
+  - math.LO
+  - math.CO
+  msc2020:
+  - 03E02
+  - 05D10
 sources:
-  - title: "Erd\u0151s Problem #1128 (Explicit Prikry\u2013Mills variant)"
-    id: "https://www.erdosproblems.com/1128"
-    type: "web post"
-    location: "erdosproblems.com/1128; Prikry and Mills (1978, unpublished)"
-    relationship: "independently-proves"
-    author_endorsement: "not-contacted"
-    note: "Independently proves the explicit omega_1 variant Erdos1128.erdos_1128.variants.prikryMills_explicit."
-
+- title: 'Erdős Problem #1128 (Explicit Prikry–Mills variant)'
+  id: https://www.erdosproblems.com/1128
+  type: web post
+  location: erdosproblems.com/1128; Prikry and Mills (1978, unpublished)
+  relationship: independently-proves
+  author_endorsement: not-contacted
+  note: Independently proves the explicit omega_1 variant Erdos1128.erdos_1128.variants.prikryMills_explicit.
 related_formalizations:
-  - id: "https://github.com/google-deepmind/formal-conjectures"
-    relationship: "builds-on"
-    note: "Formalizes Erdos1128.erdos_1128.variants.prikryMills_explicit from FormalConjectures/ErdosProblems/1128.lean."
-
+- id: https://github.com/google-deepmind/formal-conjectures
+  relationship: builds-on
+  note: Formalizes Erdos1128.erdos_1128.variants.prikryMills_explicit from FormalConjectures/ErdosProblems/1128.lean.
 status:
-  scope: "Proves Erdos1128.erdos_1128.variants.prikryMills_explicit in full without sorry or nonstandard axioms. Other parts and variants of Erd\u0151s Problem 1128 remain outside this package's scope."
+  scope: Proves Erdos1128.erdos_1128.variants.prikryMills_explicit in full without sorry or nonstandard
+    axioms. Other parts and variants of Erdős Problem 1128 remain outside this package's scope.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
-    - "propext"
-    - "Classical.choice"
-    - "Quot.sound"
-
+  - propext
+  - Classical.choice
+  - Quot.sound
 automation:
   methods:
-    - method: "agent"
-      models: ["automated proof generation pipeline"]
-      framework: "Lean 4 + Mathlib"
-      tool_setup: "Generated in an automated Lean 4 proof pipeline and verified against the target statement using only standard Lean axioms."
-      cost:
-        wall_time: "not tracked"
-        spend_usd: "not tracked"
-        hardware: "cloud verification"
-      prompting_notes: "n/a"
-  notes: "Prepared for Palomar mechanical verification with lake comparator (nanoda + con-ron) and human editorial review."
-
+  - method: agent
+    models:
+    - gpt-6.2-astra
+    framework: OpenAI Codex CLI
+    tool_setup: Automated Lean 4 proof synthesis and cleanup pipeline using OpenAI Codex CLI (gpt-6.2-astra)
+      to generate and repair Solution.lean against the frozen FormalConjectures target (FormalConjectures/ErdosProblems/1128.lean)
+      over Mathlib, followed by remote Lean v4.33.1 compilation verification and Lake Comparator checking
+      (nanoda + con-ron) allowing only standard axioms (propext, Classical.choice, Quot.sound). Per-problem
+      intermediate attempt transcripts and any unrecorded earlier draft provenance are unavailable.
+    cost:
+      wall_time: unavailable (not tracked per problem)
+      spend_usd: unavailable (subscription usage, not tracked per problem)
+      hardware: local orchestration + cloud Lean v4.33.1 verification
+    prompting_notes: Instructed Codex CLI (gpt-6.2-astra) to prove the frozen Challenge theorem without
+      sorry, exact?, native_decide, or nonstandard axioms; exact per-run prompts are unavailable.
+  notes: Automated proof generation and repair used OpenAI Codex CLI (gpt-6.2-astra), with Lean v4.33.1
+    build checks and Palomar Lake Comparator verification (nanoda + con-ron). Completed human checks prior
+    to submission were limited to maintainer znhjsnb verifying statement alignment against FormalConjectures/ErdosProblems/1128.lean,
+    checking that Solution.lean uses no sorry, exact?, native_decide, or custom axioms, and preparing
+    repository metadata. No independent human mathematical peer review or human editorial review has been
+    completed; any upstream google-deepmind/formal-conjectures PR review is only a potential planned step
+    and has not taken place. Palomar editorial review and verification are automated.
 fidelity:
-  divergences: "None known. Uses the exact theorem signature from FormalConjectures/ErdosProblems/1128.lean."
-
+  divergences: None known. Uses the exact theorem signature from FormalConjectures/ErdosProblems/1128.lean.
 review:
-  status: "self-assessed"
+  status: self-assessed
   reviewers:
-    - "znhjsnb"
-  notes: "Checked statement match against FormalConjectures/ErdosProblems/1128.lean and verified no sorry, native_decide, or custom axioms are used in Solution.lean."
-
+  - znhjsnb
+  notes: 'Completed pre-submission checking by maintainer znhjsnb only (self-assessment, not independent
+    human peer review): verified statement signature alignment with FormalConjectures/ErdosProblems/1128.lean,
+    checked Solution.lean for zero sorry, exact?, native_decide, or nonstandard axioms, and assembled
+    submission metadata. Any external human review (e.g., future upstream formal-conjectures PR review)
+    is planned/optional and not yet completed. Palomar mechanical verification and editorial review are
+    automated.'
 alignment:
-  namespace: "Erdos1128"
+  namespace: Erdos1128
   statements:
-    - source: "FormalConjectures/ErdosProblems/1128.lean::Erdos1128.erdos_1128.variants.prikryMills_explicit"
-      lean: "Erdos1128.erdos_1128.variants.prikryMills_explicit"
-      module: "Challenge"
-      status: "proved"
-      note: "Exact statement match to FormalConjectures/ErdosProblems/1128.lean."
-
-acknowledgements: "Lean 4, Mathlib, Thomas Bloom's Erdős Problems database, and the Google DeepMind Formal Conjectures repository."
+  - source: FormalConjectures/ErdosProblems/1128.lean::Erdos1128.erdos_1128.variants.prikryMills_explicit
+    lean: Erdos1128.erdos_1128.variants.prikryMills_explicit
+    module: Challenge
+    status: proved
+    note: Exact statement match to FormalConjectures/ErdosProblems/1128.lean.
+acknowledgements: Lean 4, Mathlib, Thomas Bloom's Erdős Problems database, and the Google DeepMind Formal
+  Conjectures repository.

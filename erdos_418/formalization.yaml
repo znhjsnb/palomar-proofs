@@ -1,0 +1,66 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: 'Erdos Problem 418: Browkin-Schinzel Non-Cototients'
+  description: 'Lean 4 formalization of the Browkin-Schinzel theorem for Erdos Problem
+    418: every integer of the form 2^(k+1) * 509203 is a non-cototient (not of the
+    form n - phi(n)).'
+  authors:
+  - znhjsnb
+  license: Apache-2.0
+  responsible_maintainers:
+  - znhjsnb
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11A25
+sources:
+- title: 'Erdos Problem 418: Browkin-Schinzel Non-Cototients'
+  id: https://www.erdosproblems.com/418
+  type: web post
+  location: erdosproblems.com/418; Browkin and Schinzel (1995), pp. 55-58
+  relationship: independently-proves
+  author_endorsement: not-contacted
+  note: Independently proves Erdos418.erdos_418.variants.soln.
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures
+  relationship: builds-on
+  note: Formalizes Erdos418.erdos_418.variants.soln from FormalConjectures/ErdosProblems/418.lean.
+status:
+  scope: Proves Erdos418.erdos_418.variants.soln in full without sorry or nonstandard
+    axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - automated proof generation pipeline
+    framework: Lean 4 + Mathlib
+    tool_setup: Generated in an automated Lean 4 proof pipeline and verified against
+      the target statement using only standard Lean axioms.
+  notes: Prepared for Palomar mechanical verification with lake comparator and human
+    editorial review.
+fidelity:
+  divergences: None known. Uses the exact theorem signature from FormalConjectures/ErdosProblems/418.lean.
+review:
+  status: self-assessed
+  reviewers:
+  - znhjsnb
+  notes: Checked statement match against FormalConjectures/ErdosProblems/418.lean
+    and verified no sorry, exact?, native_decide, or custom axioms are used in Solution.lean.
+alignment:
+  namespace: Erdos418
+  statements:
+  - source: FormalConjectures/ErdosProblems/418.lean::Erdos418.erdos_418.variants.soln
+    lean: Erdos418.erdos_418.variants.soln
+    module: Challenge
+    status: proved
+    note: Exact statement match to FormalConjectures/ErdosProblems/418.lean.
+acknowledgements: Lean 4, Mathlib, Thomas Bloom's Erdos Problems database, and the
+  Google DeepMind Formal Conjectures repository.

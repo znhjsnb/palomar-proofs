@@ -1,0 +1,67 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: 'Erdos Problem 860: Erdos-Selfridge Lower Bound h(n) > (3 - o(1))n'
+  description: 'Lean 4 formalization of the Erdos-Selfridge lower bound toward Erdos
+    Problem 860: limsup h(n)/n >= 3, i.e. for all eps > 0 there exist infinitely many
+    n with (3 - eps)*n <= h(n).'
+  authors:
+  - znhjsnb
+  license: Apache-2.0
+  responsible_maintainers:
+  - znhjsnb
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11A41
+  - 11B75
+sources:
+- title: 'Erdos Problem 860: Erdos-Selfridge Lower Bound h(n) > (3 - o(1))n'
+  id: https://www.erdosproblems.com/860
+  type: web post
+  location: erdosproblems.com/860; Erdos and Pomerance (1980), p. 159
+  relationship: independently-proves
+  author_endorsement: not-contacted
+  note: Independently proves Erdos860.erdos_860.variants.erdos_selfridge_lower.
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures
+  relationship: builds-on
+  note: Formalizes Erdos860.erdos_860.variants.erdos_selfridge_lower from FormalConjectures/ErdosProblems/860.lean.
+status:
+  scope: Proves Erdos860.erdos_860.variants.erdos_selfridge_lower in full without
+    sorry or nonstandard axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - automated proof generation pipeline
+    framework: Lean 4 + Mathlib
+    tool_setup: Generated in an automated Lean 4 proof pipeline and verified against
+      the target statement using only standard Lean axioms.
+  notes: Prepared for Palomar mechanical verification with lake comparator and human
+    editorial review.
+fidelity:
+  divergences: None known. Uses the exact theorem signature from FormalConjectures/ErdosProblems/860.lean.
+review:
+  status: self-assessed
+  reviewers:
+  - znhjsnb
+  notes: Checked statement match against FormalConjectures/ErdosProblems/860.lean
+    and verified no sorry, exact?, native_decide, or custom axioms are used in Solution.lean.
+alignment:
+  namespace: Erdos860
+  statements:
+  - source: FormalConjectures/ErdosProblems/860.lean::Erdos860.erdos_860.variants.erdos_selfridge_lower
+    lean: Erdos860.erdos_860.variants.erdos_selfridge_lower
+    module: Challenge
+    status: proved
+    note: Exact statement match to FormalConjectures/ErdosProblems/860.lean.
+acknowledgements: Lean 4, Mathlib, Thomas Bloom's Erdos Problems database, and the
+  Google DeepMind Formal Conjectures repository.

@@ -1,0 +1,68 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: 'Erdos Problem 579: EHSS Octahedron-Free Linear Independent Set (delta > 1/8)'
+  description: 'Lean 4 formalization of the Erdos-Hajnal-Sos-Szemeredi (1983) Ramsey-Turan
+    theorem: every octahedron-free (K_{2,2,2}-free) graph on n vertices with at least
+    delta*n^2 edges (delta > 1/8) has an independent set of size at least c*n.'
+  authors:
+  - znhjsnb
+  license: Apache-2.0
+  responsible_maintainers:
+  - znhjsnb
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05C35
+  - 05C55
+sources:
+- title: 'Erdos Problem 579: EHSS Octahedron-Free Linear Independent Set (delta >
+    1/8)'
+  id: https://www.erdosproblems.com/579
+  type: web post
+  location: erdosproblems.com/579; Erdos, Hajnal, Sos, and Szemeredi (1983), pp. 69-81
+  relationship: independently-proves
+  author_endorsement: not-contacted
+  note: Independently proves Erdos579.erdos_579.variants.ehss_large_delta.
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures
+  relationship: builds-on
+  note: Formalizes Erdos579.erdos_579.variants.ehss_large_delta from FormalConjectures/ErdosProblems/579.lean.
+status:
+  scope: Proves Erdos579.erdos_579.variants.ehss_large_delta in full without sorry
+    or nonstandard axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - automated proof generation pipeline
+    framework: Lean 4 + Mathlib
+    tool_setup: Generated in an automated Lean 4 proof pipeline and verified against
+      the target statement using only standard Lean axioms.
+  notes: Prepared for Palomar mechanical verification with lake comparator and human
+    editorial review.
+fidelity:
+  divergences: None known. Uses the exact theorem signature from FormalConjectures/ErdosProblems/579.lean.
+review:
+  status: self-assessed
+  reviewers:
+  - znhjsnb
+  notes: Checked statement match against FormalConjectures/ErdosProblems/579.lean
+    and verified no sorry, exact?, native_decide, or custom axioms are used in Solution.lean.
+alignment:
+  namespace: Erdos579
+  statements:
+  - source: FormalConjectures/ErdosProblems/579.lean::Erdos579.erdos_579.variants.ehss_large_delta
+    lean: Erdos579.erdos_579.variants.ehss_large_delta
+    module: Challenge
+    status: proved
+    note: Exact statement match to FormalConjectures/ErdosProblems/579.lean.
+acknowledgements: Lean 4, Mathlib, Thomas Bloom's Erdos Problems database, and the
+  Google DeepMind Formal Conjectures repository.

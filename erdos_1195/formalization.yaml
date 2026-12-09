@@ -1,0 +1,68 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: 'Erdos Problem 1195: Infinite-Measure Integer-Ratio-Free Set'
+  description: 'Lean 4 formalization of the Haight-Szemeredi theorem for Erdos Problem
+    1195: there exists a measurable subset S of (0, infinity) of infinite Lebesgue
+    measure containing no distinct x, y with integer ratio x/y.'
+  authors:
+  - znhjsnb
+  license: Apache-2.0
+  responsible_maintainers:
+  - znhjsnb
+classification:
+  arxiv:
+  - math.NT
+  - math.CA
+  msc2020:
+  - 11K55
+  - 28A75
+sources:
+- title: 'Erdos Problem 1195: Infinite-Measure Integer-Ratio-Free Set'
+  id: https://www.erdosproblems.com/1195
+  type: web post
+  location: erdosproblems.com/1195; Haight (1970), Szemeredi (1971)
+  relationship: independently-proves
+  author_endorsement: not-contacted
+  note: Independently proves Erdos1195.erdos_1195.variants.exists_set.
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures
+  relationship: builds-on
+  note: Formalizes Erdos1195.erdos_1195.variants.exists_set from FormalConjectures/ErdosProblems/1195.lean.
+status:
+  scope: Proves Erdos1195.erdos_1195.variants.exists_set in full without sorry or
+    nonstandard axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - automated proof generation pipeline
+    framework: Lean 4 + Mathlib
+    tool_setup: Generated in an automated Lean 4 proof pipeline and verified against
+      the target statement using only standard Lean axioms.
+  notes: Prepared for Palomar mechanical verification with lake comparator and human
+    editorial review.
+fidelity:
+  divergences: None known. Uses the exact theorem signature from FormalConjectures/ErdosProblems/1195.lean.
+review:
+  status: self-assessed
+  reviewers:
+  - znhjsnb
+  notes: Checked statement match against FormalConjectures/ErdosProblems/1195.lean
+    and verified no sorry, exact?, native_decide, or custom axioms are used in Solution.lean.
+alignment:
+  namespace: Erdos1195
+  statements:
+  - source: FormalConjectures/ErdosProblems/1195.lean::Erdos1195.erdos_1195.variants.exists_set
+    lean: Erdos1195.erdos_1195.variants.exists_set
+    module: Challenge
+    status: proved
+    note: Exact statement match to FormalConjectures/ErdosProblems/1195.lean.
+acknowledgements: Lean 4, Mathlib, Thomas Bloom's Erdos Problems database, and the
+  Google DeepMind Formal Conjectures repository.

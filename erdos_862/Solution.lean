@@ -193,7 +193,7 @@ theorem erdos_862.variants.lower_bound (ε : ℝ) (hε : 0 < ε) :
     have h₀ : z i 0 ∈ F s := by
       rw [he]
       exact hFS u ⟨i, him, 0, Nat.zero_le _, Or.inr (by simp [bit, hu]), rfl⟩
-    have H := (sidon (F s : Set ℕ)).1 (hF s).2.isSidon
+    have H := (sidon (F s : Set ℕ)).1 (hF s).2.2.1
       _ (hz 0 (by decide)) _ h₁ _ (hz 1 le_rfl) _ h₀ (by dsimp [z]; omega)
     have := htpos i hi₁
     simp only [z, ht₀] at H

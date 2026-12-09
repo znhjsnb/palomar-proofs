@@ -1,0 +1,68 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: 'Erdos Problem 214: EGMRSS Bounds 3 <= k <= 10^12'
+  description: Lean 4 formalization of the Erdos-Graham-Montgomery-Rothschild-Spencer-Straus
+    bounds 3 <= k <= 10^12 on the maximum number of points guaranteed a congruent
+    red copy in every unit-distance-avoiding subset of R^2.
+  authors:
+  - znhjsnb
+  license: Apache-2.0
+  responsible_maintainers:
+  - znhjsnb
+classification:
+  arxiv:
+  - math.CO
+  - math.MG
+  msc2020:
+  - 05D10
+  - 52C10
+sources:
+- title: 'Erdos Problem 214: EGMRSS Bounds 3 <= k <= 10^12'
+  id: https://www.erdosproblems.com/214
+  type: web post
+  location: erdosproblems.com/214; EGMRSS (1975), pp. 529-557
+  relationship: independently-proves
+  author_endorsement: not-contacted
+  note: Independently proves Erdos214.erdos_214.variants.egmrss.
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures
+  relationship: builds-on
+  note: Formalizes Erdos214.erdos_214.variants.egmrss from FormalConjectures/ErdosProblems/214.lean.
+status:
+  scope: Proves Erdos214.erdos_214.variants.egmrss in full without sorry or nonstandard
+    axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - automated proof generation pipeline
+    framework: Lean 4 + Mathlib
+    tool_setup: Generated in an automated Lean 4 proof pipeline and verified against
+      the target statement using only standard Lean axioms.
+  notes: Prepared for Palomar mechanical verification with lake comparator and human
+    editorial review.
+fidelity:
+  divergences: None known. Uses the exact theorem signature from FormalConjectures/ErdosProblems/214.lean.
+review:
+  status: self-assessed
+  reviewers:
+  - znhjsnb
+  notes: Checked statement match against FormalConjectures/ErdosProblems/214.lean
+    and verified no sorry, exact?, native_decide, or custom axioms are used in Solution.lean.
+alignment:
+  namespace: Erdos214
+  statements:
+  - source: FormalConjectures/ErdosProblems/214.lean::Erdos214.erdos_214.variants.egmrss
+    lean: Erdos214.erdos_214.variants.egmrss
+    module: Challenge
+    status: proved
+    note: Exact statement match to FormalConjectures/ErdosProblems/214.lean.
+acknowledgements: Lean 4, Mathlib, Thomas Bloom's Erdos Problems database, and the
+  Google DeepMind Formal Conjectures repository.

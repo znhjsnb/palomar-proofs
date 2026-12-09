@@ -1,0 +1,67 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: 'Erdos Problem 126: Erdos-Turan Bounds log n << f(n) << n / log n'
+  description: Lean 4 formalization of the Erdos-Turan (1934) asymptotic bounds log
+    n << f(n) << n / log n for the minimum number of prime factors of prod_{a != b
+    in A} (a + b) over n-element sets A.
+  authors:
+  - znhjsnb
+  license: Apache-2.0
+  responsible_maintainers:
+  - znhjsnb
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11N25
+  - 11B75
+sources:
+- title: 'Erdos Problem 126: Erdos-Turan Bounds log n << f(n) << n / log n'
+  id: https://www.erdosproblems.com/126
+  type: web post
+  location: erdosproblems.com/126; Erdos and Turan (1934), pp. 608-611
+  relationship: independently-proves
+  author_endorsement: not-contacted
+  note: Independently proves Erdos126.erdos_126.variants.IsBigO.
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures
+  relationship: builds-on
+  note: Formalizes Erdos126.erdos_126.variants.IsBigO from FormalConjectures/ErdosProblems/126.lean.
+status:
+  scope: Proves Erdos126.erdos_126.variants.IsBigO in full without sorry or nonstandard
+    axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - automated proof generation pipeline
+    framework: Lean 4 + Mathlib
+    tool_setup: Generated in an automated Lean 4 proof pipeline and verified against
+      the target statement using only standard Lean axioms.
+  notes: Prepared for Palomar mechanical verification with lake comparator and human
+    editorial review.
+fidelity:
+  divergences: None known. Uses the exact theorem signature from FormalConjectures/ErdosProblems/126.lean.
+review:
+  status: self-assessed
+  reviewers:
+  - znhjsnb
+  notes: Checked statement match against FormalConjectures/ErdosProblems/126.lean
+    and verified no sorry, exact?, native_decide, or custom axioms are used in Solution.lean.
+alignment:
+  namespace: Erdos126
+  statements:
+  - source: FormalConjectures/ErdosProblems/126.lean::Erdos126.erdos_126.variants.IsBigO
+    lean: Erdos126.erdos_126.variants.IsBigO
+    module: Challenge
+    status: proved
+    note: Exact statement match to FormalConjectures/ErdosProblems/126.lean.
+acknowledgements: Lean 4, Mathlib, Thomas Bloom's Erdos Problems database, and the
+  Google DeepMind Formal Conjectures repository.

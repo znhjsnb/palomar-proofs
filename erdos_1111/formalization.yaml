@@ -1,0 +1,67 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: 'Erdos Problem 1111: El-Zahar-Erdos d(3,3) <= 8'
+  description: 'Lean 4 formalization of the El-Zahar-Erdos theorem d(3,3) <= 8: every
+    finite triangle-free graph with chromatic number at least 8 contains two anticomplete
+    induced subgraphs each of chromatic number at least 3.'
+  authors:
+  - znhjsnb
+  license: Apache-2.0
+  responsible_maintainers:
+  - znhjsnb
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05C15
+  - 05C35
+sources:
+- title: 'Erdos Problem 1111: El-Zahar-Erdos d(3,3) <= 8'
+  id: https://www.erdosproblems.com/1111
+  type: web post
+  location: erdosproblems.com/1111; El-Zahar and Erdos (1985), pp. 295-300
+  relationship: independently-proves
+  author_endorsement: not-contacted
+  note: Independently proves Erdos1111.erdos_1111.variants.three_three.
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures
+  relationship: builds-on
+  note: Formalizes Erdos1111.erdos_1111.variants.three_three from FormalConjectures/ErdosProblems/1111.lean.
+status:
+  scope: Proves Erdos1111.erdos_1111.variants.three_three in full without sorry or
+    nonstandard axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - automated proof generation pipeline
+    framework: Lean 4 + Mathlib
+    tool_setup: Generated in an automated Lean 4 proof pipeline and verified against
+      the target statement using only standard Lean axioms.
+  notes: Prepared for Palomar mechanical verification with lake comparator and human
+    editorial review.
+fidelity:
+  divergences: None known. Uses the exact theorem signature from FormalConjectures/ErdosProblems/1111.lean.
+review:
+  status: self-assessed
+  reviewers:
+  - znhjsnb
+  notes: Checked statement match against FormalConjectures/ErdosProblems/1111.lean
+    and verified no sorry, exact?, native_decide, or custom axioms are used in Solution.lean.
+alignment:
+  namespace: Erdos1111
+  statements:
+  - source: FormalConjectures/ErdosProblems/1111.lean::Erdos1111.erdos_1111.variants.three_three
+    lean: Erdos1111.erdos_1111.variants.three_three
+    module: Challenge
+    status: proved
+    note: Exact statement match to FormalConjectures/ErdosProblems/1111.lean.
+acknowledgements: Lean 4, Mathlib, Thomas Bloom's Erdos Problems database, and the
+  Google DeepMind Formal Conjectures repository.

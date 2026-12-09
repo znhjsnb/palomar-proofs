@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos860.erdos_860.variants.erdos_selfridge_lower"
+  ],
+  "definition_names": [
+    "Erdos860.HasPrimeMultiples",
+    "Erdos860.h"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "EulerBrick.cuboid_perfect_euler_brick"
+  ],
+  "definition_names": [
+    "EulerBrick.IsEulerBrick",
+    "EulerBrick.IsPerfectCuboid",
+    "EulerBrick.CuboidOneFor",
+    "EulerBrick.CuboidOne",
+    "EulerBrick.CuboidTwoFor",
+    "EulerBrick.CuboidTwo",
+    "EulerBrick.CuboidThreeFor",
+    "EulerBrick.CuboidThree"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos808.erdos_808.variants.positive"
+  ],
+  "definition_names": [
+    "Erdos808.edgeValues",
+    "Erdos808.edgeSums",
+    "Erdos808.edgeProducts"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

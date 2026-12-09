@@ -1,0 +1,72 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdos Problem 214: Juhasz 12-Point Euclidean Ramsey Counterexample"
+  description: >-
+    Lean 4 formalization of Juhász's upper bound k <= 11 for Erdős Problem 214: there exist a unit-distance-avoiding blue set S subset R^2 and a 12-point planar configuration K whose complement S^c contains no congruent copy of K (that is, ¬ HasRedCopies 12).
+  authors:
+    - "znhjsnb"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "znhjsnb"
+
+classification:
+  arxiv: ["math.CO", "math.MG"]
+  msc2020: ["52C10", "05D10"]
+
+sources:
+  - title: "Erd\u0151s Problem #214 (Juh\u00e1sz 12-point upper bound)"
+    id: "https://www.erdosproblems.com/214"
+    type: "web post"
+    location: "erdosproblems.com/214; Roz\u00e1lia Juh\u00e1sz (1979), J. Combin. Theory Ser. A, pp. 152-160"
+    relationship: "independently-proves"
+    author_endorsement: "not-contacted"
+    note: "Independently proves Erdos214.erdos_214.variants.juhasz_twelve_points."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures"
+    relationship: "builds-on"
+    note: "Formalizes Erdos214.erdos_214.variants.juhasz_twelve_points from FormalConjectures/ErdosProblems/214.lean."
+
+status:
+  scope: "Proves Erdos214.erdos_214.variants.juhasz_twelve_points in full without sorry or nonstandard axioms. Other parts and tighter bounds for Erd\u0151s Problem 214 remain outside scope."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["automated proof generation pipeline"]
+      framework: "Lean 4 + Mathlib"
+      tool_setup: "Generated in an automated Lean 4 proof pipeline and verified against the target statement using only standard Lean axioms."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "cloud verification"
+      prompting_notes: "n/a"
+  notes: "Prepared for Palomar mechanical verification with lake comparator (nanoda + con-ron) and human editorial review."
+
+fidelity:
+  divergences: "None known. Uses the exact theorem signature from FormalConjectures/ErdosProblems/214.lean, with the \u211d\u00b2 notation scoped under EuclideanGeometry copied verbatim from FormalConjecturesForMathlib/Geometry/2d.lean."
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "znhjsnb"
+  notes: "Checked statement match against FormalConjectures/ErdosProblems/214.lean and verified no sorry, native_decide, or custom axioms are used in Solution.lean."
+
+alignment:
+  namespace: "Erdos214"
+  statements:
+    - source: "FormalConjectures/ErdosProblems/214.lean::Erdos214.erdos_214.variants.juhasz_twelve_points"
+      lean: "Erdos214.erdos_214.variants.juhasz_twelve_points"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact statement match to FormalConjectures/ErdosProblems/214.lean."
+
+acknowledgements: "Lean 4, Mathlib, Thomas Bloom's Erdős Problems database, and the Google DeepMind Formal Conjectures repository."

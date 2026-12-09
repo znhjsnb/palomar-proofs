@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos1047.erdos_1047.variants.goodman_simple_roots"
+  ],
+  "definition_names": [
+    "Erdos1047.sublevelSet",
+    "Erdos1047.componentsIn"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

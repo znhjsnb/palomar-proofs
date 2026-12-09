@@ -6,13 +6,90 @@ on:
   workflow_dispatch:
 
 jobs:
-  preflight-erdos-283:
+  preflight-erdos-1128:
     uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
     with:
       repository: ${{ github.repository }}
       commit: ${{ github.sha }}
       pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
-      request_id: preflight283
+      request_id: preflight1128
       mode: full
       execution_profile: palomar-standard-v1
-      options: '{"project_path":"erdos_283","comparator_config_path":"erdos_283/comparator.json","formalization_metadata_path":"erdos_283/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
+      options: '{"project_path":"erdos_1128","comparator_config_path":"erdos_1128/comparator.json","formalization_metadata_path":"erdos_1128/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
+
+  preflight-erdos-862:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: preflight862
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"erdos_862","comparator_config_path":"erdos_862/comparator.json","formalization_metadata_path":"erdos_862/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
+
+  preflight-euler-brick:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: preflightbrick
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"euler_brick","comparator_config_path":"euler_brick/comparator.json","formalization_metadata_path":"euler_brick/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
+
+  preflight-erdos-1047:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: preflight1047
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"erdos_1047","comparator_config_path":"erdos_1047/comparator.json","formalization_metadata_path":"erdos_1047/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
+
+  preflight-erdos-808:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: preflight808
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"erdos_808","comparator_config_path":"erdos_808/comparator.json","formalization_metadata_path":"erdos_808/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
+
+  preflight-erdos-856:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: preflight856
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"erdos_856","comparator_config_path":"erdos_856/comparator.json","formalization_metadata_path":"erdos_856/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
+
+  preflight-erdos-781:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: preflight781
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"erdos_781","comparator_config_path":"erdos_781/comparator.json","formalization_metadata_path":"erdos_781/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
+
+  preflight-erdos-214:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: preflight214
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"erdos_214","comparator_config_path":"erdos_214/comparator.json","formalization_metadata_path":"erdos_214/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'

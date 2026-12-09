@@ -1,0 +1,72 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdos Problem 781: Brown-Erdos-Freedman Bounds on Monochromatic Descending Waves"
+  description: >-
+    Lean 4 formalization of the Brown-Erdős-Freedman theorem on monochromatic k-term descending waves: for every k >= 1, the 2-colouring threshold f(k) satisfies k^2 - k + 1 <= f(k) <= (k^3 - 4k + 9) / 3.
+  authors:
+    - "znhjsnb"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "znhjsnb"
+
+classification:
+  arxiv: ["math.CO", "math.NT"]
+  msc2020: ["05D10", "11B25"]
+
+sources:
+  - title: "Erd\u0151s Problem #781 (Brown\u2013Erd\u0151s\u2013Freedman bounds)"
+    id: "https://www.erdosproblems.com/781"
+    type: "web post"
+    location: "erdosproblems.com/781; Brown, Erd\u0151s, and Freedman (1990), J. Combin. Theory Ser. A, pp. 81-95"
+    relationship: "independently-proves"
+    author_endorsement: "not-contacted"
+    note: "Independently proves Erdos781.erdos_781.variants.brown_erdos_freedman."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures"
+    relationship: "builds-on"
+    note: "Formalizes Erdos781.erdos_781.variants.brown_erdos_freedman from FormalConjectures/ErdosProblems/781.lean."
+
+status:
+  scope: "Proves Erdos781.erdos_781.variants.brown_erdos_freedman in full without sorry or nonstandard axioms. Alon-Spencer cubic lower-bound asymptotics remain outside scope."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["automated proof generation pipeline"]
+      framework: "Lean 4 + Mathlib"
+      tool_setup: "Generated in an automated Lean 4 proof pipeline and verified against the target statement using only standard Lean axioms."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "cloud verification"
+      prompting_notes: "n/a"
+  notes: "Prepared for Palomar mechanical verification with lake comparator (nanoda + con-ron) and human editorial review."
+
+fidelity:
+  divergences: "None known. Uses the exact theorem signature from FormalConjectures/ErdosProblems/781.lean."
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "znhjsnb"
+  notes: "Checked statement match against FormalConjectures/ErdosProblems/781.lean and verified no sorry, native_decide, or custom axioms are used in Solution.lean."
+
+alignment:
+  namespace: "Erdos781"
+  statements:
+    - source: "FormalConjectures/ErdosProblems/781.lean::Erdos781.erdos_781.variants.brown_erdos_freedman"
+      lean: "Erdos781.erdos_781.variants.brown_erdos_freedman"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact statement match to FormalConjectures/ErdosProblems/781.lean."
+
+acknowledgements: "Lean 4, Mathlib, Thomas Bloom's Erdős Problems database, and the Google DeepMind Formal Conjectures repository."

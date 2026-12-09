@@ -1,0 +1,72 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Nonexistence of a Perfect Euler Brick from the Three Cuboid Conjectures"
+  description: >-
+    Lean 4 formalization of Sharipov's reduction theorem: if all three Cuboid irreducibility conjectures (CuboidOne, CuboidTwo, and CuboidThree) hold, then no perfect Euler brick exists. Any hypothetical perfect cuboid yields explicit polynomial factorizations contradicting the third Cuboid conjecture.
+  authors:
+    - "znhjsnb"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "znhjsnb"
+
+classification:
+  arxiv: ["math.NT", "math.AC"]
+  msc2020: ["11D41", "12E05"]
+
+sources:
+  - title: "Perfect cuboids and irreducible polynomials (Sharipov, 2011)"
+    id: "https://arxiv.org/abs/1108.5348"
+    type: "preprint"
+    location: "arXiv:1108.5348; FormalConjectures/Wikipedia/EulerBrick.lean"
+    relationship: "independently-proves"
+    author_endorsement: "not-contacted"
+    note: "Independently formalizes and proves EulerBrick.cuboid_perfect_euler_brick."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures"
+    relationship: "builds-on"
+    note: "Formalizes EulerBrick.cuboid_perfect_euler_brick from FormalConjectures/Wikipedia/EulerBrick.lean."
+
+status:
+  scope: "Proves EulerBrick.cuboid_perfect_euler_brick conditionally on CuboidOne, CuboidTwo, and CuboidThree without sorry or nonstandard axioms. The open Cuboid conjectures and unconditional existence of a perfect Euler brick remain outside scope."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["automated proof generation pipeline"]
+      framework: "Lean 4 + Mathlib"
+      tool_setup: "Generated in an automated Lean 4 proof pipeline and verified against the target statement using only standard Lean axioms."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "cloud verification"
+      prompting_notes: "n/a"
+  notes: "Prepared for Palomar mechanical verification with lake comparator (nanoda + con-ron) and human editorial review."
+
+fidelity:
+  divergences: "None known. Uses the exact theorem signature and helper definitions from FormalConjectures/Wikipedia/EulerBrick.lean."
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "znhjsnb"
+  notes: "Checked statement match against FormalConjectures/Wikipedia/EulerBrick.lean and verified no sorry, native_decide, or custom axioms are used in Solution.lean."
+
+alignment:
+  namespace: "EulerBrick"
+  statements:
+    - source: "FormalConjectures/Wikipedia/EulerBrick.lean::EulerBrick.cuboid_perfect_euler_brick"
+      lean: "EulerBrick.cuboid_perfect_euler_brick"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact statement match to FormalConjectures/Wikipedia/EulerBrick.lean."
+
+acknowledgements: "Lean 4, Mathlib, Thomas Bloom's Erdős Problems database, and the Google DeepMind Formal Conjectures repository."

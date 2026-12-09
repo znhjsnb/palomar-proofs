@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos856.erdos_856.variants.erdos_upper"
+  ],
+  "definition_names": [
+    "Erdos856.HasEqualLcmTuple",
+    "Erdos856.f"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

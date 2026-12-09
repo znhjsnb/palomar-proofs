@@ -1,0 +1,72 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdos Problem 1047: Goodman Degree-4 Simple-Roots Non-Convex Sublevel Set"
+  description: >-
+    Lean 4 formalization of Goodman's degree-4 simple-roots counterexample to convexity of polynomial sublevel-set components: there exist a monic polynomial f in C[X] of degree 4 with 4 distinct roots and a threshold c > 0 such that {z : |f(z)| <= c} has 4 connected components, at least one of which is not convex.
+  authors:
+    - "znhjsnb"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "znhjsnb"
+
+classification:
+  arxiv: ["math.CV", "math.MG"]
+  msc2020: ["30C10", "52A10"]
+
+sources:
+  - title: "Erd\u0151s Problem #1047 (Goodman simple-roots example)"
+    id: "https://www.erdosproblems.com/1047"
+    type: "web post"
+    location: "erdosproblems.com/1047; A. W. Goodman (1966), Proc. Amer. Math. Soc., pp. 358-361"
+    relationship: "independently-proves"
+    author_endorsement: "not-contacted"
+    note: "Independently proves Erdos1047.erdos_1047.variants.goodman_simple_roots with an explicit degree-4 polynomial."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures"
+    relationship: "builds-on"
+    note: "Formalizes Erdos1047.erdos_1047.variants.goodman_simple_roots from FormalConjectures/ErdosProblems/1047.lean."
+
+status:
+  scope: "Proves Erdos1047.erdos_1047.variants.goodman_simple_roots in full without sorry or nonstandard axioms. Other parts of Erd\u0151s Problem 1047 remain outside scope."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["automated proof generation pipeline"]
+      framework: "Lean 4 + Mathlib"
+      tool_setup: "Generated in an automated Lean 4 proof pipeline and verified against the target statement using only standard Lean axioms."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "cloud verification"
+      prompting_notes: "n/a"
+  notes: "Prepared for Palomar mechanical verification with lake comparator (nanoda + con-ron) and human editorial review."
+
+fidelity:
+  divergences: "None known. Uses the exact theorem signature from FormalConjectures/ErdosProblems/1047.lean."
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "znhjsnb"
+  notes: "Checked statement match against FormalConjectures/ErdosProblems/1047.lean and verified no sorry, native_decide, or custom axioms are used in Solution.lean."
+
+alignment:
+  namespace: "Erdos1047"
+  statements:
+    - source: "FormalConjectures/ErdosProblems/1047.lean::Erdos1047.erdos_1047.variants.goodman_simple_roots"
+      lean: "Erdos1047.erdos_1047.variants.goodman_simple_roots"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact statement match to FormalConjectures/ErdosProblems/1047.lean."
+
+acknowledgements: "Lean 4, Mathlib, Thomas Bloom's Erdős Problems database, and the Google DeepMind Formal Conjectures repository."

@@ -1,0 +1,76 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdos Problem 283: Burr's Multiset Power-Sum Variant"
+  description: >-
+    Lean 4 formalization of Burr's partial result toward Erdős Problem 283:
+    for every k >= 1 and all sufficiently large natural numbers m, there exists
+    a multiset M of positive integers such that sum_{n in M} 1/n = 1 and
+    sum_{n in M} n^k = m. The proof is self-contained over Mathlib via a
+    dyadic/modular growth construction combining multisets of unit fractions.
+  authors:
+    - "znhjsnb"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "znhjsnb"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11D68", "11P05", "11B75"]
+
+sources:
+  - title: "Erdős Problem #283 (Burr's multiset variant)"
+    id: "https://www.erdosproblems.com/283"
+    type: "web post"
+    location: "erdosproblems.com/283; originally Erdős and Graham (1980), p. 32"
+    relationship: "independently-proves"
+    author_endorsement: "not-contacted"
+    note: "Independently proves the formalized statement of Burr's variant for multisets (allowing repeated integers) and p(x) = x^k."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures"
+    relationship: "builds-on"
+    note: "Formalizes Erdos283.erdos_283.variants.burr from FormalConjectures/ErdosProblems/283.lean."
+
+status:
+  scope: "Proves Erdos283.erdos_283.variants.burr in full without sorry or nonstandard axioms. Other parts and variants of Erdős Problem 283 remain outside this package's scope."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["automated proof generation pipeline"]
+      framework: "Lean 4 + Mathlib"
+      tool_setup: "Generated in an automated Lean 4 proof pipeline and verified against the target statement using only standard Lean axioms."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "cloud verification"
+      prompting_notes: "n/a"
+  notes: "Prepared for Palomar mechanical verification with lake comparator (nanoda + con-ron) and human editorial review."
+
+fidelity:
+  divergences: "None known. Uses the exact theorem signature from FormalConjectures/ErdosProblems/283.lean."
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "znhjsnb"
+  notes: "Checked statement match against FormalConjectures/ErdosProblems/283.lean and verified no sorry, native_decide, or custom axioms are used in Solution.lean."
+
+alignment:
+  namespace: "Erdos283"
+  statements:
+    - source: "FormalConjectures/ErdosProblems/283.lean::Erdos283.erdos_283.variants.burr"
+      lean: "Erdos283.erdos_283.variants.burr"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact statement match to FormalConjectures/ErdosProblems/283.lean."
+
+acknowledgements: "Lean 4, Mathlib, Thomas Bloom's Erdős Problems database, and the Google DeepMind Formal Conjectures repository."

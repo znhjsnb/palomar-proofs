@@ -1,0 +1,18 @@
+name: Palomar Preflight
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  preflight-erdos-283:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: preflight283
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"erdos_283","comparator_config_path":"erdos_283/comparator.json","formalization_metadata_path":"erdos_283/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'

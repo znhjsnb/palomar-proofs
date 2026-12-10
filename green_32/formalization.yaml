@@ -1,10 +1,11 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 version: v0.4
 project:
-  name: 'Ben Green Problem 32: Sumset Gap Dilates (Finite Field & SH20 General)'
-  description: 'Lean 4 formalization of two variants of Ben Green''s Open Problem 32: the finite-field
-    coset-hole bound (green_32.variants.finite_field) and the general Schoen-Hewitt-style gap-dilate bound
-    (green_32.variants.sh20_general).'
+  name: 'Ben Green Problem 32: Shakan Cyclic Gap-Dilate Bound (sh20_general)'
+  description: 'Lean 4 formalization of George Shakan''s cyclic gap-dilate bound (Theorem 1 of Sh20,
+    green_32.variants.sh20_general) associated with Ben Green''s Open Problem 32: for any prime p and
+    subset A of Z/pZ with |A| > 1, there exists a nonzero dilate c * A with a gap of length at least
+    floor(2p / |A| - 2).'
   authors:
   - znhjsnb
   license: Apache-2.0
@@ -20,21 +21,21 @@ classification:
   - 11B75
   - 11N99
 sources:
-- title: 'Ben Green Problem 32: Sumset Gap Dilates (Finite Field & SH20 General)'
+- title: 'Ben Green Problem 32: Shakan Cyclic Gap-Dilate Bound (sh20_general)'
   id: https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf
   type: paper
   location: 'Ben Green Open Problems #32'
   relationship: independently-proves
   author_endorsement: not-contacted
-  note: Independently proves Green32.green_32.variants.finite_field, Green32.green_32.variants.sh20_general.
-    Bundles 2 theorems from FormalConjectures/GreensOpenProblems/32.lean in a single submission.
+  note: Formalizes Green32.green_32.variants.sh20_general (Shakan, SIAM J. Discrete Math. 34.4 (2020),
+    Theorem 1) from FormalConjectures/GreensOpenProblems/32.lean.
 related_formalizations:
 - id: https://github.com/google-deepmind/formal-conjectures
   relationship: builds-on
-  note: Formalizes Green32.green_32.variants.finite_field, Green32.green_32.variants.sh20_general from
+  note: Formalizes Green32.green_32.variants.sh20_general from
     FormalConjectures/GreensOpenProblems/32.lean.
 status:
-  scope: Proves Green32.green_32.variants.finite_field, Green32.green_32.variants.sh20_general in full
+  scope: Proves Green32.green_32.variants.sh20_general in full
     without sorry or nonstandard axioms.
   sorry_count: 0
   sorry_in_definitions: 0
@@ -81,11 +82,6 @@ review:
 alignment:
   namespace: Green32
   statements:
-  - source: FormalConjectures/GreensOpenProblems/32.lean::Green32.green_32.variants.finite_field
-    lean: Green32.green_32.variants.finite_field
-    module: Challenge
-    status: proved
-    note: Exact statement match to FormalConjectures/GreensOpenProblems/32.lean.
   - source: FormalConjectures/GreensOpenProblems/32.lean::Green32.green_32.variants.sh20_general
     lean: Green32.green_32.variants.sh20_general
     module: Challenge

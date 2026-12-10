@@ -28,14 +28,7 @@ public import Mathlib
 
 @[expose] public section
 
-open Asymptotics Filter
 open scoped Pointwise
-
-/-- `𝔽 p n` is the vector space `(Z/pZ)^n`. When `p` is prime, this is $\mathbb{F}_p^n$. -/
-abbrev 𝔽 (p n : ℕ) := Fin n → ZMod p
-
-/-- `𝔽₂ n` is the vector space $\mathbb{F}_2^n$. -/
-abbrev 𝔽₂ (n : ℕ) := 𝔽 2 n
 
 namespace Green32
 
@@ -46,36 +39,6 @@ in $A$.
 
 def HasGap {p : ℕ} (A : Finset (ZMod p)) (L : ℕ) : Prop :=
   ∃ x : ZMod p, ∀ (i : ℕ), i < L → x + (i : ZMod p) ∉ A
-
-/--
-The generalized problem: for a prime $p$ and a set $A \subset \mathbb{Z}/p\mathbb{Z}$ of size
-$\lfloor \omega(p) \rfloor$, is there a dilate of $A$ containing a gap of length
-$\lfloor 100p/\omega(p) \rfloor$?
--/
-def HasLargeGapDilate (ω : ℕ → ℝ) : Prop :=
-  ∀ᶠ p in atTop, p.Prime →
-    100 < ω p ∧ ω p < p ∧
-    ∀ A : Finset (ZMod p), A.card = ⌊ω p⌋₊ →
-    ∃ c : (ZMod p)ˣ, HasGap (c • A) ⌊100 * (p : ℝ) / ω p⌋₊
-
-/--
-A set $A$ has a coset hole of size $L$ if there exists a subspace $W$ and a vector $v$ such that
-the affine space $v + W$ has size at least $L$ and is disjoint from $A$.
--/
-def HasCosetHole {n : ℕ} (A : Finset (𝔽₂ n)) (L : ℕ) : Prop :=
-  ∃ W : Submodule (ZMod 2) (𝔽₂ n), ∃ v : 𝔽₂ n,
-    L ≤ Nat.card W ∧ ∀ w : W, v + (w : 𝔽₂ n) ∉ A
-
-/--
-Tom Sanders' finite field variant [Gr24].
-If $N = 2^n$ and $A$ is a subset of size $\lfloor \sqrt{N} \rfloor$, then $A^c$ contains a coset of
-size at least $100\sqrt{N}$ for sufficiently large $n$.
--/
-theorem green_32.variants.finite_field :
-    ∀ᶠ n in atTop,
-      ∀ A : Finset (𝔽₂ n), A.card = ⌊Real.sqrt (2^n : ℝ)⌋₊ →
-      HasCosetHole A ⌊100 * Real.sqrt (2^n : ℝ)⌋₊ := by
-  sorry
 
 /-- [Sh20, Theorem 1] implies a gap of at least $\lfloor 2p/|A| - 2 \rfloor$. -/
 theorem green_32.variants.sh20_general :

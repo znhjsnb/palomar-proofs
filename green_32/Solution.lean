@@ -28,14 +28,7 @@ public import Mathlib
 
 @[expose] public section
 
-open Asymptotics Filter
 open scoped Pointwise
-
-/-- `𝔽 p n` is the vector space `(Z/pZ)^n`. When `p` is prime, this is $\mathbb{F}_p^n$. -/
-abbrev 𝔽 (p n : ℕ) := Fin n → ZMod p
-
-/-- `𝔽₂ n` is the vector space $\mathbb{F}_2^n$. -/
-abbrev 𝔽₂ (n : ℕ) := 𝔽 2 n
 
 namespace Green32
 
@@ -46,40 +39,6 @@ in $A$.
 
 def HasGap {p : ℕ} (A : Finset (ZMod p)) (L : ℕ) : Prop :=
   ∃ x : ZMod p, ∀ (i : ℕ), i < L → x + (i : ZMod p) ∉ A
-
-/-- Any set has a gap of length 0 (vacuously true). -/
-theorem hasGap_zero {p : ℕ} (A : Finset (ZMod p)) :
-    HasGap A 0 := by
-  exact ⟨0, fun _ h => absurd h (by omega)⟩
-
-/-- The empty set has a gap of any length. -/
-theorem hasGap_empty {p : ℕ} (L : ℕ) :
-    HasGap (∅ : Finset (ZMod p)) L := by
-  exact ⟨0, fun _ _ => by simp⟩
-
-/-- The full set in $\mathbb{Z}/p\mathbb{Z}$ has no gap of positive length. -/
-theorem not_hasGap_univ {p : ℕ} [NeZero p] :
-    ¬ HasGap (Finset.univ : Finset (ZMod p)) 1 := by
-  rintro ⟨x, hx⟩
-  have := hx 0 (by omega)
-  simp at this
-
-/-- Concrete: $\{0\}$ in $\mathbb{Z}/5\mathbb{Z}$ has a gap of length 4 starting at 1. -/
-theorem hasGap_concrete :
-    HasGap ({(0 : ZMod 5)} : Finset (ZMod 5)) 4 := by
-  refine ⟨1, fun i hi => ?_⟩
-  interval_cases i <;> decide
-
-/--
-The generalized problem: for a prime $p$ and a set $A \subset \mathbb{Z}/p\mathbb{Z}$ of size
-$\lfloor \omega(p) \rfloor$, is there a dilate of $A$ containing a gap of length
-$\lfloor 100p/\omega(p) \rfloor$?
--/
-def HasLargeGapDilate (ω : ℕ → ℝ) : Prop :=
-  ∀ᶠ p in atTop, p.Prime →
-    100 < ω p ∧ ω p < p ∧
-    ∀ A : Finset (ZMod p), A.card = ⌊ω p⌋₊ →
-    ∃ c : (ZMod p)ˣ, HasGap (c • A) ⌊100 * (p : ℝ) / ω p⌋₊
 
 /-- [Sh20, Theorem 1] implies a gap of at least $\lfloor 2p/|A| - 2 \rfloor$. -/
 theorem green_32.variants.sh20_general :
@@ -284,128 +243,5 @@ theorem green_32.variants.sh20_general :
   have h1 : u * a + v = ((0 - v) + (i : K)) + v := congrArg (· + v) e
   rw [add_right_comm, sub_add_cancel, zero_add] at h1
   exact hg a ha i hi h1
-
-/--
-A set $A$ has a coset hole of size $L$ if there exists a subspace $W$ and a vector $v$ such that
-the affine space $v + W$ has size at least $L$ and is disjoint from $A$.
--/
-def HasCosetHole {n : ℕ} (A : Finset (𝔽₂ n)) (L : ℕ) : Prop :=
-  ∃ W : Submodule (ZMod 2) (𝔽₂ n), ∃ v : 𝔽₂ n,
-    L ≤ Nat.card W ∧ ∀ w : W, v + (w : 𝔽₂ n) ∉ A
-
-/-- The empty set in $\mathbb{F}_2^n$ has a coset hole (using the trivial subspace). -/
-theorem hasCosetHole_empty (n : ℕ) :
-    HasCosetHole (∅ : Finset (𝔽₂ n)) 0 := by
-  exact ⟨⊥, 0, Nat.zero_le _, fun _ => by simp⟩
-
-/--
-Tom Sanders' finite field variant [Gr24].
-If $N = 2^n$ and $A$ is a subset of size $\lfloor \sqrt{N} \rfloor$, then $A^c$ contains a coset of
-size at least $100\sqrt{N}$ for sufficiently large $n$.
--/
-theorem green_32.variants.finite_field :
-    ∀ᶠ n in atTop,
-      ∀ A : Finset (𝔽₂ n), A.card = ⌊Real.sqrt (2^n : ℝ)⌋₊ →
-      HasCosetHole A ⌊100 * Real.sqrt (2^n : ℝ)⌋₊ := by
-  classical
-  filter_upwards [eventually_ge_atTop (2 * 2 ^ 1024 + 20 : ℕ)] with n hn
-  intro A hA
-  obtain ⟨k, m, rfl, hlo, hhi⟩ :
-      ∃ k m : ℕ, n = k + m ∧ k + 18 ≤ m ∧ m ≤ k + 20 :=
-    ⟨n / 2 - 9, n - (n / 2 - 9), by omega, by omega, by omega⟩
-  have hf {x : ℝ} {b : ℕ} (h : x ≤ b) : ⌊x⌋₊ ≤ b := by
-    simpa using Nat.floor_le_floor h
-  have hs : Real.sqrt (2 ^ (k + m) : ℝ) ≤ ((2 ^ (k + 10) : ℕ) : ℝ) := by
-    push_cast
-    rw [← Real.sqrt_sq (show (0 : ℝ) ≤ 2 ^ (k + 10) by positivity)]
-    apply Real.sqrt_le_sqrt
-    rw [← pow_mul]
-    exact pow_le_pow_right₀ (by norm_num) (by omega)
-  let S (y : Fin k → ZMod 2) := A.filter fun x => (fun t : Fin k => x (Fin.castAdd m t)) = y
-  obtain ⟨y, hy⟩ : ∃ y, (S y).card ≤ 1024 := by
-    by_contra! h
-    have hsum : (Finset.univ.sum fun b : Fin k → ZMod 2 => (S b).card) = A.card := by
-      simp only [S, Finset.card_eq_sum_ones, Finset.sum_filter]
-      rw [Finset.sum_comm]
-      simp
-    have hlt : (Finset.univ.sum fun _ : Fin k → ZMod 2 => (1024 : ℕ)) <
-        Finset.univ.sum (fun b : Fin k → ZMod 2 => (S b).card) :=
-      Finset.sum_lt_sum (fun b _ => (h b).le) ⟨0, Finset.mem_univ _, h 0⟩
-    have ha := hf hs
-    rw [← hA, pow_add] at ha
-    apply not_lt_of_ge ha
-    simpa [hsum, Fintype.card_fun, ZMod.card, nsmul_eq_mul] using hlt
-  let col (t : Fin m) (a : S y) : ZMod 2 := a.val (Fin.natAdd k t)
-  obtain ⟨i, j, he, hij⟩ : ∃ i j : Fin m, col i = col j ∧ i ≠ j := by
-    by_contra h
-    have inj : Function.Injective col := fun {a b} hab =>
-      Classical.byContradiction fun hne => h ⟨a, b, hab, hne⟩
-    have hc : m ≤ 2 ^ (S y).card := by
-      simpa [Fintype.card_fun, ZMod.card] using Fintype.card_le_of_injective col inj
-    have hp := pow_le_pow_right₀ (by decide : 1 ≤ (2 : ℕ)) hy
-    omega
-  let W : Submodule (ZMod 2) (𝔽₂ (k + m)) :=
-    { carrier := {w | (∀ t : Fin k, w (Fin.castAdd m t) = 0) ∧
-        w (Fin.natAdd k i) = w (Fin.natAdd k j)}
-      add_mem' := by
-        rintro a b ⟨ha₁, ha₂⟩ ⟨hb₁, hb₂⟩
-        refine ⟨fun t => ?_, ?_⟩
-        · show a (Fin.castAdd m t) + b (Fin.castAdd m t) = 0
-          rw [ha₁ t, hb₁ t, add_zero]
-        · show a (Fin.natAdd k i) + b (Fin.natAdd k i) = a (Fin.natAdd k j) + b (Fin.natAdd k j)
-          rw [ha₂, hb₂]
-      zero_mem' := ⟨fun _ => rfl, rfl⟩
-      smul_mem' := by
-        rintro c a ⟨ha₁, ha₂⟩
-        refine ⟨fun t => ?_, ?_⟩
-        · show c • a (Fin.castAdd m t) = 0
-          rw [ha₁ t, smul_zero]
-        · show c • a (Fin.natAdd k i) = c • a (Fin.natAdd k j)
-          rw [ha₂] }
-  let hi_mem : i ∈ (Finset.univ.erase j : Finset (Fin m)) :=
-    Finset.mem_erase.mpr ⟨hij, Finset.mem_univ i⟩
-  let e : W ≃ (↥(Finset.univ.erase j : Finset (Fin m)) → ZMod 2) :=
-    { toFun := fun w t => w.val (Fin.natAdd k t.val)
-      invFun := fun f =>
-        ⟨fun s => Fin.addCases (fun _ => (0 : ZMod 2))
-            (fun t => if h : t = j then f ⟨i, hi_mem⟩
-              else f ⟨t, Finset.mem_erase.mpr ⟨h, Finset.mem_univ t⟩⟩) s,
-          ⟨fun t => by simp only [Fin.addCases_left],
-           by simp only [Fin.addCases_right, dite_eq_right hij, dite_eq_left True.intro]⟩⟩
-      left_inv := by
-        rintro ⟨w, hw₁, hw₂⟩
-        apply Subtype.ext
-        funext s
-        refine Fin.addCases (fun t => ?_) (fun t => ?_) s
-        · simp only [Fin.addCases_left, hw₁ t]
-        · by_cases h : t = j
-          · subst h
-            simp only [Fin.addCases_right, dite_eq_left True.intro, hw₂]
-          · simp only [Fin.addCases_right, dite_eq_right h]
-      right_inv := by
-        intro f
-        funext ⟨t, ht⟩
-        have hne : t ≠ j := (Finset.mem_erase.mp ht).1
-        simp only [Fin.addCases_right, dite_eq_right hne] }
-  let v : 𝔽₂ (k + m) := fun s => Fin.addCases y (fun t : Fin m => if t = i then 1 else 0) s
-  refine ⟨W, v, ?_, ?_⟩
-  · have hd : k + 17 ≤ m - 1 := by omega
-    rw [Nat.card_congr e, Nat.card_eq_fintype_card, Fintype.card_fun, ZMod.card,
-      Fintype.card_coe, Finset.card_erase_of_mem (Finset.mem_univ j), Finset.card_univ,
-      Fintype.card_fin]
-    refine le_trans ?_ (pow_le_pow_right₀ (by decide : 1 ≤ (2 : ℕ)) hd)
-    apply hf
-    push_cast at hs ⊢
-    norm_num [pow_add] at hs ⊢
-    linarith only [hs, show (0 : ℝ) ≤ 2 ^ k by positivity]
-  · intro w hw
-    have ht : w.val (Fin.natAdd k i) = w.val (Fin.natAdd k j) := w.property.2
-    have hm : v + w.val ∈ S y := by
-      refine Finset.mem_filter.mpr ⟨hw, ?_⟩
-      funext t
-      have hw' : w.val (Fin.castAdd m t) = 0 := w.property.1 t
-      change v (Fin.castAdd m t) + w.val (Fin.castAdd m t) = y t
-      simp [v, hw']
-    simpa [col, v, Pi.add_apply, Ne.symm hij, ht] using congrFun he ⟨v + w.val, hm⟩
 
 end Green32

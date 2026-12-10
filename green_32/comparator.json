@@ -2,7 +2,6 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "Green32.green_32.variants.finite_field",
     "Green32.green_32.variants.sh20_general"
   ],
   "definition_names": [],

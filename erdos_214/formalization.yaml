@@ -20,7 +20,7 @@ classification:
 sources:
 - title: 'Erdős Problem #214 (Juhász 12-point upper bound)'
   id: https://www.erdosproblems.com/214
-  type: web post
+  type: web discussion
   location: erdosproblems.com/214; Rozália Juhász (1979), J. Combin. Theory Ser. A, pp. 152-160
   relationship: independently-proves
   author_endorsement: not-contacted

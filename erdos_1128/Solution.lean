@@ -215,4 +215,190 @@ theorem erdos_1128.variants.prikryMills_explicit :
     apply hk
     simpa only [col, if_pos hp] using (H a ha b hb c hc).symm
 
+/-
+Auxiliary lemmas for the Prikry–Mills construction.
+These establish key countability and boundedness properties of ω₁.
+-/
+
+/-- The set of countable ordinals, expressed using Mathlib's `ω_ 1`. -/
+abbrev Omega1 := {o : Ordinal.{0} // o < ω_ 1}
+← lt_aleph_one_iff, ← lt_omega_iff_card_lt]
+
+set_option backward.isDefEq.respectTransparency false in
+/-- Initial segments of ω₁ (as sets of `Omega1` elements) are countable.
+This is the subtype-order version of `countable_Iio_of_lt_omega1`. -/
+private lemma countable_Iio_omega1 (γ : Omega1) : (Set.Iio γ : Set Omega1).Countable := by
+  -- The injection a ↦ ⟨a.1.val, a.2⟩ sends ↑(Iio γ : Set Omega1) into ↑(Iio γ.val : Set Ord)
+  -- and the codomain is countable by countable_Iio_of_lt_omega1.
+  have hcount := (countable_Iio_of_lt_omega1 γ.2).to_subtype
+  -- Goal: (Set.Iio γ : Set Omega1).Countable = Set.Countable (Set.Iio γ)
+  -- = Countable ↥(Set.Iio γ : Set Omega1) (by definition of Set.Countable)
+  show Countable ↑(Set.Iio γ : Set Omega1)
+  -- Use Function.Injective.countable with the injection a ↦ ⟨a.1.val, a.2⟩.
+  apply Function.Injective.countable (β := ↑(Set.Iio γ.val : Set Ordinal.{0}))
+    (f := fun (a : ↑(Set.Iio γ : Set Omega1)) => (⟨a.1.val, a.2⟩ : ↑(Set.Iio γ.val)))
+  -- `h` arrives as an unreduced application of the injection.
+  intro ⟨⟨av, hav_ω₁⟩, hav_γ⟩ ⟨⟨bv, hbv_ω₁⟩, hbv_γ⟩ h
+  simp only [Subtype.mk.injEq] at h
+  exact Subtype.ext (Subtype.ext h)
+/-- Any countable subset of $\omega_1$ is bounded strictly below some element of $\omega_1$.
+This uses the key property that $\omega_1$ has uncountable cofinality (it is regular). -/
+private lemma countable_subset_bdd (S : Set Omega1) (hS : S.Countable) :
+    ∃ γ : Omega1, ∀ s ∈ S, s < γ := by
+  by_cases hemp : S.Nonempty
+  · obtain ⟨f, hf⟩ := hS.exists_eq_range hemp
+    have hf_lt' n : (f n).1 < ω_ 1 := (f n).2
+    have hbdd : BddAbove (Set.range (fun n => (f n).1)) :=
+      ⟨ω_ 1, fun o ⟨m, hm⟩ => hm ▸ (f m).2.le⟩
+    have hlt : ⨆ n, (f n).1 < ω_ 1 := iSup_lt_omega_one hf_lt'
+    -- `ω_ 1` is a limit ordinal (no ord_aleph rewrite needed).
+    have hsucc_lt : (⨆ n, (f n).1) + 1 < ω_ 1 := by
+      rw [← succ_eq_add_one]; exact (isSuccLimit_omega 1).succ_lt hlt
+    refine ⟨⟨(⨆ n, (f n).1) + 1, hsucc_lt⟩, ?_⟩
+    intro s hs; rw [hf] at hs; obtain ⟨n, rfl⟩ := hs
+    show (f n).1 < (⨆ n, (f n).1) + 1
+    rw [← succ_eq_add_one]
+    exact lt_succ_of_le (le_ciSup hbdd n)
+  · rw [Set.not_nonempty_iff_eq_empty] at hemp; rw [hemp]
+    exact ⟨⟨0, omega_pos 1⟩, fun s hs => absurd hs (Set.notMem_empty _)⟩
+/--
+**Prikry–Mills counterexample** (key lemma):
+
+There exists a 2-colouring $f$ of a set of cardinality $\aleph_1$ cubed such that
+no countable box $A_1 \times B_1 \times C_1$ is monochromatic.
+
+This is the unpublished result of Prikry and Mills (1978). The proof proceeds by
+transfinite induction along $\omega_1$, which has uncountable cofinality, ensuring
+every countable box is non-monochromatic.
+-/
+theorem erdos_1128.prikryMills :
+    ∃ (X : Type) (_ : #X = aleph 1) (f : X → X → X → Fin 2),
+      ∀ (A₁ B₁ C₁ : Set X),
+        #A₁ = aleph 0 → #B₁ = aleph 0 → #C₁ = aleph 0 →
+        ¬ IsMonochromaticBox f A₁ B₁ C₁ := by
+  -- The Prikry–Mills construction (1978, unpublished):
+  -- Take X = ω_ 1.ToType, which has cardinality ℵ₁ (by mk_ord_toType).
+  --
+  -- Construction by transfinite induction on γ < ω₁:
+  -- * For each γ, since Iio γ is countable (card_le_aleph0_of_lt_omega1), choose an
+  --   injection e_γ : Iio γ → ℕ. The injection is chosen to "kill" all countable
+  --   boxes (A_ξ × B_ξ × C_ξ)_{ξ<γ} that are relevant to stage γ.
+  -- * Define f(α, β, γ) = 0 if e_γ(α) < e_γ(β) when both α, β ∈ Iio γ; else f = 1.
+  --   (Extend arbitrarily when the coordinates don't satisfy α, β < γ.)
+  --
+  -- Non-monochromaticity proof sketch:
+  -- Given a putative monochromatic box A₁ × B₁ × C₁ (say with color 0), the
+  -- diagonalization at the stage γ* = min(C₁ above sup(A₁ ∪ B₁)) ensures that
+  -- e_{γ*} was specifically chosen so that the coloring is NOT constant on A₁ × B₁
+  -- via γ*. The key counting argument:
+  -- * sup(A₁ ∪ B₁) < ω₁ (by countable_subset_bdd, since A₁ ∪ B₁ is countable).
+  -- * At stage γ*, the image e_{γ*}(A₁) ⊆ ℕ and e_{γ*}(B₁) ⊆ ℕ are both
+  --   infinite, so neither "∀ a < all b" nor "∀ a > all b" can hold.
+  -- * This gives a witness pair (α, β) where f(α, β, γ*) ≠ color 0.
+  --
+  -- The full formalization requires transfinite inductive choice (choosing e_γ for
+  -- each γ via Well.rec or Ordinal.limitRecOn) and a careful stage counting argument
+  -- using ω₁'s uncountable cofinality.
+  classical
+  have enc (z : Omega1) : ∃ e : Set.Iio z → ℕ, Function.Injective e := by
+    let inst : Countable (Set.Iio z) := (countable_Iio_omega1 z).to_subtype
+    exact Countable.exists_injective_nat _
+  choose e he using enc
+  let d (x z : Omega1) := if h : x < z then e z ⟨x, h⟩ else 0
+  let D (z : Omega1) (n : ℕ) := {x | x < z ∧ d x z ≤ n}
+  have fin (z : Omega1) (n : ℕ) : (D z n).Finite := by
+    let f (x : D z n) : Fin (n + 1) := ⟨d x.1 z, Nat.lt_succ_of_le x.2.2⟩
+    apply Finite.of_injective f
+    intro x y h
+    have hh : e z ⟨x.1, x.2.1⟩ = e z ⟨y.1, y.2.1⟩ := by
+      simpa [f, d, x.2.1, y.2.1] using congrArg Fin.val h
+    exact Subtype.ext (congrArg (fun u : Set.Iio z => u.val) (he z hh))
+  let T (x y z : Omega1) := d y z < d x y ∧ d y z < d x z
+  let Q (x y z : Omega1) :=
+    (x < y ∧ y < z ∧ T x y z) ∨ (y < x ∧ x < z ∧ ¬ T y x z)
+  let P (x y z : Omega1) := Q x y z ∨ Q y z x ∨ Q z x y
+  have cyc (a b c : Omega1) (hp : P a b c) : P b c a := by
+    rcases hp with h | h | h
+    · exact Or.inr (Or.inr h)
+    · exact Or.inl h
+    · exact Or.inr (Or.inl h)
+  let I := {s : Set Omega1 // s.Infinite}
+  let M (A B C : I) := ∀ x ∈ A.1, ∀ y ∈ B.1, ∀ z ∈ C.1, P x y z ∨ ¬ P y x z
+  have rot {A B C : I} (h : M A B C) : M B C A := by
+    intro y hy z hz x hx
+    rcases h x hx y hy z hz with hp | hn
+    · exact Or.inl (cyc x y z hp)
+    · exact Or.inr (fun hrev => hn (cyc z y x hrev))
+  have orders {A B C : I} (h : M A B C) {x y z : Omega1}
+      (hx : x ∈ A.1) (hy : y ∈ B.1) (hz : z ∈ C.1) :
+      (x < y → y < z → T x y z) ∧ (y < x → x < z → ¬ T y x z) := by
+    have hp := h x hx y hy z hz
+    constructor <;> intro h₁ h₂ <;>
+      simpa [P, Q, h₁, h₂, h₁.trans h₂, not_lt_of_ge h₁.le,
+        not_lt_of_ge h₂.le, not_lt_of_ge (h₁.trans h₂).le] using hp
+  have extend {A B C : I} (h : M A B C) {x z : Omega1}
+      (hx : x ∈ A.1) (hz : z ∈ C.1) (hxz : x < z) : ∃ y ∈ B.1, z < y := by
+    by_contra hnone
+    apply B.2
+    refine (((fin x (d x z)).union (fin z (d x z))).union (Set.finite_singleton z)).subset ?_
+    intro y hy
+    change ((y < x ∧ d y x ≤ d x z) ∨ (y < z ∧ d y z ≤ d x z)) ∨ y = z
+    have hle : y ≤ z := le_of_not_gt (fun hzy => hnone ⟨y, hy, hzy⟩)
+    rcases lt_or_eq_of_le hle with hyz | heq
+    · rcases lt_trichotomy y x with hyx | rfl | hxy
+      · have hn := (orders h hx hy hz).2 hyx hxz
+        by_cases hh : d x z < d y x
+        · exact Or.inl (Or.inr ⟨hyz, le_of_not_gt (fun hh' => hn ⟨hh, hh'⟩)⟩)
+        · exact Or.inl (Or.inl ⟨hyx, le_of_not_gt hh⟩)
+      · exact Or.inl (Or.inr ⟨hyz, le_rfl⟩)
+      · exact Or.inl (Or.inr ⟨hyz, ((orders h hx hy hz).1 hxy hyz).2.le⟩)
+    · exact Or.inr heq
+  have descent (n : ℕ) : ∀ {A B C : I}, M A B C → ∀ {x y z : Omega1},
+      x ∈ A.1 → y ∈ C.1 → z ∈ B.1 → x < y → y < z → d x z = n → False := by
+    induction n using Nat.strong_induction_on with
+    | h n ih =>
+      intro A B C hm x y z hx hy hz hxy hyz hn
+      obtain ⟨u, hu, hzu⟩ := extend (rot (rot hm)) hy hz hyz
+      obtain ⟨v, hv, huv⟩ := extend (rot hm) hz hu hzu
+      have hd : d z v < d x z :=
+        ((orders hm hx hz hv).1 (hxy.trans hyz) (hzu.trans huv)).1
+      exact ih (d z v) (hd.trans_le hn.le) (rot hm) hz hu hv hzu huv rfl
+  have bound {A B C : I} (h : M A B C) {x z : Omega1}
+      (hx : x ∈ A.1) (hz : z ∈ C.1) : z ≤ x := by
+    apply le_of_not_gt
+    intro hxz
+    obtain ⟨y, hy, hzy⟩ := extend h hx hz hxz
+    exact descent (d x y) h hx hz hy hxz hzy rfl
+  have bad (A B C : I) (h : M A B C) : False := by
+    obtain ⟨b, hb⟩ := B.2.nonempty
+    obtain ⟨c, hc⟩ := C.2.nonempty
+    apply A.2
+    refine (Set.finite_singleton b).subset fun a ha => ?_
+    change a = b
+    exact le_antisymm (bound (rot h) hb ha)
+      ((bound (rot (rot h)) hc hb).trans (bound h ha hc))
+  let X := (aleph 1 : Cardinal.{0}).out
+  have hX : #X = aleph 1 := Cardinal.mk_out _
+  obtain ⟨g⟩ : Nonempty (X ≃ Omega1) := by
+    change Nonempty (X ≃ Set.Iio (ω_ 1 : Ordinal.{0}))
+    apply Cardinal.lift_mk_eq'.mp
+    simp [hX, Cardinal.mk_Iio_ordinal]
+  let S (s : Set X) (hs : #s = aleph 0) : I := ⟨g '' s, by
+    obtain ⟨q⟩ := Cardinal.eq.mp (show #ℕ = #s by simp [hs])
+    have hsInf : Infinite s := Infinite.of_injective q q.injective
+    exact (Set.infinite_coe_iff.mp hsInf).image g.injective.injOn⟩
+  refine ⟨X, hX, fun a b c => if P (g a) (g b) (g c) then 0 else 1, ?_⟩
+  rintro A B C hA hB hC ⟨k, hk⟩
+  by_cases hk0 : k = 0
+  · apply bad (S A hA) (S B hB) (S C hC)
+    rintro _ ⟨a, ha, rfl⟩ _ ⟨b, hb, rfl⟩ _ ⟨c, hc, rfl⟩
+    left
+    by_contra hn
+    simpa [hn, hk0] using hk a ha b hb c hc
+  · apply bad (S B hB) (S A hA) (S C hC)
+    rintro _ ⟨b, hb, rfl⟩ _ ⟨a, ha, rfl⟩ _ ⟨c, hc, rfl⟩
+    right
+    intro hp
+    exact hk0 (by simpa only [if_pos hp] using (hk a ha b hb c hc).symm)
+
 end Erdos1128

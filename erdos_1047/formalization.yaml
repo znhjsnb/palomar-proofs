@@ -21,7 +21,7 @@ classification:
 sources:
 - title: 'Erdős Problem #1047 (Goodman simple-roots example)'
   id: https://www.erdosproblems.com/1047
-  type: web post
+  type: web discussion
   location: erdosproblems.com/1047; A. W. Goodman (1966), Proc. Amer. Math. Soc., pp. 358-361
   relationship: independently-proves
   author_endorsement: not-contacted

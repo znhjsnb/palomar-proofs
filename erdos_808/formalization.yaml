@@ -21,7 +21,7 @@ classification:
 sources:
 - title: 'Erdős Problem #808 (Positive integers variant)'
   id: https://www.erdosproblems.com/808
-  type: web post
+  type: web discussion
   location: erdosproblems.com/808; Alon, Ruzsa, and Solymosi (2020), Theorem 3
   relationship: independently-proves
   author_endorsement: not-contacted

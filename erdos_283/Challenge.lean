@@ -26,7 +26,7 @@ public import Mathlib
 
 @[expose] public section
 
-open Filter
+open Filter Polynomial Finset
 
 namespace Erdos283
 
@@ -39,6 +39,22 @@ theorem erdos_283.variants.burr :
       ∃ M : Multiset ℕ, (∀ n ∈ M, 1 ≤ n) ∧
         (M.map (fun n ↦ 1 / (n : ℚ))).sum = 1 ∧
         (M.map (fun n ↦ (n : ℤ)^k)).sum = (m : ℤ) := by
+  sorry
+
+def Condition (p : ℚ[X]) : Prop :=
+  (∀ n : ℤ, ∃ z : ℤ, p.eval (n : ℚ) = z) → p.leadingCoeff > 0 →
+  ¬ (∃ d : ℤ, d ≥ 2 ∧ ∀ n : ℤ, n ≥ 1 → ∃ z : ℤ, p.eval (n : ℚ) = d * z) →
+  ∀ᶠ (m : ℤ) in atTop, ∃ k ≥ 1, ∃ n : Fin (k + 1) → ℤ, 0 = n 0 ∧ StrictMono n ∧
+  1 = ∑ i ∈ Finset.Icc 1 (Fin.last k), (1 : ℚ) / (n i) ∧
+  (m : ℚ) = ∑ i ∈ Finset.Icc 1 (Fin.last k), p.eval (n i : ℚ)
+
+/--
+van Doorn [vD25] has investigated the question of what 'sufficiently large' means for $p(x)=x$.
+van Doorn has also proved the original conjecture for many linear and quadratic polynomials.
+For example, if $p(x) = x + b$ with $1 \leq b \leq 5000$, then the conjecture is true.
+-/
+theorem erdos_283.variants.van_doorn_linear :
+  ∀ b : ℤ, 1 ≤ b → b ≤ 5000 → Condition (X + C (b : ℚ)) := by
   sorry
 
 end Erdos283

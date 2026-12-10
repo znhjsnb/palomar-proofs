@@ -19,7 +19,7 @@ classification:
 sources:
 - title: 'Erdos Problem 579: EHSS Octahedron-Free Linear Independent Set (delta > 1/8)'
   id: https://www.erdosproblems.com/579
-  type: web post
+  type: web discussion
   location: erdosproblems.com/579; Erdos, Hajnal, Sos, and Szemeredi (1983), pp. 69-81
   relationship: independently-proves
   author_endorsement: not-contacted

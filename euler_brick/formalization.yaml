@@ -21,7 +21,7 @@ classification:
 sources:
 - title: Perfect cuboids and irreducible polynomials (Sharipov, 2011)
   id: https://arxiv.org/abs/1108.5348
-  type: preprint
+  type: paper
   location: arXiv:1108.5348; FormalConjectures/Wikipedia/EulerBrick.lean
   relationship: independently-proves
   author_endorsement: not-contacted

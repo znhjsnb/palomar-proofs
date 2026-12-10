@@ -19,7 +19,7 @@ classification:
 sources:
 - title: 'Erdős Problem #856 (Upper bound variant)'
   id: https://www.erdosproblems.com/856
-  type: web post
+  type: web discussion
   location: erdosproblems.com/856; Erdős (1970), p. 127
   relationship: independently-proves
   author_endorsement: not-contacted

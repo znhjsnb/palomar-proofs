@@ -20,7 +20,7 @@ classification:
 sources:
 - title: 'Erdős Problem #781 (Brown–Erdős–Freedman bounds)'
   id: https://www.erdosproblems.com/781
-  type: web post
+  type: web discussion
   location: erdosproblems.com/781; Brown, Erdős, and Freedman (1990), J. Combin. Theory Ser. A, pp. 81-95
   relationship: independently-proves
   author_endorsement: not-contacted

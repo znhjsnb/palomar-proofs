@@ -17,7 +17,7 @@ classification:
 sources:
 - title: 'Erdos Problem 418: Browkin-Schinzel Non-Cototients'
   id: https://www.erdosproblems.com/418
-  type: web post
+  type: web discussion
   location: erdosproblems.com/418; Browkin and Schinzel (1995), pp. 55-58
   relationship: independently-proves
   author_endorsement: not-contacted

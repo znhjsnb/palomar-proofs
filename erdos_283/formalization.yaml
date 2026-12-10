@@ -1,11 +1,9 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 version: v0.4
 project:
-  name: 'Erdos Problem 283: Burr''s Multiset Power-Sum Variant'
-  description: 'Lean 4 formalization of Burr''s partial result toward Erdős Problem 283: for every k >=
-    1 and all sufficiently large natural numbers m, there exists a multiset M of positive integers such
-    that sum_{n in M} 1/n = 1 and sum_{n in M} n^k = m. The proof is self-contained over Mathlib via a
-    dyadic/modular growth construction combining multisets of unit fractions.'
+  name: 'Erdos Problem 283: Burr Multiset Variant and van Doorn Linear Variant'
+  description: 'Lean 4 formalization of two variants of Erdos Problem 283: Burr''s multiset variant for
+    all powers x^k (k >= 1) and van Doorn''s linear polynomial variant for p(x) = x + b (1 <= b <= 5000).'
   authors:
   - znhjsnb
   license: Apache-2.0
@@ -15,25 +13,25 @@ classification:
   arxiv:
   - math.NT
   msc2020:
-  - 11D68
-  - 11P05
   - 11B75
+  - 11D68
 sources:
-- title: 'Erdős Problem #283 (Burr''s multiset variant)'
+- title: Erdos Problem 283 (Burr and van Doorn Variants)
   id: https://www.erdosproblems.com/283
-  type: web post
-  location: erdosproblems.com/283; originally Erdős and Graham (1980), p. 32
+  type: web discussion
+  location: erdosproblems.com/283; Burr; van Doorn (2025)
   relationship: independently-proves
   author_endorsement: not-contacted
-  note: Independently proves the formalized statement of Burr's variant for multisets (allowing repeated
-    integers) and p(x) = x^k.
+  note: Independently proves Erdos283.erdos_283.variants.burr, Erdos283.erdos_283.variants.van_doorn_linear.
+    Bundles 2 theorems from FormalConjectures/ErdosProblems/283.lean in a single submission.
 related_formalizations:
 - id: https://github.com/google-deepmind/formal-conjectures
   relationship: builds-on
-  note: Formalizes Erdos283.erdos_283.variants.burr from FormalConjectures/ErdosProblems/283.lean.
+  note: Formalizes Erdos283.erdos_283.variants.burr, Erdos283.erdos_283.variants.van_doorn_linear from
+    FormalConjectures/ErdosProblems/283.lean.
 status:
-  scope: Proves Erdos283.erdos_283.variants.burr in full without sorry or nonstandard axioms. Other parts
-    and variants of Erdős Problem 283 remain outside this package's scope.
+  scope: Proves Erdos283.erdos_283.variants.burr, Erdos283.erdos_283.variants.van_doorn_linear in full
+    without sorry or nonstandard axioms.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -48,24 +46,24 @@ automation:
     framework: OpenAI Codex CLI
     tool_setup: Automated Lean 4 proof synthesis and cleanup pipeline using OpenAI Codex CLI (gpt-6.2-astra)
       to generate and repair Solution.lean against the frozen FormalConjectures target (FormalConjectures/ErdosProblems/283.lean)
-      over Mathlib, followed by remote Lean v4.33.1 compilation verification and Lake Comparator checking
+      over Mathlib, followed by remote Lean compilation verification and Palomar Lake Comparator checking
       (nanoda + con-ron) allowing only standard axioms (propext, Classical.choice, Quot.sound). Per-problem
       intermediate attempt transcripts and any unrecorded earlier draft provenance are unavailable.
     cost:
       wall_time: unavailable (not tracked per problem)
       spend_usd: unavailable (subscription usage, not tracked per problem)
-      hardware: local orchestration + cloud Lean v4.33.1 verification
-    prompting_notes: Instructed Codex CLI (gpt-6.2-astra) to prove the frozen Challenge theorem without
+      hardware: local orchestration + cloud Lean verification
+    prompting_notes: Instructed Codex CLI (gpt-6.2-astra) to prove the frozen Challenge theorem(s) without
       sorry, exact?, native_decide, or nonstandard axioms; exact per-run prompts are unavailable.
-  notes: Automated proof generation and repair used OpenAI Codex CLI (gpt-6.2-astra), with Lean v4.33.1
-    build checks and Palomar Lake Comparator verification (nanoda + con-ron). Completed human checks prior
-    to submission were limited to maintainer znhjsnb verifying statement alignment against FormalConjectures/ErdosProblems/283.lean,
+  notes: Automated proof generation and repair used OpenAI Codex CLI (gpt-6.2-astra), with Lean build
+    checks and Palomar Lake Comparator verification (nanoda + con-ron). Completed human checks prior to
+    submission were limited to maintainer znhjsnb verifying statement alignment against FormalConjectures/ErdosProblems/283.lean,
     checking that Solution.lean uses no sorry, exact?, native_decide, or custom axioms, and preparing
     repository metadata. No independent human mathematical peer review or human editorial review has been
     completed; any upstream google-deepmind/formal-conjectures PR review is only a potential planned step
     and has not taken place. Palomar editorial review and verification are automated.
 fidelity:
-  divergences: None known. Uses the exact theorem signature from FormalConjectures/ErdosProblems/283.lean.
+  divergences: None known. Uses the exact theorem signature(s) from FormalConjectures/ErdosProblems/283.lean.
 review:
   status: self-assessed
   reviewers:
@@ -84,5 +82,10 @@ alignment:
     module: Challenge
     status: proved
     note: Exact statement match to FormalConjectures/ErdosProblems/283.lean.
-acknowledgements: Lean 4, Mathlib, Thomas Bloom's Erdős Problems database, and the Google DeepMind Formal
-  Conjectures repository.
+  - source: FormalConjectures/ErdosProblems/283.lean::Erdos283.erdos_283.variants.van_doorn_linear
+    lean: Erdos283.erdos_283.variants.van_doorn_linear
+    module: Challenge
+    status: proved
+    note: Exact statement match to FormalConjectures/ErdosProblems/283.lean.
+acknowledgements: Lean 4, Mathlib, Thomas Bloom's Erdos Problems database (where applicable), and the
+  Google DeepMind Formal Conjectures repository.

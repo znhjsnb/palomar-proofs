@@ -21,7 +21,7 @@ classification:
 sources:
 - title: 'Erdős Problem #862 (Maximal Sidon sets lower bound)'
   id: https://www.erdosproblems.com/862
-  type: web post
+  type: web discussion
   location: erdosproblems.com/862; Cameron-Erdős problem, cf. Saxton and Thomason (2015)
   relationship: independently-proves
   author_endorsement: not-contacted

@@ -2,7 +2,8 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "Erdos283.erdos_283.variants.burr"
+    "Erdos283.erdos_283.variants.burr",
+    "Erdos283.erdos_283.variants.van_doorn_linear"
   ],
   "definition_names": [],
   "permitted_axioms": [

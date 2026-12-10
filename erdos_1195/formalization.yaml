@@ -20,7 +20,7 @@ classification:
 sources:
 - title: 'Erdos Problem 1195: Infinite-Measure Integer-Ratio-Free Set'
   id: https://www.erdosproblems.com/1195
-  type: web post
+  type: web discussion
   location: erdosproblems.com/1195; Haight (1970), Szemeredi (1971)
   relationship: independently-proves
   author_endorsement: not-contacted

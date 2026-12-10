@@ -18,7 +18,7 @@ classification:
 sources:
 - title: 'Erdos Problem 126: Erdos-Turan Bounds log n << f(n) << n / log n'
   id: https://www.erdosproblems.com/126
-  type: web post
+  type: web discussion
   location: erdosproblems.com/126; Erdos and Turan (1934), pp. 608-611
   relationship: independently-proves
   author_endorsement: not-contacted

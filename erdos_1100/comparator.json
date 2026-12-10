@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos1100.erdos_1100.variants.erdos_tenenbaum_g",
+    "Erdos1100.erdos_1100.variants.erdos_hall",
+    "Erdos1100.erdos_1100.variants.erdos_tenenbaum_max"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

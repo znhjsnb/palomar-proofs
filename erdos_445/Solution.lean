@@ -16,7 +16,6 @@ limitations under the License.
 module
 
 public import Mathlib
-import all Mathlib.Algebra.Field.ZMod
 
 
 /-!
@@ -288,7 +287,7 @@ theorem erdos_445.variants.heilbronn :
   let G (i : F × F) := cnt U (g i)
   let M (v : F × F) := ∑ i ∈ D, G i v
   let K (a x : F) := (x - a)⁻¹
-  let V (a x : F) := -(x - a)⁻¹
+  let V (a x : F) := (a - x)⁻¹
   have overlap (i j : F × F) : (∑ z ∈ U, G j (g i z)) ≤
       N (K i.1 j.1) (V i.2 j.2) + (if j = i then q else 0) := by
     calc
@@ -314,27 +313,25 @@ theorem erdos_445.variants.heilbronn :
             · rw [h] at hy
               linear_combination -hy
           have hd : j.1 - i.1 = w - z := by linear_combination -hx
-          have he' : j.2 - i.2 = w⁻¹ - z⁻¹ := by linear_combination -hy
+          have he' : i.2 - j.2 = z⁻¹ - w⁻¹ := by linear_combination hy
           have hw₀ : w ≠ 0 := (Finset.mem_erase.mp hw).1
           have hz₀ : z ≠ 0 := (Finset.mem_erase.mp hz).1
-          have frac : w⁻¹ - z⁻¹ = (z - w) / (w * z) := by
+          have frac : z⁻¹ - w⁻¹ = (w - z) / (w * z) := by
             apply (eq_div_iff (mul_ne_zero hw₀ hz₀)).2
             calc
-              _ = (w⁻¹ * w) * z - (z⁻¹ * z) * w := by ring
-              _ = z - w := by
+              _ = (z⁻¹ * z) * w - (w⁻¹ * w) * z := by ring
+              _ = w - z := by
                 simp only [inv_mul_cancel₀ hw₀, inv_mul_cancel₀ hz₀, one_mul]
           have H : f (K i.1 j.1) z = V i.2 j.2 := by
             dsimp only [f, K, V]
             have hd₀ : w - z ≠ 0 := sub_ne_zero.mpr hwz
-            have hd₁ : z - w ≠ 0 := sub_ne_zero.mpr hwz.symm
             rw [hd, he', frac, inv_div]
-            apply mul_right_cancel₀ hd₁
-            rw [neg_mul, div_mul_cancel₀ _ hd₁]
+            apply (eq_div_iff hd₀).2
             calc
-              (z + (w - z)⁻¹ * z ^ 2) * (z - w) =
-                  z * (z - w) - ((w - z)⁻¹ * (w - z)) * z ^ 2 := by ring
-              _ = z * (z - w) - 1 * z ^ 2 := by rw [inv_mul_cancel₀ hd₀]
-              _ = -(w * z) := by ring
+              (z + (w - z)⁻¹ * z ^ 2) * (w - z) =
+                  z * (w - z) + ((w - z)⁻¹ * (w - z)) * z ^ 2 := by ring
+              _ = z * (w - z) + 1 * z ^ 2 := by rw [inv_mul_cancel₀ hd₀]
+              _ = w * z := by ring
           simp [H, hji]
       _ ≤ _ := by
         rw [Finset.sum_add_distrib]
@@ -357,12 +354,16 @@ theorem erdos_445.variants.heilbronn :
     have hk : Function.Injective (K i.1) := injK i.1
     have hv : Function.Injective (V i.2) := by
       intro x y h
-      apply injK i.2
-      change -(K i.2 x) = -(K i.2 y) at h
-      calc
-        K i.2 x = -(-(K i.2 x)) := (neg_neg (K i.2 x)).symm
-        _ = -(-(K i.2 y)) := congrArg (fun z : F => -z) h
-        _ = K i.2 y := neg_neg (K i.2 y)
+      change (i.2 - x)⁻¹ = (i.2 - y)⁻¹ at h
+      have he : i.2 - x = i.2 - y := by
+        calc
+          i.2 - x = ((i.2 - x)⁻¹)⁻¹ := (inv_inv (i.2 - x)).symm
+          _ = ((i.2 - y)⁻¹)⁻¹ := congrArg (fun z : F => z⁻¹) h
+          _ = i.2 - y := inv_inv (i.2 - y)
+      have hx : i.2 - x + x = i.2 := sub_add_cancel i.2 x
+      have hy : i.2 - y + y = i.2 := sub_add_cancel i.2 y
+      rw [he] at hx
+      exact add_left_cancel (hx.trans hy.symm)
     have hN : (∑ j ∈ D, N (K i.1 j.1) (V i.2 j.2)) ≤ (m : ℝ) ^ 2 + 2 * q * s := by
       have pairSum (w : F × F → ℝ) :
           (∑ j ∈ A ×ˢ A, w j) = ∑ x ∈ A, ∑ y ∈ A, w (x, y) := by

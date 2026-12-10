@@ -16,7 +16,6 @@ limitations under the License.
 module
 
 public import Mathlib
-import all Mathlib.Algebra.Field.ZMod
 
 /-!
 # Erdős Problem 43
@@ -206,14 +205,20 @@ theorem erdos_43.parts.ii :
   let u (i : ℕ) : ZMod p := (g : ZMod p) ^ i
   let v (i : ℕ) := ((i : ZMod p) - u i).val
   let r (i : ℕ) := i + (2 * q) * v i
-  have hneg : ((2 * q : ℕ) : ZMod p) = -1 := by
+  have h2q : ((2 * q : ℕ) : ZMod p) + 1 = 0 := by
     have h : ((2 * q + 1 : ℕ) : ZMod p) = 0 := by rw [← hpq] <;> simp
-    rw [Nat.cast_add, Nat.cast_one] at h
-    linear_combination h
+    simpa [Nat.cast_add, Nat.cast_one] using h
   have hr (i : ℕ) : (r i : ZMod p) = u i := by
+    have hv : (v i : ZMod p) = (i : ZMod p) - u i := by
+      dsimp only [v]
+      exact ZMod.natCast_zmod_val _
     dsimp only [r]
-    rw [Nat.cast_add, Nat.cast_mul, hneg]
-    simp [v] <;> ring
+    rw [Nat.cast_add, Nat.cast_mul, hv]
+    calc
+      (i : ZMod p) + ((2 * q : ℕ) : ZMod p) * ((i : ZMod p) - u i) =
+          u i + ((i : ZMod p) - u i) * (((2 * q : ℕ) : ZMod p) + 1) := by ring
+      _ = u i + ((i : ZMod p) - u i) * 0 := by rw [h2q]
+      _ = u i := by rw [mul_zero, add_zero]
   have hper : (g : ZMod p) ^ (2 * q) = 1 := by
     simpa [hord] using congrArg (fun z : (ZMod p)ˣ => (z : ZMod p)) (pow_orderOf_eq_one g)
   have hpow (i : ℕ) : (g : ZMod p) ^ r i = u i := by

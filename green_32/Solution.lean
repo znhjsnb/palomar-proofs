@@ -16,7 +16,6 @@ limitations under the License.
 module
 
 public import Mathlib
-import all Mathlib.Algebra.Field.ZMod
 
 /-!
 # Green's Open Problem 32
@@ -101,7 +100,11 @@ theorem green_32.variants.sh20_general :
       let f : Polynomial K := Polynomial.X ^ n - 1
       have hf : f ≠ 0 := by
         intro e
-        simpa [f, zero_pow hn₀] using congrArg (Polynomial.eval (0 : K)) e
+        have h0 : (0 : K) - 1 = 0 := by
+          have := congrArg (Polynomial.eval (0 : K)) e
+          simpa only [f, Polynomial.eval_sub, Polynomial.eval_pow, Polynomial.eval_X,
+            Polynomial.eval_one, Polynomial.eval_zero, zero_pow hn₀] using this
+        exact one_ne_zero (sub_eq_zero.mp h0).symm
       have hs : Finset.univ.erase (0 : K) ⊆ f.roots.toFinset := by
         intro x hx
         apply Multiset.mem_toFinset.mpr
@@ -139,13 +142,20 @@ theorem green_32.variants.sh20_general :
     | @insert z s hz ih =>
       intro i j h
       rw [Finset.card_insert_of_notMem hz] at h
-      have expand (u v : K) : u ^ i * v ^ j * P (insert z s) u v =
-          z.1 * (u ^ (i + 1) * v ^ j * P s u v) + u ^ i * v ^ (j + 1) * P s u v -
-          (z.2 : K) * (u ^ i * v ^ j * P s u v) := by
+      have expand (u v : K) :
+          u ^ i * v ^ j * P (insert z s) u v + (z.2 : K) * (u ^ i * v ^ j * P s u v) =
+          z.1 * (u ^ (i + 1) * v ^ j * P s u v) + u ^ i * v ^ (j + 1) * P s u v := by
         simp only [P, Finset.prod_insert hz, pow_succ]
         ring
-      simp only [expand, Finset.sum_sub_distrib, Finset.sum_add_distrib, ← Finset.mul_sum]
-      simp [ih (i + 1) j (by omega), ih i (j + 1) (by omega), ih i j (by omega)]
+      have hsum :
+          (∑ u : K, ∑ v : K, (u ^ i * v ^ j * P (insert z s) u v +
+            (z.2 : K) * (u ^ i * v ^ j * P s u v))) =
+          ∑ u : K, ∑ v : K, (z.1 * (u ^ (i + 1) * v ^ j * P s u v) +
+            u ^ i * v ^ (j + 1) * P s u v) :=
+        Finset.sum_congr rfl fun u _ => Finset.sum_congr rfl fun v _ => expand u v
+      simp only [Finset.sum_add_distrib, ← Finset.mul_sum] at hsum
+      simpa only [ih (i + 1) j (by omega), ih i (j + 1) (by omega), ih i j (by omega),
+        mul_zero, add_zero] using hsum
   let gap (n : ℕ) := ∃ u v : K, u ≠ 0 ∧
     ∀ a ∈ A, ∀ i : ℕ, i < n → u * a + v ≠ (i : K)
   have grow (n : ℕ) : (n + 2) * A.card ≤ 2 * p → gap n := by
@@ -267,11 +277,13 @@ theorem green_32.variants.sh20_general :
   have hf : (L : ℝ) ≤ 2 * (p : ℝ) / A.card - 2 := Nat.floor_le hpos
   have hb := (le_div_iff₀ hk).mp (show (L : ℝ) + 2 ≤ 2 * (p : ℝ) / A.card by linarith)
   obtain ⟨u, v, hu, hg⟩ := grow L (by exact_mod_cast hb)
-  refine ⟨Units.mk0 u hu, -v, ?_⟩
+  refine ⟨Units.mk0 u hu, 0 - v, ?_⟩
   intro i hi hm
-  change -v + (i : K) ∈ A.image (fun a => u * a) at hm
+  change (0 - v) + (i : K) ∈ A.image (fun a => u * a) at hm
   obtain ⟨a, ha, e⟩ := Finset.mem_image.mp hm
-  exact hg a ha i hi (by linear_combination e)
+  have h1 : u * a + v = ((0 - v) + (i : K)) + v := congrArg (· + v) e
+  rw [add_right_comm, sub_add_cancel, zero_add] at h1
+  exact hg a ha i hi h1
 
 /--
 A set $A$ has a coset hole of size $L$ if there exists a subspace $W$ and a vector $v$ such that
@@ -332,31 +344,66 @@ theorem green_32.variants.finite_field :
       simpa [Fintype.card_fun, ZMod.card] using Fintype.card_le_of_injective col inj
     have hp := pow_le_pow_right₀ (by decide : 1 ≤ (2 : ℕ)) hy
     omega
-  let ev (s : Fin (k + m)) : (Fin (k + m) → ZMod 2) →ₗ[ZMod 2] ZMod 2 := LinearMap.proj s
-  let L : (Fin (k + m) → ZMod 2) →ₗ[ZMod 2] (Fin (k + 1) → ZMod 2) :=
-    LinearMap.pi (Fin.cons (ev (Fin.natAdd k i) - ev (Fin.natAdd k j))
-      (fun t : Fin k => ev (Fin.castAdd m t)))
+  let W : Submodule (ZMod 2) (𝔽₂ (k + m)) :=
+    { carrier := {w | (∀ t : Fin k, w (Fin.castAdd m t) = 0) ∧
+        w (Fin.natAdd k i) = w (Fin.natAdd k j)}
+      add_mem' := by
+        rintro a b ⟨ha₁, ha₂⟩ ⟨hb₁, hb₂⟩
+        refine ⟨fun t => ?_, ?_⟩
+        · show a (Fin.castAdd m t) + b (Fin.castAdd m t) = 0
+          rw [ha₁ t, hb₁ t, add_zero]
+        · show a (Fin.natAdd k i) + b (Fin.natAdd k i) = a (Fin.natAdd k j) + b (Fin.natAdd k j)
+          rw [ha₂, hb₂]
+      zero_mem' := ⟨fun _ => rfl, rfl⟩
+      smul_mem' := by
+        rintro c a ⟨ha₁, ha₂⟩
+        refine ⟨fun t => ?_, ?_⟩
+        · show c • a (Fin.castAdd m t) = 0
+          rw [ha₁ t, smul_zero]
+        · show c • a (Fin.natAdd k i) = c • a (Fin.natAdd k j)
+          rw [ha₂] }
+  let hi_mem : i ∈ (Finset.univ.erase j : Finset (Fin m)) :=
+    Finset.mem_erase.mpr ⟨hij, Finset.mem_univ i⟩
+  let e : W ≃ (↥(Finset.univ.erase j : Finset (Fin m)) → ZMod 2) :=
+    { toFun := fun w t => w.val (Fin.natAdd k t.val)
+      invFun := fun f =>
+        ⟨fun s => Fin.addCases (fun _ => (0 : ZMod 2))
+            (fun t => if h : t = j then f ⟨i, hi_mem⟩
+              else f ⟨t, Finset.mem_erase.mpr ⟨h, Finset.mem_univ t⟩⟩) s,
+          ⟨fun t => by simp only [Fin.addCases_left],
+           by simp only [Fin.addCases_right, dite_eq_right hij, dite_eq_left rfl]⟩⟩
+      left_inv := by
+        rintro ⟨w, hw₁, hw₂⟩
+        apply Subtype.ext
+        funext s
+        refine Fin.addCases (fun t => ?_) (fun t => ?_) s
+        · simp only [Fin.addCases_left, hw₁ t]
+        · by_cases h : t = j
+          · subst h
+            simp only [Fin.addCases_right, dite_eq_left rfl, hw₂]
+          · simp only [Fin.addCases_right, dite_eq_right h]
+      right_inv := by
+        intro f
+        funext ⟨t, ht⟩
+        have hne : t ≠ j := (Finset.mem_erase.mp ht).1
+        simp only [Fin.addCases_right, dite_eq_right hne] }
   let v : 𝔽₂ (k + m) := fun s => Fin.addCases y (fun t : Fin m => if t = i then 1 else 0) s
-  refine ⟨L.ker, v, ?_, ?_⟩
-  · have hr : Module.finrank (ZMod 2) L.range + Module.finrank (ZMod 2) L.ker = k + m := by
-      simpa using L.finrank_range_add_finrank_ker
-    have hc : Module.finrank (ZMod 2) L.range ≤ k + 1 := by simpa using L.range.finrank_le
-    have hd : k + 17 ≤ Module.finrank (ZMod 2) L.ker := by omega
-    rw [Nat.card_congr (Module.finBasis (ZMod 2) L.ker).equivFun.toEquiv]
-    simp only [Nat.card_eq_fintype_card, Fintype.card_fun, Fintype.card_fin, ZMod.card]
+  refine ⟨W, v, ?_, ?_⟩
+  · have hd : k + 17 ≤ m - 1 := by omega
+    rw [Nat.card_congr e, Nat.card_eq_fintype_card, Fintype.card_fun, ZMod.card,
+      Fintype.card_coe, Finset.card_erase_of_mem (Finset.mem_univ j), Finset.card_univ,
+      Fintype.card_fin]
     refine le_trans ?_ (pow_le_pow_right₀ (by decide : 1 ≤ (2 : ℕ)) hd)
     apply hf
     push_cast at hs ⊢
     norm_num [pow_add] at hs ⊢
     linarith only [hs, show (0 : ℝ) ≤ 2 ^ k by positivity]
   · intro w hw
-    have hz : L w.val = 0 := w.property
-    have ht : w.val (Fin.natAdd k i) = w.val (Fin.natAdd k j) := by
-      simpa [L, ev, sub_eq_zero] using congrFun hz 0
+    have ht : w.val (Fin.natAdd k i) = w.val (Fin.natAdd k j) := w.property.2
     have hm : v + w.val ∈ S y := by
       refine Finset.mem_filter.mpr ⟨hw, ?_⟩
       funext t
-      have hw' : w.val (Fin.castAdd m t) = 0 := by simpa [L, ev] using congrFun hz t.succ
+      have hw' : w.val (Fin.castAdd m t) = 0 := w.property.1 t
       change v (Fin.castAdd m t) + w.val (Fin.castAdd m t) = y t
       simp [v, hw']
     simpa [col, v, Pi.add_apply, Ne.symm hij, ht] using congrFun he ⟨v + w.val, hm⟩

@@ -31,6 +31,12 @@ public import Mathlib
 open Asymptotics Filter
 open scoped Pointwise
 
+/-- `𝔽 p n` is the vector space `(Z/pZ)^n`. When `p` is prime, this is $\mathbb{F}_p^n$. -/
+abbrev 𝔽 (p n : ℕ) := Fin n → ZMod p
+
+/-- `𝔽₂ n` is the vector space $\mathbb{F}_2^n$. -/
+abbrev 𝔽₂ (n : ℕ) := 𝔽 2 n
+
 namespace Green32
 
 /--
@@ -40,6 +46,17 @@ in $A$.
 
 def HasGap {p : ℕ} (A : Finset (ZMod p)) (L : ℕ) : Prop :=
   ∃ x : ZMod p, ∀ (i : ℕ), i < L → x + (i : ZMod p) ∉ A
+
+/--
+The generalized problem: for a prime $p$ and a set $A \subset \mathbb{Z}/p\mathbb{Z}$ of size
+$\lfloor \omega(p) \rfloor$, is there a dilate of $A$ containing a gap of length
+$\lfloor 100p/\omega(p) \rfloor$?
+-/
+def HasLargeGapDilate (ω : ℕ → ℝ) : Prop :=
+  ∀ᶠ p in atTop, p.Prime →
+    100 < ω p ∧ ω p < p ∧
+    ∀ A : Finset (ZMod p), A.card = ⌊ω p⌋₊ →
+    ∃ c : (ZMod p)ˣ, HasGap (c • A) ⌊100 * (p : ℝ) / ω p⌋₊
 
 /--
 A set $A$ has a coset hole of size $L$ if there exists a subspace $W$ and a vector $v$ such that

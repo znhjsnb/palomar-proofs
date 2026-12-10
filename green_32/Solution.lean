@@ -31,6 +31,12 @@ public import Mathlib
 open Asymptotics Filter
 open scoped Pointwise
 
+/-- `𝔽 p n` is the vector space `(Z/pZ)^n`. When `p` is prime, this is $\mathbb{F}_p^n$. -/
+abbrev 𝔽 (p n : ℕ) := Fin n → ZMod p
+
+/-- `𝔽₂ n` is the vector space $\mathbb{F}_2^n$. -/
+abbrev 𝔽₂ (n : ℕ) := 𝔽 2 n
+
 namespace Green32
 
 /--

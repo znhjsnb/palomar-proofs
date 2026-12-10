@@ -325,12 +325,9 @@ theorem erdos_445.variants.heilbronn :
           have H : f (K i.1 j.1) z = V i.2 j.2 := by
             dsimp only [f, K, V]
             have hd₀ : w - z ≠ 0 := sub_ne_zero.mpr hwz
-            have hn : z - w = -(w - z) := by ring
-            rw [hd, he', frac, inv_div, hn, div_neg, neg_neg]
-            apply (eq_div_iff hd₀).2
-            calc
-              _ = z * (w - z) + ((w - z)⁻¹ * (w - z)) * z ^ 2 := by ring
-              _ = w * z := by rw [inv_mul_cancel₀ hd₀]; ring
+            have hd₁ : z - w ≠ 0 := sub_ne_zero.mpr hwz.symm
+            rw [hd, he', frac, inv_div]
+            field_simp [hd₀, hd₁] <;> ring
           simp [H, hji]
       _ ≤ _ := by
         rw [Finset.sum_add_distrib]

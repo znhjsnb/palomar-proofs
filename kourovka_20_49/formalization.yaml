@@ -22,13 +22,13 @@ sources:
   location: Kourovka Notebook 20.49
   relationship: independently-proves
   author_endorsement: not-contacted
-  note: Independently proves Kourovka.«20.49».kourovka_20_49.variants.solvable.
+  note: Independently proves Kourovka.Problem20_49.kourovka_20_49.variants.solvable.
 related_formalizations:
 - id: https://github.com/google-deepmind/formal-conjectures
   relationship: builds-on
-  note: Formalizes Kourovka.«20.49».kourovka_20_49.variants.solvable from FormalConjectures/Kourovka/20_49.lean.
+  note: Formalizes the solvable group variant from FormalConjectures/Kourovka/20_49.lean.
 status:
-  scope: Proves Kourovka.«20.49».kourovka_20_49.variants.solvable in full without sorry or nonstandard
+  scope: Proves Kourovka.Problem20_49.kourovka_20_49.variants.solvable in full without sorry or nonstandard
     axioms.
   sorry_count: 0
   sorry_in_definitions: 0
@@ -61,7 +61,9 @@ automation:
     completed; any upstream google-deepmind/formal-conjectures PR review is only a potential planned step
     and has not taken place. Palomar editorial review and verification are automated.
 fidelity:
-  divergences: None known. Uses the exact theorem signature(s) from FormalConjectures/Kourovka/20_49.lean.
+  divergences: >-
+    The upstream namespace component «20.49» is normalized to Problem20_49 for Palomar's
+    canonical identifier requirement. The theorem type is identical to the upstream theorem type.
 review:
   status: self-assessed
   reviewers:
@@ -73,12 +75,12 @@ review:
     is planned/optional and not yet completed. Palomar mechanical verification and editorial review are
     automated.'
 alignment:
-  namespace: Kourovka
+  namespace: Kourovka.Problem20_49
   statements:
   - source: FormalConjectures/Kourovka/20_49.lean::Kourovka.«20.49».kourovka_20_49.variants.solvable
-    lean: Kourovka.«20.49».kourovka_20_49.variants.solvable
+    lean: Kourovka.Problem20_49.kourovka_20_49.variants.solvable
     module: Challenge
     status: proved
-    note: Exact statement match to FormalConjectures/Kourovka/20_49.lean.
+    note: The theorem type matches the upstream statement after namespace normalization.
 acknowledgements: Lean 4, Mathlib, Thomas Bloom's Erdos Problems database (where applicable), and the
   Google DeepMind Formal Conjectures repository.

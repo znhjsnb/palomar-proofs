@@ -45,11 +45,15 @@ def IsSeparated' {X : Type*} [PseudoEMetricSpace X]
 
 end Metric
 
+open Finset Filter Metric Real
+open scoped Classical
+
 /-- The number of pairs of points of a finite set `s` in a metric space that are distance 1 apart. -/
 noncomputable def unitDistNum {X : Type*} [MetricSpace X] (s : Finset X) : ℕ :=
   #{p ∈ s.sym2 | dist p.out.1 p.out.2 = 1}
 
-open Finset Filter Metric Real
+scoped[EuclideanGeometry] notation "ℝ^" n:65 => EuclideanSpace ℝ (Fin n)
+
 open scoped EuclideanGeometry
 
 namespace Erdos1084

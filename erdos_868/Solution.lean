@@ -31,6 +31,15 @@ open Filter
 
 open scoped Pointwise
 
+namespace Set
+
+/-- A set is an asymptotic additive basis of order `n` if cofinitely many elements
+can be expressed as sums of `n` elements of the set. -/
+def IsAsymptoticAddBasisOfOrder {M : Type*} [AddCommMonoid M] (A : Set M) (n : ℕ) : Prop :=
+  ∀ᶠ a in cofinite, a ∈ n • A
+
+end Set
+
 namespace Erdos868
 
 /-- The number of ways in which a natural `n` can be written as the sum of
@@ -164,13 +173,13 @@ theorem erdos_868.variants.fixed_ε :
         rcases lt_trichotomy (f a) (g a) with hlt | he | hgt
         · apply mul_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr hlt.le)
           apply sub_nonneg.mpr
-          exact Finset.prod_le_prod (fun j hj => (hn j (hin j hj)).2)
+          exact Finset.prod_le_prod₀ (fun j hj => (hn j (hin j hj)).2)
             (fun j hj => le_of_not_gt (fun h' => (not_lt_of_ge (hc' j hj))
               (mul_pos_of_neg_of_neg (sub_neg.mpr hlt) (sub_neg.mpr h'))))
         · simp [he]
         · apply mul_nonpos_of_nonneg_of_nonpos (sub_nonneg.mpr hgt.le)
           apply sub_nonpos.mpr
-          exact Finset.prod_le_prod (fun j hj => (hn j (hin j hj)).1)
+          exact Finset.prod_le_prod₀ (fun j hj => (hn j (hin j hj)).1)
             (fun j hj => le_of_not_gt (fun h' => (not_lt_of_ge (hc' j hj))
               (mul_pos (sub_pos.mpr hgt) (sub_pos.mpr h'))))
       have hnn := div_nonneg (add_nonneg (hn a ha').1 (hn a ha').2) (by norm_num : (0 : ℝ) ≤ 2)
@@ -268,11 +277,7 @@ theorem erdos_868.variants.fixed_ε :
     have ht : (2 : ℕ) • S = S + S := by
       change (1 + 1 : ℕ) • S = S + S
       simp only [add_nsmul, one_nsmul]
-    have he (s : Set ℕ) : sᶜ.Finite ↔ ∀ᶠ n : ℕ in atTop, n ∈ s := by
-      rw [← Nat.cofinite_eq_atTop] <;> rfl
-    have hat (s : Set ℕ) : s ∈ (atTop : Filter ℕ) ↔ ∃ N, ∀ n ≥ N, n ∈ s :=
-      Filter.eventually_atTop
-    simp [Set.IsAsymptoticAddBasisOfOrder, he, Nat.cofinite_eq_atTop, hat,
+    simp only [Set.IsAsymptoticAddBasisOfOrder, Nat.cofinite_eq_atTop,
       Filter.eventually_atTop, ht, Set.mem_add, covers, rep]
   have extend {N : ℕ} {S : Set ℕ} (hcov : covers S N) (hs : Summable (w S))
       (P b : ℕ) (hb : b ∈ S) :

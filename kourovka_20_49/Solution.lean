@@ -30,7 +30,7 @@ by A. Lucchini
 
 @[expose] public section
 
-namespace Kourovka.«20.49»
+namespace Kourovka.Problem20_49
 
 /--
 Is it true that any finite group contains a $2$-generated subgroup with the same exponent?
@@ -525,4 +525,4 @@ theorem kourovka_20_49.variants.solvable :
   rw [map_pow, map_one]
   exact congrArg (fun w : V => (w : G)) (Monoid.pow_exponent_eq_one (⟨f z, hz⟩ : V))
 
-end Kourovka.«20.49»
+end Kourovka.Problem20_49

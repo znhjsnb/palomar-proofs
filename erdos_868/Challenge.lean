@@ -31,6 +31,15 @@ open Filter
 
 open scoped Pointwise
 
+namespace Set
+
+/-- A set is an asymptotic additive basis of order `n` if cofinitely many elements
+can be expressed as sums of `n` elements of the set. -/
+def IsAsymptoticAddBasisOfOrder {M : Type*} [AddCommMonoid M] (A : Set M) (n : ℕ) : Prop :=
+  ∀ᶠ a in cofinite, a ∈ n • A
+
+end Set
+
 namespace Erdos868
 
 /-- The number of ways in which a natural `n` can be written as the sum of

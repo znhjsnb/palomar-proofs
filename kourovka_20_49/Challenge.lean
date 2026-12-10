@@ -30,7 +30,7 @@ by A. Lucchini
 
 @[expose] public section
 
-namespace Kourovka.«20.49»
+namespace Kourovka.Problem20_49
 
 /--
 Is it true that any finite group contains a $2$-generated subgroup with the same exponent?
@@ -45,4 +45,4 @@ theorem kourovka_20_49.variants.solvable :
       ∃ a b : G, Monoid.exponent (Subgroup.closure {a, b}) = Monoid.exponent G := by
   sorry
 
-end Kourovka.«20.49»
+end Kourovka.Problem20_49

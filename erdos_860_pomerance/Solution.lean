@@ -150,12 +150,12 @@ theorem erdos_860.variants.erdos_pomerance_upper :
       · have large {i : I} (hi : i ∈ s) : k < p i := lt_of_not_ge fun h => hs ⟨i, hi, h⟩
         have prodBound : R.prod id ≤ 4 ^ n := by
           refine le_trans ?_ (open Nat in primorial_le_four_pow n)
-          exact Finset.prod_le_prod_of_subset_of_one_le' hR fun q hq _ =>
+          exact Finset.prod_le_prod_of_subset_of_one_le hR fun q hq _ =>
             (Finset.mem_filter.mp hq).2.pos
         have hpow : n ^ s.card ≤ (4 ^ n) ^ 4 := calc
           _ = R.prod (fun _ => n) := by simp [hRc]
           _ ≤ R.prod (fun q => q ^ 4) := by
-            apply Finset.prod_le_prod'
+            apply Finset.prod_le_prod
             intro q hq
             obtain ⟨i, hi, rfl⟩ := Finset.mem_image.mp hq
             exact hn4.trans (Nat.pow_le_pow_left (large hi).le _)
@@ -366,5 +366,9 @@ theorem erdos_860.variants.erdos_pomerance_upper :
   simp only [he, Real.norm_eq_abs, abs_of_nonneg (show 0 ≤ (h n : ℝ) by positivity),
     abs_of_nonneg (div_nonneg (mul_nonneg hn0.le hx.le) hy.le)]
   rw [← mul_div_assoc, le_div_iff₀ hy]
+  have hby := mul_le_mul_of_nonneg_right hb hy.le
+  have hky' := mul_le_mul_of_nonneg_right hky (show 0 ≤ (n : ℝ) + 1 by positivity)
+  have hnx := mul_le_mul_of_nonneg_right hn1.le hx.le
+  nlinarith only [hby, hky', hnx, hyx, hx.le]
 
 end Erdos860

@@ -48,10 +48,6 @@ namespace Erdos812
 local notation "R" => hypergraphRamsey 2
 
 /--
-Is it true that $\frac{R(n+1)}{R(n)}\geq 1+c$ for some constant $c>0$, for all large $n$?
--/
-
-/--
 Burr, Erdős, Faudree, and Schelp [BEFS89] proved that $R(n+1)-R(n) \geq 4n-8$ for all $n\geq 2$.
 -/
 theorem erdos_812.variants.lower_bound :

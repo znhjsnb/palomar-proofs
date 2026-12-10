@@ -34,8 +34,10 @@ def IsSidon {α : Type*} [AddCommMonoid α] (A : Set α) : Prop :=
 
 namespace Finset
 
+open scoped Classical
+
 /-- The maximum size of a Sidon set in the supplied `Finset`. -/
-def maxSidonSubsetCard {α : Type*} [AddCommMonoid α] (A : Finset α) [DecidableEq α] : ℕ :=
+noncomputable def maxSidonSubsetCard {α : Type*} [AddCommMonoid α] (A : Finset α) [DecidableEq α] : ℕ :=
   (A.powerset.filter fun B : Finset α ↦ IsSidon (B : Set α)).sup Finset.card
 
 end Finset
@@ -54,6 +56,7 @@ theorem le_maxSidonSubsetCard_iff {α : Type*} [AddCommMonoid α] [DecidableEq �
     (n : ℕ) (hn : 0 < n) (A : Finset α) :
     n ≤ A.maxSidonSubsetCard ↔
       ∃ B ⊆ A, B.card = n ∧ IsSidon (B : Set α) := by
+  classical
   rw [Finset.maxSidonSubsetCard, Finset.le_sup_iff hn]
   constructor
   · rintro ⟨B, hB, hnB⟩

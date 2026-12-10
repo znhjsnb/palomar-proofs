@@ -40,9 +40,17 @@ def subsetSums {M : Type*} [AddCommMonoid M] (A : Set M) : Set M :=
 def IsAddComplete {M : Type*} [AddCommMonoid M] [Preorder M] (A : Set M) : Prop :=
   ∀ᶠ k in Filter.atTop, k ∈ subsetSums A
 
-namespace Erdos345
+namespace IsAddComplete
 
-open IsAddComplete
+def thresholds (A : Set ℕ) : Set ℕ :=
+  {m | ∀ n, m ≤ n → n ∈ subsetSums A}
+
+noncomputable def threshold (A : Set ℕ) : ℕ :=
+  sInf (thresholds A)
+
+end IsAddComplete
+
+namespace Erdos345
 
 /-- The set of $k$-th powers of positive integers. -/
 

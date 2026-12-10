@@ -222,7 +222,6 @@ These establish key countability and boundedness properties of ω₁.
 
 /-- The set of countable ordinals, expressed using Mathlib's `ω_ 1`. -/
 abbrev Omega1 := {o : Ordinal.{0} // o < ω_ 1}
-← lt_aleph_one_iff, ← lt_omega_iff_card_lt]
 
 set_option backward.isDefEq.respectTransparency false in
 /-- Initial segments of ω₁ (as sets of `Omega1` elements) are countable.

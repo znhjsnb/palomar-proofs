@@ -48,6 +48,20 @@ open Polynomial Erdos1043
 def openLevelSet (f : Polynomial ℂ) : Set ℂ :=
   {z : ℂ | ‖f.eval z‖ < 1}
 
+private lemma prod_le_prod_real {ι : Type*} {s : Finset ι} {f g : ι → ℝ}
+    (hf : ∀ i ∈ s, 0 ≤ f i) (hfg : ∀ i ∈ s, f i ≤ g i) :
+    (∏ i ∈ s, f i) ≤ ∏ i ∈ s, g i := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simp
+  | insert a s ha ih =>
+    rw [Finset.prod_insert ha, Finset.prod_insert ha]
+    have hs {i} (hi : i ∈ s) : i ∈ insert a s := Finset.mem_insert_of_mem hi
+    have hfa := hf a (Finset.mem_insert_self a s)
+    have hfga := hfg a (Finset.mem_insert_self a s)
+    exact mul_le_mul hfga (ih (fun i hi => hf i (hs hi)) (fun i hi => hfg i (hs hi)))
+      (Finset.prod_nonneg fun i hi => hf i (hs hi)) (hfa.trans hfga)
+
 /--
 On the other hand, if $0<r\leq 1$, then the answer is yes, as also shown by Pommerenke [Po61].
 -/
@@ -825,7 +839,7 @@ theorem erdos_1048.variants.diam_gt_two_sub_sq (r : ℝ) (hr₀ : (Real.sqrt 5 -
   have q0 : q.eval 0 = 1 := by simp [eqv]
   have cmp {z : ℂ} (hz : ‖z‖ ≤ 1) : ‖f.eval z‖ ≤ ‖q.eval z‖ := by
     simp only [ef, eqv, norm_prod]
-    apply Finset.prod_le_prod (fun _ _ => norm_nonneg _)
+    apply prod_le_prod_real (fun _ _ => norm_nonneg _)
     intro i _
     have H : ‖1 - star (a i) * z‖ ^ 2 - ‖z - a i‖ ^ 2 =
         (1 - ‖a i‖ ^ 2) * (1 - ‖z‖ ^ 2) := by
@@ -1045,7 +1059,7 @@ theorem erdos_1048.variants.diam_gt_two_sub_sq (r : ℝ) (hr₀ : (Real.sqrt 5 -
     rw [ef, norm_prod]
     calc
       _ ≤ ∏ i, Real.exp (A - t * v i) :=
-        Finset.prod_le_prod (fun _ _ => norm_nonneg _) (fun i _ => H i)
+        prod_le_prod_real (fun _ _ => norm_nonneg _) (fun i _ => H i)
       _ ≤ 1 := by rw [← Real.exp_sum]; simpa using Real.exp_le_exp.mpr hsum
   have mem (t : ℝ) (ht : t ∈ Set.Icc (s - R) (s + R)) : P t ∈ K := hI ⟨t, ht, rfl⟩
   by_cases h : s ≤ r ^ 2 / 2

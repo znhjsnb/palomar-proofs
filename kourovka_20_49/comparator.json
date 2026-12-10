@@ -2,7 +2,7 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "Kourovka.\u00ab20.49\u00bb.kourovka_20_49.variants.solvable"
+    "Kourovka.Problem20_49.kourovka_20_49.variants.solvable"
   ],
   "definition_names": [],
   "permitted_axioms": [

@@ -52,6 +52,42 @@ namespace Erdos750
 Vertices of the generalised Mycielskian $M_s(G)$: $s$ copies of the vertices of $G$, one per
 level, and a single apex.
 -/
+abbrev MycVerts (s : ℕ) (V : Type u) : Type u := (Fin s × V) ⊕ Unit
+
+/--
+Adjacency of the generalised Mycielskian, before `SimpleGraph.fromRel` packages it as a graph.
+
+Two level-`0` vertices are adjacent when the underlying vertices are; a level-`i` vertex and a
+level-`i + 1` vertex are adjacent when the underlying vertices are; and the apex is adjacent to
+every vertex on the top level. The relation is already symmetric and irreflexive, so `fromRel`
+changes nothing about it.
+-/
+def MycAdj (s : ℕ) {V : Type u} (G : SimpleGraph V) : MycVerts s V → MycVerts s V → Prop
+  | Sum.inl (i, u), Sum.inl (j, v) =>
+      (i.val = 0 ∧ j.val = 0 ∧ G.Adj u v) ∨ (j.val = i.val + 1 ∧ G.Adj u v) ∨
+        (i.val = j.val + 1 ∧ G.Adj u v)
+  | Sum.inl (i, _), Sum.inr () => i.val + 1 = s
+  | Sum.inr (), Sum.inl (i, _) => i.val + 1 = s
+  | Sum.inr (), Sum.inr () => False
+
+/--
+The **generalised Mycielskian** $M_s(G)$. $M_2(G)$ is the classical Mycielskian, and $M_1(G)$
+adds a vertex joined to everything.
+-/
+def genMyc (s : ℕ) {V : Type u} (G : SimpleGraph V) : SimpleGraph (MycVerts s V) :=
+  .fromRel (MycAdj s G)
+
+/--
+`G` belongs to the class $M_r$, meaning it is built from $K_2$ by $r - 2$ generalised
+Mycielskians. Stiebitz's theorem is about this class and not about arbitrary graphs: it is false
+that $\chi(M_s(H)) = \chi(H) + 1$ for every $H$ and every $s$.
+-/
+def IsRecursivelyBuiltMr : ∀ (_r : ℕ) {_V : Type u} (_G : SimpleGraph _V), Prop
+  | 0, _, _ => False
+  | 1, _, _ => False
+  | 2, _, G => Nonempty (G ≃g completeGraph (Fin 2))
+  | r + 3, _, G => ∃ (W : Type u) (H : SimpleGraph W) (s : ℕ),
+      1 ≤ s ∧ IsRecursivelyBuiltMr (r + 2) H ∧ Nonempty (G ≃g genMyc s H)
 
 /--
 In [ErHa67b] Erdős and Hajnal prove this for $f(m)\geq cm$ for all $c>1/4$.

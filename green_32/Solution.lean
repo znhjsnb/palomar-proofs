@@ -371,7 +371,7 @@ theorem green_32.variants.finite_field :
             (fun t => if h : t = j then f ⟨i, hi_mem⟩
               else f ⟨t, Finset.mem_erase.mpr ⟨h, Finset.mem_univ t⟩⟩) s,
           ⟨fun t => by simp only [Fin.addCases_left],
-           by simp only [Fin.addCases_right, dite_eq_right hij, dite_eq_left rfl]⟩⟩
+           by simp only [Fin.addCases_right, dite_eq_right hij, dite_eq_left True.intro]⟩⟩
       left_inv := by
         rintro ⟨w, hw₁, hw₂⟩
         apply Subtype.ext
@@ -380,7 +380,7 @@ theorem green_32.variants.finite_field :
         · simp only [Fin.addCases_left, hw₁ t]
         · by_cases h : t = j
           · subst h
-            simp only [Fin.addCases_right, dite_eq_left rfl, hw₂]
+            simp only [Fin.addCases_right, dite_eq_left True.intro, hw₂]
           · simp only [Fin.addCases_right, dite_eq_right h]
       right_inv := by
         intro f

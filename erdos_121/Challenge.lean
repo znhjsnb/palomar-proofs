@@ -18,7 +18,7 @@ module
 public import Mathlib
 
 /-!
-# Erdős Problem 121
+# Erdős Problem 121: Sets with No Perfect-Square Product of Three Distinct Elements
 
 *References:*
 - [erdosproblems.com/121](https://www.erdosproblems.com/121)
@@ -28,8 +28,8 @@ public import Mathlib
 - [Er97e] Erdős, Paul, *Some of my favourite unsolved problems*. Math. Japon. (1997), 527-537.
 - [Er98] Erdős, Paul, *Some of my new and almost new problems and results in combinatorial number
   theory*. Number theory (Eger, 1996) (1998), 169-180.
-- [ESS95] Erdős, P. and Sárközy, A. and Sós, V. T., *On product representations of powers. I*.
-  European J. Combin. (1995), 567-588.
+- [ESS95] Erdős, P. and Sárközy, A. and Sós, V. T., *On Product Representations of Powers, I*.
+  European J. Combin. 16 (1995), 567–588. [DOI](https://doi.org/10.1016/0195-6698%2895%2990039-X).
 - [Er38] P. Erdős, *On sequences of integers no one of which divides the product of two others
   and on related problems*. Tomsk. Gos. Univ. Ucen Zap. (1938), 74-82.
 - [Ta24] Tao, T., *On product representations of squares*. arXiv:2405.11610 (2024).
@@ -48,7 +48,9 @@ noncomputable def F (k N : ℕ) : ℕ :=
   sSup {m : ℕ | ∃ A : Finset ℕ, A ⊆ Finset.Icc 1 N ∧
     (∀ S ⊆ A, S.card = k → ¬ IsSquare (∏ n ∈ S, n)) ∧ A.card = m}
 
-/-- Erdős, Sós, and Sárközy [ESS95] proved $F_3(N) = (1-o(1))N$. -/
+/-- The maximum size $F_3(N)$ of a subset of $\{1,\ldots,N\}$ in which no three distinct
+elements have a perfect-square product is asymptotic to $N$, by Erdős, Sárközy, and Sós
+[ESS95, Theorem 2]. -/
 theorem erdos_121.variants.three : (fun N : ℕ => (F 3 N : ℝ)) ~[atTop] fun N : ℕ => (N : ℝ) := by
   sorry
 

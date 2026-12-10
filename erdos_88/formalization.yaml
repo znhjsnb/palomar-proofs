@@ -2,8 +2,9 @@
 version: v0.4
 project:
   name: 'Erdos Problem 88: Erdos-McKay Variant on Induced Subgraph Edge Counts'
-  description: Lean 4 formalization of erdos_88.variants.erdos_mckay on Ramsey-type graphs realizing linearly
-    many distinct induced edge counts.
+  description: Lean 4 formalization of erdos_88.variants.erdos_mckay. For every epsilon > 0, there is a delta > 0
+    such that each n-vertex graph with clique and independence numbers both less than epsilon * log n has
+    an induced subgraph with exactly m edges for each integer m from 0 through floor(delta * (log n)^2).
   authors:
   - znhjsnb
   license: Apache-2.0

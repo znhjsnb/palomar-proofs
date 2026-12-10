@@ -1,9 +1,9 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 version: v0.4
 project:
-  name: 'Erdos Problem 121: Tao''s Three-Term Variant on Pairwise-Sum Products'
-  description: Lean 4 formalization of erdos_121.variants.three showing F_3(N) = (1 - o(1)) N on square-free/product
-    constraints.
+  name: 'Erdős Problem 121: Sets with No Perfect-Square Product of Three Distinct Elements'
+  description: Lean 4 formalization of F_3(N) ~ N as N tends to infinity, where F_3(N) is the maximum
+    size of a subset of {1, ..., N} in which no three distinct elements have a perfect-square product.
   authors:
   - znhjsnb
   license: Apache-2.0
@@ -16,13 +16,16 @@ classification:
   - 11B75
   - 11N99
 sources:
-- title: 'Erdos Problem 121: Tao''s Three-Term Variant on Pairwise-Sum Products'
+- title: 'Erdős Problem 121'
   id: https://www.erdosproblems.com/121
   type: web discussion
   location: erdosproblems.com/121
   relationship: independently-proves
   author_endorsement: not-contacted
-  note: Independently proves Erdos121.erdos_121.variants.three.
+  note: The Lean formalization independently proves the asymptotic F_3(N) ~ N established by
+    P. Erdős, A. Sárközy, and V. T. Sós in "On Product Representations of Powers, I",
+    European Journal of Combinatorics 16 (1995), 567–588, Theorem 2.
+    https://doi.org/10.1016/0195-6698(95)90039-X
 related_formalizations:
 - id: https://github.com/google-deepmind/formal-conjectures
   relationship: builds-on

@@ -2,8 +2,8 @@
 version: v0.4
 project:
   name: 'Erdos Problem 868: Fixed-Epsilon Variant on Additive Bases'
-  description: Lean 4 formalization of erdos_868.variants.fixed_ε on asymptotic additive bases and essential
-    components.
+  description: Lean 4 formalization of erdos_868.variants.fixed_ε on the existence of minimal
+    asymptotic additive subbases of order two.
   authors:
   - znhjsnb
   license: Apache-2.0

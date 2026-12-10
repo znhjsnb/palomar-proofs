@@ -3,8 +3,8 @@ version: v0.4
 project:
   name: 'Erdos Problem 214: EGMRSS Bounds 3 <= k <= 10^12'
   description: Lean 4 formalization of the Erdos-Graham-Montgomery-Rothschild-Spencer-Straus bounds 3
-    <= k <= 10^12 on the maximum number of points guaranteed a congruent red copy in every unit-distance-avoiding
-    subset of R^2.
+    <= k <= 10^12, where k is the largest integer such that the red complement of every blue subset of R^2
+    with no pair of points at distance 1 contains a congruent copy of every k-point configuration.
   authors:
   - znhjsnb
   license: Apache-2.0

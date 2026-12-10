@@ -1,9 +1,10 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 version: v0.4
 project:
-  name: 'Erdos Problem 595: Finite Folkman K4-Free Edge-Coloring Graph'
-  description: Lean 4 formalization of Folkman's theorem (erdos_595.variants.folkman_finite) constructing
-    finite K4-free graphs not equal to a union of k triangle-free graphs.
+  name: 'Erdos Problem 595: Finite Multicolor Edge Ramsey Theorem for K4-Free Graphs'
+  description: Lean 4 formalization of the result that for every positive integer n, some finite
+    K4-free graph is not the union of n triangle-free graphs. Folkman proved the two-color edge case
+    in 1970, and Nešetřil and Rödl extended it to arbitrarily many edge colors.
   authors:
   - znhjsnb
   license: Apache-2.0
@@ -16,7 +17,7 @@ classification:
   - 05C35
   - 05D10
 sources:
-- title: 'Erdos Problem 595: Finite Folkman K4-Free Edge-Coloring Graph'
+- title: 'Erdos Problem 595: Finite Multicolor Edge Ramsey Theorem for K4-Free Graphs'
   id: https://www.erdosproblems.com/595
   type: web discussion
   location: erdosproblems.com/595

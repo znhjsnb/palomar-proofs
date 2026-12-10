@@ -2,8 +2,10 @@
 version: v0.4
 project:
   name: 'Erdos Problem 1111: El-Zahar-Erdos Variant on Chi-Boundedness'
-  description: Lean 4 formalization of the El-Zahar-Erdos variant for Erdos Problem 1111 on triangle-free
-    graphs and anticomplete subsets.
+  description: Lean 4 formalization of the El-Zahar-Erdos variant for Erdos Problem 1111. For every positive
+    integer t, there is a positive threshold d such that every finite graph with no clique of size t and
+    chromatic number at least d contains two anticomplete induced subgraphs, each of chromatic number
+    at least 3.
   authors:
   - znhjsnb
   license: Apache-2.0

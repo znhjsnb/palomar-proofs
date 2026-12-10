@@ -1,9 +1,9 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 version: v0.4
 project:
-  name: 'Erdos Problem 816: Chen-Ma Bound on Same-Degree Non-Adjacent Pairs'
-  description: Lean 4 formalization of the Chen-Ma variant of Erdos Problem 816 on graphs with n^2/4+1
-    edges and equal-degree pairs.
+  name: 'Erdos Problem 816: Chen and Ma on Length-Three Paths with Equal-Degree Endpoints'
+  description: For n ≥ 600, every simple graph on 2n+1 vertices with at least n^2+n edges contains a
+    simple path of length three with equal-degree endpoints, except for graphs isomorphic to K_{n,n+1}.
   authors:
   - znhjsnb
   license: Apache-2.0
@@ -16,7 +16,16 @@ classification:
   - 05C35
   - 05D10
 sources:
-- title: 'Erdos Problem 816: Chen-Ma Bound on Same-Degree Non-Adjacent Pairs'
+- title: A problem of Erdős and Hajnal on paths with equal-degree endpoints
+  authors:
+  - Kaizhe Chen
+  - Jie Ma
+  id: https://arxiv.org/abs/2503.19569
+  type: preprint
+  location: Theorem 2
+  relationship: independently-proves
+  note: Erdos816.erdos_816.variants.chen_ma formalizes the path-existence implication of Theorem 2.
+- title: 'Erdos Problem 816: Chen and Ma on Length-Three Paths with Equal-Degree Endpoints'
   id: https://www.erdosproblems.com/816
   type: web discussion
   location: erdosproblems.com/816

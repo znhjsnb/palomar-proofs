@@ -37,16 +37,16 @@ namespace Erdos816
 
 open scoped Classical in
 /--
-`G` contains two vertices of the same degree which are joined by a path of length `3`.
+`G` contains a simple path of length `3` whose endpoints have equal degree.
 -/
 def HasEqualDegreePathThree {V : Type*} [Fintype V] (G : SimpleGraph V) : Prop :=
   ∃ u v : V, u ≠ v ∧ G.degree u = G.degree v ∧ ∃ p : G.Walk u v, p.IsPath ∧ p.length = 3
 
 open scoped Classical in
 /--
-Chen and Ma [ChMa25] proved that, provided $n\geq 600$, all graphs with $2n+1$ vertices and at
-least $n^2+n$ edges contain two vertices of the same degree joined by a path of length $3$, except
-$K_{n,n+1}$.
+Chen and Ma [ChMa25, Theorem 2] proved that for $n\geq 600$, every simple graph on $2n+1$ vertices
+with at least $n^2+n$ edges contains a simple path of length $3$ with equal-degree endpoints, except
+for graphs isomorphic to the complete bipartite graph $K_{n,n+1}$.
 -/
 theorem erdos_816.variants.chen_ma : ∀ n : ℕ, 600 ≤ n →
     ∀ G : SimpleGraph (Fin (2 * n + 1)), n ^ 2 + n ≤ G.edgeFinset.card →

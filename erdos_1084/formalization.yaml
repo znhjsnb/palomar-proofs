@@ -2,8 +2,10 @@
 version: v0.4
 project:
   name: 'Erdos Problem 1084: Unit Distances in Planar 1-Separated Point Sets'
-  description: Lean 4 formalization of Erdos's upper bound f_2(n) < 3n - c sqrt(n) for unit-distance pairs
-    in 1-separated planar point sets.
+  description: Lean 4 formalization of Erdős's classical planar upper bound f_2(n) < 3n - c sqrt(n)
+    for some c > 0 and all n >= 1, where f_2(n) counts the maximum number of unit-distance pairs in
+    1-separated planar point sets. Harborth (1974) determined the exact value f_2(n) = ⌊3n − √(12n − 3)⌋
+    for n >= 1.
   authors:
   - znhjsnb
   license: Apache-2.0

@@ -2,8 +2,9 @@
 version: v0.4
 project:
   name: 'Erdos Problem 615: Sudakov Ramsey-Type Independent Set Bound'
-  description: Lean 4 formalization of Sudakov's theorem variant for Erdos Problem 615 relating K4-free
-    / K_{1,k}-free graph independence numbers.
+  description: Lean 4 formalization of Sudakov's result for Erdos Problem 615. Every K4-free graph
+    on n vertices with independence number at most n exp(-f(n)) has o(n^2) edges as n tends to infinity
+    whenever f(n)/sqrt(log n) tends to infinity.
   authors:
   - znhjsnb
   license: Apache-2.0

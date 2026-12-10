@@ -1,9 +1,9 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 version: v0.4
 project:
-  name: 'Erdos Problem 267: Irrationality of Reciprocal Fibonacci Subsequence Sums'
-  description: Lean 4 formalization of erdos_267.variants.fibonacci_inverse_sum on irrationality of sums
-    of reciprocals along rapidly growing Fibonacci indices.
+  name: 'Erdos Problem 267: Irrationality of the Reciprocal Fibonacci Constant'
+  description: Lean 4 formalization of the irrationality of the reciprocal Fibonacci constant,
+    the sum of the reciprocals of the positive-index Fibonacci numbers.
   authors:
   - znhjsnb
   license: Apache-2.0
@@ -16,7 +16,7 @@ classification:
   - 11B75
   - 11N99
 sources:
-- title: 'Erdos Problem 267: Irrationality of Reciprocal Fibonacci Subsequence Sums'
+- title: 'Erdos Problem 267'
   id: https://www.erdosproblems.com/267
   type: web discussion
   location: erdosproblems.com/267

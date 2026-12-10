@@ -50,8 +50,11 @@ noncomputable
 def ncard_add_repr (A : Set ℕ) (o : ℕ) (n : ℕ) : ℕ :=
   { a : Fin o → ℕ | Monotone a ∧ Set.range a ⊆ A ∧ ∑ i, a i = n }.ncard
 
-/-- Erdős and Nathanson proved that this is true if $f(n) > c \log n$ for all large $n$, for
-some fixed constant $c > (\log \frac{4}{3})^{-1}$. -/
+/-- Erdős and Nathanson proved that if an asymptotic additive basis $A$ of order two has
+more than $c \log n$ representations of $n$ as a sum of two elements of $A$, counted up to
+order, for all sufficiently large $n$ and some fixed $c > (\log \frac{4}{3})^{-1}$, then $A$
+contains an asymptotic additive subbasis of order two that loses this property when any
+one of its elements is removed. -/
 theorem erdos_868.variants.fixed_ε :
     ∀ᵉ (A : Set ℕ) (c > (Real.log (4 / 3))⁻¹), A.IsAsymptoticAddBasisOfOrder 2 →
       (∀ᶠ (n : ℕ) in atTop, c * Real.log n < ncard_add_repr A 2 n) → ∃ B ⊆ A,

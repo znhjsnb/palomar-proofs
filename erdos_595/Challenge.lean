@@ -25,10 +25,9 @@ public import Mathlib
 - [Er87] Erdős, Paul, Problems and results on set systems and hypergraphs. Extremal problems
   for finite sets (Visegrád, 1991), Bolyai Soc. Math. Stud. (1994), 217-227.
 - [Fo70] Folkman, Jon, Graphs with monochromatic complete subgraphs in every edge coloring.
-  SIAM J. Appl. Math. (1970), 19:340-345.
-- [NeRo75] Nešetřil, Jaroslav and Rödl, Vojtěch, Type theory of partition problems of graphs.
-  Recent advances in graph theory (Proc. Second Czechoslovak Sympos., Prague, 1974),
-  Academia, Prague (1975), 405-412.
+  SIAM J. Appl. Math. 18 (1970), 19–24.
+- [NeRo76] Nešetřil, Jaroslav and Rödl, Vojtěch, The Ramsey property for graphs with forbidden
+  complete subgraphs. J. Combin. Theory Ser. B 20 (1976), 243–249.
 -/
 
 @[expose] public section
@@ -42,17 +41,16 @@ namespace Erdos595
 -/
 
 /--
-**Folkman–Nešetřil–Rödl (finite version) [Fo70, NeRo75]**: For every `n ≥ 1`, there exists a
-graph `G` (on a finite vertex set) that contains no $K_4$ and whose edges cannot be covered by
-`n` triangle-free graphs.
+**Finite analogue of Erdős Problem 595.** For every `n ≥ 1`, there exists a finite $K_4$-free
+graph `G` that is not the union of `n` triangle-free graphs.
 
 More precisely: for every `n : ℕ` with `1 ≤ n`, there exist a finite type `V` and a graph
 `G : SimpleGraph V` with:
 1. `G.CliqueFree 4` (no $K_4$), and
 2. For every family `H : Fin n → SimpleGraph V` of triangle-free graphs, `G ≠ ⨆ i, H i`.
 
-This is the finite analogue of Problem 595. The proofs of Folkman [Fo70] and Nešetřil–Rödl
-[NeRo75] give different explicit constructions.
+Folkman [Fo70] proved the two-color edge case. Nešetřil and Rödl [NeRo76] extended it to every
+positive number of edge colors.
 -/
 theorem erdos_595.variants.folkman_finite :
     ∀ n : ℕ, 1 ≤ n →

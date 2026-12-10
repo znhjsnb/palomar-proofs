@@ -53,9 +53,9 @@ noncomputable def minNewEdges {V : Type*} (r : ℕ) (G : SimpleGraph V) : ℕ :=
     G ≤ H ∧ H.CliqueFree 3 ∧ H.ediam ≤ r ∧ (H \ G).edgeSet.ncard = k}
 
 /--
-Erdős, Gyárfás and Ruszinkó [EGR98]: there is a constant $c > 0$ such that for every
-$n$ there exist connected triangle-free graphs $G$ on $n$ vertices with
-$h_3(G) \geq n - c$.
+Erdős, Gyárfás and Ruszinkó [EGR98] show that there is a real constant $c > 0$ such
+that for every positive integer $n$ there is a connected triangle-free graph $G$
+on $n$ vertices with $h_3(G) \geq n - c$.
 -/
 theorem erdos_619.variants.h_three_lower :
     ∃ c > (0 : ℝ), ∀ n : ℕ, 0 < n →

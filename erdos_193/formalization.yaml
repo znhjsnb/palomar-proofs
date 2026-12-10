@@ -2,8 +2,8 @@
 version: v0.4
 project:
   name: 'Erdos Problem 193: Collinear Points in Bounded-Step Walks in Z^2'
-  description: Lean 4 formalization of erdos_193_z2 proving that any infinite bounded-step walk in Z^2
-    contains three collinear points.
+  description: Lean 4 formalization of erdos_193_z2 proving that every bounded-step walk in Z^2
+    visiting infinitely many distinct lattice points contains three distinct collinear points.
   authors:
   - znhjsnb
   license: Apache-2.0

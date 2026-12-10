@@ -3,8 +3,8 @@ version: v0.4
 project:
   name: 'Erdos Problem 1128: Prikry-Mills Counterexamples (Abstract & Explicit omega_1)'
   description: Lean 4 formalization of both Prikry-Mills 2-colouring counterexamples for Erdos Problem
-    1128 (erdos_1128.prikryMills and erdos_1128.variants.prikryMills_explicit), proving no countable box
-    A_1 x B_1 x C_1 is monochromatic.
+    1128 (erdos_1128.prikryMills and erdos_1128.variants.prikryMills_explicit). Each theorem gives a
+    2-colouring with no monochromatic box A_1 x B_1 x C_1 whose three factors are countably infinite.
   authors:
   - znhjsnb
   license: Apache-2.0

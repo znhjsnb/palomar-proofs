@@ -2,8 +2,9 @@
 version: v0.4
 project:
   name: 'Erdos Problem 636: Best-Possible Exponent in Distinct Induced Subgraph Parameters'
-  description: Lean 4 formalization of erdos_636.variants.best_possible showing tightness of the n^2/2
-    threshold for distinct (|V|, |E|) induced subgraphs.
+  description: Lean 4 formalization of erdos_636.variants.best_possible, establishing that for all
+    sufficiently large n there are n-vertex graphs with clique and independence numbers O(log n)
+    that realize O(n^(5/2)) distinct induced-subgraph (|V|, |E|) pairs.
   authors:
   - znhjsnb
   license: Apache-2.0

@@ -2,7 +2,8 @@
 version: v0.4
 project:
   name: 'Erdos Problem 965: Generalization of Erdos-Szekeres / Sumset Variant'
-  description: Lean 4 formalization of erdos_965.variants.generalization on distinct pair-sum primes.
+  description: There is a single two-colouring of the reals such that, for every integer k ≥ 2 and every
+    uncountable subset A of the reals, the sums of k distinct elements of A take both colours.
   authors:
   - znhjsnb
   license: Apache-2.0

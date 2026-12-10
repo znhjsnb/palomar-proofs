@@ -35,9 +35,9 @@ def IsDistinctTotientRun (n K : ℕ) : Prop :=
   (Set.Icc (n + 1) (n + K)).InjOn totient
 
 /--
-Erdős, Pomerance, and Sárközy [EPS87] proved that if φ(n+k) are all distinct for 1 ≤ k ≤ K then
-K ≤ n / exp(c (log n)^{1/3}) for some constant c > 0.
-Here we state the existence of such a constant c.
+Erdős, Pomerance, and Sárközy [EPS87] proved that there is a constant c > 0 such that,
+for all sufficiently large n and every K, if the values φ(n+k) for 1 ≤ k ≤ K are all distinct,
+then K ≤ n / exp(c (log n)^{1/3}).
 -/
 theorem erdos_1004.variants.le_of_isDistinctTotientRun :
     ∃ (c : ℝ) (hc : c > 0),

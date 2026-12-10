@@ -20,6 +20,10 @@ public import Mathlib
 /-!
 # Erdős Problem 1048
 
+Both bounds for the closed unit sublevel set $\{z \in \mathbb{C} : |f(z)| \leq 1\}$ concern
+the connected component containing $0$. In both, $f$ is a monic, nonconstant complex polynomial
+whose roots all have modulus at most $r$.
+
 *References:*
 - [erdosproblems.com/1048](https://www.erdosproblems.com/1048)
 - [EHP58] Erdős, P. and Herzog, F. and Piranian, G., *Metric properties of polynomials*.
@@ -49,7 +53,9 @@ def openLevelSet (f : Polynomial ℂ) : Set ℂ :=
   {z : ℂ | ‖f.eval z‖ < 1}
 
 /--
-On the other hand, if $0<r\leq 1$, then the answer is yes, as also shown by Pommerenke [Po61].
+Pommerenke [Po61] showed that if $0<r\leq 1$ and $f$ is a monic, nonconstant complex polynomial
+whose roots all have modulus at most $r$, then some connected component of the open unit sublevel
+set $\{z \in \mathbb{C} : |f(z)| < 1\}$ has diameter strictly greater than $2-r$.
 -/
 theorem erdos_1048.variants.r_le_one (r : ℝ) (hr₀ : 0 < r) (hr₁ : r ≤ 1) (f : ℂ[X])
     (hmonic : f.Monic) (hdeg : f.degree ≥ 1) (hroots : ∀ z ∈ f.roots, ‖z‖ ≤ r) :
@@ -58,8 +64,8 @@ theorem erdos_1048.variants.r_le_one (r : ℝ) (hr₀ : 0 < r) (hr₁ : r ≤ 1)
   sorry
 
 /--
-If $\frac{\sqrt{5}-1}{2}\leq r\leq 1$ then the component which contains $0$ must have
-diameter $>2-r^2$.
+If $\frac{\sqrt{5}-1}{2}\leq r\leq 1$, the connected component containing $0$ in the closed unit
+sublevel set has diameter strictly greater than $2-r^2$.
 -/
 theorem erdos_1048.variants.diam_gt_two_sub_sq (r : ℝ) (hr₀ : (Real.sqrt 5 - 1) / 2 ≤ r)
     (hr₁ : r ≤ 1) (f : ℂ[X]) (hmonic : f.Monic) (hdeg : f.degree ≥ 1)
@@ -68,8 +74,8 @@ theorem erdos_1048.variants.diam_gt_two_sub_sq (r : ℝ) (hr₀ : (Real.sqrt 5 -
   sorry
 
 /--
-If $1/2<r\leq \frac{\sqrt{5}-1}{2}$ then the component which contains $0$ must have
-diameter $>1/r$.
+If $1/2<r\leq \frac{\sqrt{5}-1}{2}$, the connected component containing $0$ in the closed unit
+sublevel set has diameter strictly greater than $1/r$.
 -/
 theorem erdos_1048.variants.diam_gt_inv_r (r : ℝ) (hr₀ : 1 / 2 < r)
     (hr₁ : r ≤ (Real.sqrt 5 - 1) / 2) (f : ℂ[X]) (hmonic : f.Monic) (hdeg : f.degree ≥ 1)

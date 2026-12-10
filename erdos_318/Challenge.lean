@@ -62,9 +62,9 @@ open Set Real
 
 namespace Erdos318
 
-/-- A set `A : Set ℕ` is said to have property `P₁` if for any nonconstant sequence
-`f : A → {-1, 1}`, one can always select a finite, nonempty subset `S ⊆ A \ {0}` such that
-`∑ n ∈ S, fₙ / n = 0`. This is defined in [Sa82b]. -/
+/-- A set `A : Set ℕ` has property `P₁` if every sign assignment `f : A \ {0} → {-1, 1}`
+that takes both signs admits a finite, nonempty subset `S ⊆ A \ {0}` such that
+`∑ n ∈ S, f(n) / n = 0`. This is defined in [Sa82b]. -/
 
 def P₁ (A : Set ℕ) : Prop := ∀ (f : ℕ → ℝ),
   f ∘ (Subtype.val : (A \ {0} : Set ℕ) → ℕ) ≠ (fun _ => 1) →
@@ -73,9 +73,9 @@ def P₁ (A : Set ℕ) : Prop := ∀ (f : ℕ → ℝ),
   ∃ S : Finset ℕ, S.Nonempty ∧ ↑S ⊆ A \ {0} ∧ ∑ n ∈ S, f n / n = 0
 
 /--
-Does the set of squares excluding 1 have property `P₁`?
-
-Larsen [La26] proved that this set does have property `P₁`.
+The set of natural-number squares with 1 removed has property `P₁`, as proved by Larsen [La26].
+Every nonconstant assignment of signs ±1 to the squares greater than 1 admits a finite, nonempty
+subset whose signed reciprocals sum to zero.
 -/
 theorem erdos_318.parts.ii : P₁ ({n | IsSquare n} \ {1}) := by
   sorry

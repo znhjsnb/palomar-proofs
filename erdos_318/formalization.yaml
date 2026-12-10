@@ -1,9 +1,10 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 version: v0.4
 project:
-  name: 'Erdos Problem 318 (Part II): Signed Reciprocal Sums on Squares Minus 1'
-  description: Lean 4 formalization of Erdos Problem 318 Part II on signed unit-fraction zero-sums over
-    positive-density subsets excluding squares other than 1.
+  name: 'Erdos Problem 318 (Part II): Signed Reciprocal Zero-Sums on Squares Excluding 1'
+  description: Lean 4 formalization of Erdos Problem 318 Part II. The set of natural-number squares
+    with 1 removed has density zero and satisfies property P₁. Every nonconstant assignment of signs
+    ±1 to the squares greater than 1 admits a finite, nonempty subset whose signed reciprocals sum to zero.
   authors:
   - znhjsnb
   license: Apache-2.0
@@ -16,7 +17,7 @@ classification:
   - 11B75
   - 11N99
 sources:
-- title: 'Erdos Problem 318 (Part II): Signed Reciprocal Sums on Squares Minus 1'
+- title: 'Erdos Problem 318 (Part II): Signed Reciprocal Zero-Sums on Squares Excluding 1'
   id: https://www.erdosproblems.com/318
   type: web discussion
   location: erdosproblems.com/318

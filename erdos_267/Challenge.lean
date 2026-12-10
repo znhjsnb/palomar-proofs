@@ -28,7 +28,7 @@ public import Mathlib
 namespace Erdos267
 
 /--
-The sum $\sum_n \frac 1 {F_{n}}$ itself was proved to be irrational by André-Jeannin.
+André-Jeannin proved that the reciprocal Fibonacci constant $\sum_{n \ge 1} \frac{1}{F_n}$ is irrational.
 
 Ref: André-Jeannin, Richard, _Irrationalité de la somme des inverses de certaines suites récurrentes_.
 -/

@@ -34,7 +34,7 @@ public import Mathlib
 
 namespace Finset
 
-/-- A family `F` of finite sets has **property B** (equivalently, chromatic number `2`) if there
+/-- A family `F` of finite sets has **property B** (equivalently, chromatic number at most `2`) if there
 is a `2`-colouring of the ground set under which no member of `F` is monochromatic. -/
 def HasPropertyB {α : Type*} (F : Finset (Finset α)) : Prop :=
   ∃ f : α → Fin 2, ∀ A ∈ F, ∃ x ∈ A, ∃ y ∈ A, f x ≠ f y

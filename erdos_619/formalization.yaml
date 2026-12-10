@@ -2,8 +2,8 @@
 version: v0.4
 project:
   name: 'Erdos Problem 619: Lower Bound for Diameter-3 Augmentation of Triangle-Free Graphs'
-  description: Lean 4 formalization of erdos_619.variants.h_three_lower bounding minNewEdges(G, 3) >=
-    n - 5.
+  description: Lean 4 formalization showing that there is a real constant c > 0 such that for every
+    positive integer n, some connected triangle-free graph G on n vertices satisfies minNewEdges 3 G ≥ n − c.
   authors:
   - znhjsnb
   license: Apache-2.0

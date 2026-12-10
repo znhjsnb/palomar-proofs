@@ -2,8 +2,11 @@
 version: v0.4
 project:
   name: 'Erdos Problem 1048: Diameters of Connected Components of Polynomial Lemniscates'
-  description: 'Lean 4 formalization of three Pommerenke bounds for Erdos Problem 1048 on connected components
-    of {|f(z)| < 1} / {|f(z)| <= 1}: r_le_one, diam_gt_two_sub_sq, and diam_gt_inv_r.'
+  description: 'Lean 4 formalization of three Pommerenke bounds for a monic, nonconstant complex
+    polynomial f whose roots all have modulus at most r. For 0 < r <= 1, some connected component
+    of {|f(z)| < 1} has diameter strictly greater than 2 - r. The connected component containing zero
+    in {|f(z)| <= 1} has diameter strictly greater than 2 - r^2 for (sqrt(5) - 1)/2 <= r <= 1 and
+    strictly greater than 1/r for 1/2 < r <= (sqrt(5) - 1)/2.'
   authors:
   - znhjsnb
   license: Apache-2.0

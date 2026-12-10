@@ -16,6 +16,7 @@ limitations under the License.
 module
 
 public import Mathlib
+import all Mathlib.Algebra.Field.ZMod
 
 
 /-!
@@ -327,7 +328,13 @@ theorem erdos_445.variants.heilbronn :
             have hd₀ : w - z ≠ 0 := sub_ne_zero.mpr hwz
             have hd₁ : z - w ≠ 0 := sub_ne_zero.mpr hwz.symm
             rw [hd, he', frac, inv_div]
-            field_simp [hd₀, hd₁] <;> ring
+            apply mul_right_cancel₀ hd₁
+            rw [neg_mul, div_mul_cancel₀ _ hd₁]
+            calc
+              (z + (w - z)⁻¹ * z ^ 2) * (z - w) =
+                  z * (z - w) - ((w - z)⁻¹ * (w - z)) * z ^ 2 := by ring
+              _ = z * (z - w) - 1 * z ^ 2 := by rw [inv_mul_cancel₀ hd₀]
+              _ = -(w * z) := by ring
           simp [H, hji]
       _ ≤ _ := by
         rw [Finset.sum_add_distrib]

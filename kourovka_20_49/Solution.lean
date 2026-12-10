@@ -33,10 +33,6 @@ by A. Lucchini
 namespace Kourovka.Problem20_49
 
 /--
-Is it true that any finite group contains a $2$-generated subgroup with the same exponent?
--/
-
-/--
 Any finite soluble group contains a $2$-generated subgroup with the same exponent.
 The notebook records this case as known. It gives no reference for it.
 -/

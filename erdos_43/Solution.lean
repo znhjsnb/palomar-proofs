@@ -16,6 +16,7 @@ limitations under the License.
 module
 
 public import Mathlib
+import all Mathlib.Algebra.Field.ZMod
 
 /-!
 # Erdős Problem 43

@@ -20,18 +20,22 @@ sources:
   authors:
   - Kaizhe Chen
   - Jie Ma
-  id: https://arxiv.org/abs/2503.19569
-  type: preprint
-  location: Theorem 2
-  relationship: independently-proves
-  note: Erdos816.erdos_816.variants.chen_ma formalizes the path-existence implication of Theorem 2.
-- title: 'Erdos Problem 816: Chen and Ma on Length-Three Paths with Equal-Degree Endpoints'
+  id: https://doi.org/10.1016/j.jctb.2026.01.006
+  type: paper
+  location: Theorem 2, Journal of Combinatorial Theory, Series B 179 (2026)
+  relationship: adapts
+  author_endorsement: not-contacted
+  note: Erdos816.erdos_816.variants.chen_ma proves the path-existence direction of Theorem 2 by assuming
+    the graph is outside the complete bipartite exceptional case.
+- title: 'Erdős Problem #816'
+  authors:
+  - Thomas Bloom
   id: https://www.erdosproblems.com/816
   type: web discussion
-  location: erdosproblems.com/816
-  relationship: independently-proves
+  location: Problem 816
+  relationship: background
   author_endorsement: not-contacted
-  note: Independently proves Erdos816.erdos_816.variants.chen_ma.
+  note: Records the original Erdős–Hajnal question about length-three paths with equal-degree endpoints.
 related_formalizations:
 - id: https://github.com/google-deepmind/formal-conjectures
   relationship: builds-on

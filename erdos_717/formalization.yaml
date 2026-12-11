@@ -16,13 +16,27 @@ classification:
   - 05C35
   - 05D10
 sources:
-- title: 'Erdos Problem 717: Erdos-Fajtlowicz Clique Subdivision Lower Bound'
+- title: On the conjecture of Hajós
+  authors:
+  - Paul Erdős
+  - Siemion Fajtlowicz
+  id: https://doi.org/10.1007/BF02579269
+  type: paper
+  location: Theorem 3, Combinatorica 1(2) (1981), 141–143
+  relationship: independently-proves
+  author_endorsement: not-contacted
+  note: Erdos717.erdos_717.variants.erdos_fajtlowicz proves the same lower bound of order
+    sqrt(n)/log(n) for the ratio of chromatic number to clique subdivision number for almost
+    all labelled graphs on n vertices.
+- title: 'Erdős Problem #717'
+  authors:
+  - Thomas F. Bloom
   id: https://www.erdosproblems.com/717
   type: web discussion
   location: erdosproblems.com/717
-  relationship: independently-proves
+  relationship: background
   author_endorsement: not-contacted
-  note: Independently proves Erdos717.erdos_717.variants.erdos_fajtlowicz.
+  note: Presents the complementary upper-bound problem and gives context for the Erdős–Fajtlowicz lower bound.
 related_formalizations:
 - id: https://github.com/google-deepmind/formal-conjectures
   relationship: builds-on

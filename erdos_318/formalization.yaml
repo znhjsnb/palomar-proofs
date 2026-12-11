@@ -17,13 +17,24 @@ classification:
   - 11B75
   - 11N99
 sources:
+- title: Sufficiently abundant numbers are pseudoperfect
+  authors:
+  - Daniel Larsen
+  type: preprint
+  id: https://github.com/Larsen-Daniel/Erdos-318/blob/39139e2b16b65b478da842365196fa3cc68539dd/318.pdf
+  location: Theorem 6
+  relationship: independently-proves
+  author_endorsement: not-contacted
+  note: Erdos318.erdos_318.parts.ii independently proves the signed form of Theorem 6.
+    Partitioning squares greater than 1 by sign turns a signed zero-sum into equal reciprocal sums
+    from the two parts.
 - title: 'Erdos Problem 318 (Part II): Signed Reciprocal Zero-Sums on Squares Excluding 1'
   id: https://www.erdosproblems.com/318
   type: web discussion
   location: erdosproblems.com/318
-  relationship: independently-proves
+  relationship: background
   author_endorsement: not-contacted
-  note: Independently proves Erdos318.erdos_318.parts.ii.
+  note: Records the original question about property P₁ for squares greater than 1 and its context.
 related_formalizations:
 - id: https://github.com/google-deepmind/formal-conjectures
   relationship: builds-on

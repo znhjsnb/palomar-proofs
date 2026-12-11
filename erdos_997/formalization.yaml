@@ -16,13 +16,23 @@ classification:
   - 11B75
   - 11N99
 sources:
-- title: 'Erdos Problem 997: Non-Well-Distribution of Lacunary Fractional Parts'
+- title: Problems and results on diophantine approximations
+  authors:
+  - Paul Erdős
+  type: paper
+  id: https://www.numdam.org/item/CM_1964__16__52_0/
+  location: Compositio Mathematica 16 (1964), Section III, p. 59
+  relationship: independently-proves
+  author_endorsement: not-contacted
+  note: The Lean theorem independently proves the result announced by Erdős that the fractional
+    parts of alpha times a lacunary integer sequence fail to be well-distributed for almost every alpha.
+- title: 'Erdős Problem #997'
   id: https://www.erdosproblems.com/997
   type: web discussion
   location: erdosproblems.com/997
-  relationship: independently-proves
+  relationship: background
   author_endorsement: not-contacted
-  note: Independently proves Erdos997.erdos_997.variants.lacunary.
+  note: Records the related question on well-distribution along the primes and cites the lacunary result as context.
 related_formalizations:
 - id: https://github.com/google-deepmind/formal-conjectures
   relationship: builds-on

@@ -19,15 +19,37 @@ classification:
   - 30C10
   - 30C15
 sources:
+- title: On metric properties of complex polynomials
+  authors:
+  - Christian Pommerenke
+  id: https://doi.org/10.1307/mmj/1028998561
+  type: paper
+  location: 'Theorem 3 and Remark 3, Michigan Mathematical Journal 8 (1961), p. 99'
+  relationship: adapts
+  author_endorsement: not-contacted
+  note: >-
+    The Lean theorems diam_gt_two_sub_sq and diam_gt_inv_r prove the 2 - r^2 and 1/r
+    bounds in Theorem 3 for the component containing zero in the closed unit sublevel
+    set. The theorem r_le_one proves the strict open-sublevel-set variant of the
+    2 - r bound discussed in Remark 3.
+- title: Metric properties of polynomials
+  authors:
+  - Paul Erdős
+  - Fritz Herzog
+  - George Piranian
+  id: https://doi.org/10.1007/BF02790232
+  type: paper
+  location: "Problem 7, Journal d'Analyse Mathématique 6 (1958), p. 142"
+  relationship: background
+  author_endorsement: not-contacted
+  note: Problem 7 poses the original question about the 2 - r diameter bound for a component of the open unit sublevel set.
 - title: 'Erdos Problem 1048: Diameters of Connected Components of Polynomial Lemniscates'
   id: https://www.erdosproblems.com/1048
   type: web discussion
   location: erdosproblems.com/1048
-  relationship: independently-proves
+  relationship: background
   author_endorsement: not-contacted
-  note: Independently proves Erdos1048.erdos_1048.variants.r_le_one, Erdos1048.erdos_1048.variants.diam_gt_two_sub_sq,
-    Erdos1048.erdos_1048.variants.diam_gt_inv_r. Bundles 3 theorems from FormalConjectures/ErdosProblems/1048.lean
-    in a single submission.
+  note: The problem list records the original open question and summarizes its resolution.
 related_formalizations:
 - id: https://github.com/google-deepmind/formal-conjectures
   relationship: builds-on

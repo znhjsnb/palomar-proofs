@@ -19,13 +19,43 @@ classification:
   - 11B75
   - 11N99
 sources:
-- title: 'Erdos Problem 345: Completeness of k-th Powers'
+- title: Über Zerlegungen in n-te Potenzen mit lauter verschiedenen Grundzahlen
+  authors:
+  - Roland Sprague
+  type: paper
+  id: https://geodesic.mathdoc.fr/item/MZ_1949__51_169088/
+  location: Mathematische Zeitschrift 51, pp. 466–468
+  relationship: independently-proves
+  author_endorsement: not-contacted
+  note: Erdos345.kthPowers_isAddComplete reproves Sprague's theorem that for each positive exponent k,
+    every sufficiently large integer is a sum of distinct positive k-th powers.
+- title: On the Largest Integer that is not a Sum of Distinct Positive nth Powers
+  authors:
+  - Doyon Kim
+  type: paper
+  id: https://arxiv.org/abs/1610.02439
+  location: Journal of Integer Sequences 20 (2017), Article 17.7.5, introduction and Theorem 1
+  relationship: adapts
+  author_endorsement: not-contacted
+  note: The Lean statement is the qualitative consequence of Kim's explicit upper bound on the
+    completeness threshold for k greater than 1, together with the elementary case k = 1.
+- title: Old and New Problems and Results in Combinatorial Number Theory
+  authors:
+  - Paul Erdős
+  - Ronald Graham
+  type: book
+  location: Monographies de L'Enseignement Mathématique (1980), Section 6
+  relationship: background
+  author_endorsement: not-contacted
+  note: Discusses completeness thresholds and poses the question about decreases between successive exponents.
+- title: Erdős Problem 345
   id: https://www.erdosproblems.com/345
   type: web discussion
   location: erdosproblems.com/345
-  relationship: independently-proves
+  relationship: background
   author_endorsement: not-contacted
-  note: Independently proves Erdos345.kthPowers_isAddComplete.
+  note: Records the question of whether the completeness threshold decreases from k to k + 1 for
+    infinitely many exponents k.
 related_formalizations:
 - id: https://github.com/google-deepmind/formal-conjectures
   relationship: builds-on

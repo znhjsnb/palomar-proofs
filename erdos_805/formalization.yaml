@@ -16,13 +16,26 @@ classification:
   - 05C35
   - 05D10
 sources:
-- title: 'Erdos Problem 805: Alon-Sudakov Local Ramsey Bound'
+- title: On graphs with subgraphs having large independence numbers
+  authors:
+  - Noga Alon
+  - Benny Sudakov
+  type: paper
+  id: https://doi.org/10.1002/jgt.20264
+  location: Journal of Graph Theory 56(2) (2007), Section 4, Ramsey-type consequence of Theorem 2.2
+  relationship: independently-proves
+  author_endorsement: not-contacted
+  note: >
+    The Lean theorem proves the paper's nonexistence result for sufficiently large n,
+    with local subset size floor(c * (log n)^3 / log log n) and both clique and
+    independent set size at least ceil(log n), for some c > 0.
+- title: "Erdős Problem 805"
   id: https://www.erdosproblems.com/805
   type: web discussion
   location: erdosproblems.com/805
-  relationship: independently-proves
+  relationship: background
   author_endorsement: not-contacted
-  note: Independently proves Erdos805.erdos_805.variants.alon_sudakov.
+  note: Provides the original Erdős and Hajnal problem and context for the Alon-Sudakov bound.
 related_formalizations:
 - id: https://github.com/google-deepmind/formal-conjectures
   relationship: builds-on

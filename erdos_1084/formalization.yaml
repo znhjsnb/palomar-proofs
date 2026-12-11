@@ -19,13 +19,31 @@ classification:
   - 52C10
   - 52C17
 sources:
+- title: On Sets of Distances of n Points
+  authors:
+  - Paul Erdős
+  type: paper
+  id: https://doi.org/10.1080/00029890.1946.11991674
+  location: The American Mathematical Monthly 53 (1946), p. 250, remark following Theorem 3
+  relationship: independently-proves
+  author_endorsement: not-contacted
+  note: The Lean theorem proves Erdős's stated square-root improvement for the number of unit-distance
+    pairs in planar 1-separated sets.
+- title: Lösung zu Problem 664A
+  authors:
+  - Heiko Harborth
+  type: paper
+  location: Elemente der Mathematik 29 (1974), pp. 14–15
+  relationship: adapts
+  author_endorsement: not-contacted
+  note: Harborth's exact planar maximum implies the weaker upper bound formalized in Lean.
 - title: 'Erdos Problem 1084: Unit Distances in Planar 1-Separated Point Sets'
   id: https://www.erdosproblems.com/1084
   type: web discussion
   location: erdosproblems.com/1084
-  relationship: independently-proves
+  relationship: background
   author_endorsement: not-contacted
-  note: Independently proves Erdos1084.erdos_1084.variants.upper_d2.
+  note: Provides the broader open problem of sharp estimates in dimensions three and higher.
 related_formalizations:
 - id: https://github.com/google-deepmind/formal-conjectures
   relationship: builds-on

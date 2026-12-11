@@ -16,13 +16,25 @@ classification:
   - 20F16
   - 20F05
 sources:
-- title: 'Kourovka Notebook 20.49: Solvable Group Variant'
-  id: https://arxiv.org/abs/1401.0300
+- title: Boundedly generated subgroups of finite groups
+  authors:
+  - Andrea Lucchini
+  - Marta Morigi
+  - Pavel Shumyatsky
   type: paper
-  location: Kourovka Notebook 20.49
+  id: https://doi.org/10.1515/form.2011.092
+  location: Theorem E, Forum Mathematicum 24 (2012), 875–887
   relationship: independently-proves
   author_endorsement: not-contacted
-  note: Independently proves Kourovka.Problem20_49.kourovka_20_49.variants.solvable.
+  note: The Lean theorem proves Theorem E by exhibiting two elements that generate a subgroup
+    with the same exponent as the given finite solvable group.
+- title: Unsolved Problems in Group Theory. The Kourovka Notebook
+  id: https://arxiv.org/abs/1401.0300v50
+  type: book
+  location: Problem 20.49
+  relationship: background
+  author_endorsement: not-contacted
+  note: Problem 20.49 poses the question for all finite groups and records the solvable case as known.
 related_formalizations:
 - id: https://github.com/google-deepmind/formal-conjectures
   relationship: builds-on

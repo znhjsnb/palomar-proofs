@@ -17,13 +17,36 @@ classification:
   - 05C35
   - 05D10
 sources:
-- title: 'Erdos Problem 595: Finite Multicolor Edge Ramsey Theorem for K4-Free Graphs'
+- title: The Ramsey property for graphs with forbidden complete subgraphs
+  authors:
+  - Jaroslav Nešetřil
+  - Vojtěch Rödl
+  type: paper
+  id: https://doi.org/10.1016/0095-8956(76)90015-0
+  location: 'Theorem 1, Journal of Combinatorial Theory, Series B 20 (1976), 243–249'
+  relationship: adapts
+  author_endorsement: not-contacted
+  note: The triangle case of the finite edge Ramsey theorem gives a K4-free graph for every
+    positive number of colors. A cover by triangle-free graphs would give an edge coloring
+    without a monochromatic triangle.
+- title: Graphs with monochromatic complete subgraphs in every edge coloring
+  authors:
+  - Jon Folkman
+  type: paper
+  id: https://doi.org/10.1137/0118004
+  location: 'SIAM Journal on Applied Mathematics 18 (1970), 19–24'
+  relationship: adapts
+  author_endorsement: not-contacted
+  note: Folkman's two-color edge theorem for triangles gives the n = 2 instance of
+    Erdos595.erdos_595.variants.folkman_finite.
+- title: Erdős Problem 595
   id: https://www.erdosproblems.com/595
   type: web discussion
   location: erdosproblems.com/595
-  relationship: independently-proves
+  relationship: background
   author_endorsement: not-contacted
-  note: Independently proves Erdos595.erdos_595.variants.folkman_finite.
+  note: Poses the open problem of finding an infinite K4-free graph that cannot be covered
+    by countably many triangle-free graphs and discusses its finite analogue.
 related_formalizations:
 - id: https://github.com/google-deepmind/formal-conjectures
   relationship: builds-on

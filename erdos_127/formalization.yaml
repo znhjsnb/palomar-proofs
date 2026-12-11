@@ -16,13 +16,24 @@ classification:
   - 05C35
   - 05D10
 sources:
-- title: 'Erdos Problem 127: Alon Bipartite Subgraph Upper Bound'
+- title: Bipartite subgraphs
+  authors:
+  - Noga Alon
+  id: https://doi.org/10.1007/BF01261315
+  type: paper
+  location: 'Combinatorica 16(3), 301–311 (1996), Section 1, inequality (2)'
+  relationship: adapts
+  author_endorsement: not-contacted
+  note: Erdos127.erdos_127.variants.alon_upper restates Alon's upper bound as an O(m^(1/4))
+    bound on the guaranteed surplus above Edwards's bipartite subgraph bound.
+- title: 'Erdős Problem #127'
   id: https://www.erdosproblems.com/127
   type: web discussion
   location: erdosproblems.com/127
-  relationship: independently-proves
+  relationship: background
   author_endorsement: not-contacted
-  note: Independently proves Erdos127.erdos_127.variants.alon_upper.
+  note: States Erdős's question about whether the guaranteed surplus is unbounded and summarizes
+    the known bounds.
 related_formalizations:
 - id: https://github.com/google-deepmind/formal-conjectures
   relationship: builds-on

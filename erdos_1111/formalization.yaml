@@ -17,13 +17,25 @@ classification:
   - 05C15
   - 05C35
 sources:
-- title: 'Erdos Problem 1111: El-Zahar-Erdos d(3,3) <= 8'
-  id: https://www.erdosproblems.com/1111
-  type: web post
-  location: erdosproblems.com/1111; El-Zahar and Erdos (1985), pp. 295-300
+- title: On the existence of two non-neighboring subgraphs in a graph
+  authors:
+  - M. El-Zahar
+  - Paul Erdős
+  type: paper
+  id: https://doi.org/10.1007/BF02579243
+  location: Theorem 2, Combinatorica 5 (1985), p. 296
   relationship: independently-proves
   author_endorsement: not-contacted
-  note: Independently proves Erdos1111.erdos_1111.variants.three_three.
+  note: >-
+    The Lean theorem three_three proves the paper's bound f(3,3) <= 8 in terms of
+    two anticomplete induced subgraphs of chromatic number at least 3.
+- title: 'Erdős Problems #1111'
+  id: https://www.erdosproblems.com/1111
+  type: web post
+  location: erdosproblems.com/1111
+  relationship: background
+  author_endorsement: not-contacted
+  note: Provides the broader El-Zahar and Erdős conjecture and context for the d(3,3) bound.
 related_formalizations:
 - id: https://github.com/google-deepmind/formal-conjectures
   relationship: builds-on

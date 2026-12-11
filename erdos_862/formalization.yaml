@@ -19,13 +19,35 @@ classification:
   - 05D05
   - 11B75
 sources:
+- title: Hypergraph containers
+  authors:
+  - David Saxton
+  - Andrew Thomason
+  type: paper
+  id: https://doi.org/10.1007/s00222-014-0562-8
+  location: Inventiones Mathematicae (2015), Theorem 2.11
+  relationship: adapts
+  author_endorsement: not-contacted
+  note: Reports the lower bound of 2^((1.16 + o(1)) * sqrt(N)) for all Sidon subsets of {1, ..., N}.
+    The formalized bound for maximal Sidon sets is a consequence of this count and the asymptotic size bound for Sidon sets.
+- title: Online containers for hypergraphs, with applications to linear equations
+  authors:
+  - David Saxton
+  - Andrew Thomason
+  type: paper
+  id: https://doi.org/10.1016/j.jctb.2016.05.011
+  location: Journal of Combinatorial Theory, Series B (2016), Theorem 1.10 and Section 5
+  relationship: adapts
+  author_endorsement: not-contacted
+  note: Proves the lower bound for all Sidon sets. Each Sidon set extends to a maximal one, and each maximal
+    set has at most 2^((1 + o(1)) * sqrt(N)) subsets, yielding the exponent 0.16 in Erdos862.erdos_862.variants.lower_bound.
 - title: 'Erdős Problem #862 (Maximal Sidon sets lower bound)'
   id: https://www.erdosproblems.com/862
   type: web discussion
-  location: erdosproblems.com/862; Cameron-Erdős problem, cf. Saxton and Thomason (2015)
-  relationship: independently-proves
+  location: Problem 862
+  relationship: background
   author_endorsement: not-contacted
-  note: Independently proves the explicit lower bound Erdos862.erdos_862.variants.lower_bound.
+  note: Records the original Cameron–Erdős question on the number of maximal Sidon sets and explains how the known lower bound follows.
 related_formalizations:
 - id: https://github.com/google-deepmind/formal-conjectures
   relationship: builds-on

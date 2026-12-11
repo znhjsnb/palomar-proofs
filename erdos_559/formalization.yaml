@@ -15,13 +15,23 @@ classification:
   - 05C35
   - 05D10
 sources:
+- title: Expanding graphs contain all small trees
+  authors:
+  - Joel Friedman
+  - Nicholas Pippenger
+  type: paper
+  id: https://doi.org/10.1007/BF02579202
+  location: Combinatorica 7 (1987), 71–76
+  relationship: independently-proves
+  author_endorsement: not-contacted
+  note: Erdos559.erdos_559.variants.trees proves the paper's linear two-color size-Ramsey bound for trees of bounded maximum degree.
 - title: 'Erdos Problem 559: Linear Size Ramsey Number for Bounded-Degree Trees'
   id: https://www.erdosproblems.com/559
   type: web discussion
   location: erdosproblems.com/559
-  relationship: independently-proves
+  relationship: background
   author_endorsement: not-contacted
-  note: Independently proves Erdos559.erdos_559.variants.trees.
+  note: Provides the original size-Ramsey problem for bounded-degree graphs and context for its tree case.
 related_formalizations:
 - id: https://github.com/google-deepmind/formal-conjectures
   relationship: builds-on

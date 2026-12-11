@@ -15,13 +15,44 @@ classification:
   - 11B75
   - 11N99
 sources:
-- title: 'Erdos Problem 445: Heilbronn Variant on Modular Residues of Primes'
+- title: Incomplete Kloosterman sums and multiplicative inverses in short intervals
+  authors:
+  - Tim Browning
+  - Alan Haynes
+  type: paper
+  id: https://doi.org/10.1142/S1793042112501448
+  location: Theorem 1 (J = 1), International Journal of Number Theory 9 (2013), 481–486
+  relationship: adapts
+  author_endorsement: not-contacted
+  note: >-
+    The equal-interval case, applied to a subinterval within one residue period, gives
+    inverse pairs in every interval (n, n + p^c) for fixed c > 3/4 and sufficiently large
+    primes p. This implies the existential threshold in the Lean statement.
+- title: Old and new problems and results in combinatorial number theory
+  authors:
+  - Paul Erdős
+  - Ronald L. Graham
+  type: book
+  id: https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=85
+  location: Monographies de L'Enseignement Mathématique 28 (1980), p. 89
+  relationship: background
+  author_endorsement: not-contacted
+  note: Records the interval problem and attributes the case with c sufficiently close to 1 to Heilbronn's unpublished proof.
+- title: Arithmetic applications of Kloosterman sums
+  authors:
+  - D. R. Heath-Brown
+  type: paper
+  location: An elementary problem, Nieuw Archief voor Wiskunde (5) 1 (2000), p. 382
+  relationship: background
+  author_endorsement: not-contacted
+  note: Gives a related Kloosterman-sum estimate for the congruence in intervals starting at 1.
+- title: Erdős Problem 445
   id: https://www.erdosproblems.com/445
   type: web discussion
   location: erdosproblems.com/445
-  relationship: independently-proves
+  relationship: background
   author_endorsement: not-contacted
-  note: Independently proves Erdos445.erdos_445.variants.heilbronn.
+  note: States the original question for c > 1/2 and provides context for Heilbronn's partial result.
 related_formalizations:
 - id: https://github.com/google-deepmind/formal-conjectures
   relationship: builds-on

@@ -15,13 +15,22 @@ classification:
   msc2020:
   - 11A25
 sources:
-- title: 'Erdos Problem 418: Browkin-Schinzel Non-Cototients'
-  id: https://www.erdosproblems.com/418
-  type: web discussion
-  location: erdosproblems.com/418; Browkin and Schinzel (1995), pp. 55-58
+- title: 'On integers not of the form n - φ(n)'
+  authors:
+  - Jerzy Browkin
+  - Andrzej Schinzel
+  type: paper
+  id: https://doi.org/10.4064/cm-68-1-55-58
+  location: 'Main theorem, Colloquium Mathematicum 68(1) (1995), pp. 55–58'
   relationship: independently-proves
   author_endorsement: not-contacted
-  note: Independently proves Erdos418.erdos_418.variants.soln.
+  note: 'Erdos418.erdos_418.variants.soln proves the main theorem, writing the positive exponent as k + 1 for k in ℕ.'
+- title: 'Erdős Problem #418'
+  id: https://www.erdosproblems.com/418
+  type: web discussion
+  relationship: background
+  author_endorsement: not-contacted
+  note: Records the original question of whether infinitely many positive integers are non-cototients.
 related_formalizations:
 - id: https://github.com/google-deepmind/formal-conjectures
   relationship: builds-on

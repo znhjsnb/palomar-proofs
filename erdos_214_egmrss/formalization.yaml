@@ -18,13 +18,27 @@ classification:
   - 05D10
   - 52C10
 sources:
-- title: 'Erdos Problem 214: EGMRSS Bounds 3 <= k <= 10^12'
-  id: https://www.erdosproblems.com/214
-  type: web post
-  location: erdosproblems.com/214; EGMRSS (1975), pp. 529-557
+- title: Euclidean Ramsey Theorems, II
+  authors:
+  - P. Erdős
+  - R. L. Graham
+  - P. Montgomery
+  - B. L. Rothschild
+  - J. Spencer
+  - E. G. Straus
+  type: paper
+  id: https://users.renyi.hu/~p_erdos/1975-11.pdf
+  location: Infinite and Finite Sets, Vol. I (1975), Section 2, Theorem 3 and the lattice counterexample
   relationship: independently-proves
   author_endorsement: not-contacted
-  note: Independently proves Erdos214.erdos_214.variants.egmrss.
+  note: The Lean theorem independently proves the planar bounds 3 <= k <= 10^12, corresponding to
+    the paper's three-point guarantee and its lattice counterexample for the upper bound.
+- title: Erdős Problem 214
+  id: https://www.erdosproblems.com/214
+  type: web post
+  relationship: background
+  author_endorsement: not-contacted
+  note: Provides the original unit-square question and context for the bounds on k.
 related_formalizations:
 - id: https://github.com/google-deepmind/formal-conjectures
   relationship: builds-on

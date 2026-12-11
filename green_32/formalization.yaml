@@ -21,14 +21,28 @@ classification:
   - 11B75
   - 11N99
 sources:
-- title: 'Ben Green Problem 32: Shakan Cyclic Gap-Dilate Bound (sh20_general)'
-  id: https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf
+- title: A Large Gap in a Dilate of a Set
+  authors:
+  - George Shakan
+  id: https://doi.org/10.1137/20M1335030
   type: paper
-  location: 'Ben Green Open Problems #32'
-  relationship: independently-proves
+  location: Theorem 1, SIAM Journal on Discrete Mathematics 34(4) (2020)
+  relationship: adapts
   author_endorsement: not-contacted
-  note: Formalizes Green32.green_32.variants.sh20_general (Shakan, SIAM J. Discrete Math. 34.4 (2020),
-    Theorem 1) from FormalConjectures/GreensOpenProblems/32.lean.
+  note: >-
+    Theorem 1 gives a nonzero dilate of A in Z/pZ with a cyclic gap of length at least
+    2p / |A| - 2. Taking the first floor(2p / |A| - 2) residues of that gap gives the
+    HasGap witness for Green32.green_32.variants.sh20_general.
+- title: 100 Open Problems
+  authors:
+  - Ben Green
+  id: https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf
+  type: problem-list
+  location: Problem 32
+  relationship: background
+  author_endorsement: not-contacted
+  note: Problem 32 poses the open question about large gaps in dilates of sets of size about
+    sqrt(p) in Z/pZ and provides the context for Shakan's bound.
 related_formalizations:
 - id: https://github.com/google-deepmind/formal-conjectures
   relationship: builds-on

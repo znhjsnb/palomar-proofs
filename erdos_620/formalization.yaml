@@ -16,13 +16,50 @@ classification:
   - 05C35
   - 05D10
 sources:
-- title: 'Erdos Problem 620: Triangle-Free Induced Subgraph Exponent 1/2 Variant'
+- title: K₄-free graphs without large induced triangle-free subgraphs
+  authors:
+  - Guy Wolfovitz
+  id: https://doi.org/10.1007/s00493-013-2845-x
+  type: paper
+  location: Combinatorica 33 (2013), Theorem 1.1 and the ensuing asymptotic consequence
+  relationship: independently-proves
+  author_endorsement: not-contacted
+  note: Wolfovitz's upper bound and the known lower bounds give the exponent 1/2 asymptotic that Lean independently proves.
+- title: Graphs without large triangle free subgraphs
+  authors:
+  - Béla Bollobás
+  - H. R. Hind
+  type: paper
+  location: Discrete Mathematics 87 (1991), Theorem 1
+  relationship: adapts
+  author_endorsement: not-contacted
+  note: Their square-root lower bound implies the eventual n^(1/2 - ε) lower inequality in Lean.
+- title: On the independence number of sparse graphs
+  authors:
+  - James B. Shearer
+  id: https://doi.org/10.1002/rsa.3240070305
+  type: paper
+  location: Random Structures & Algorithms 7 (1995), Corollary 1
+  relationship: adapts
+  author_endorsement: not-contacted
+  note: Shearer's independence-number bound, combined with triangle-free neighborhoods in K₄-free graphs, implies the Lean lower inequality.
+- title: On the order of the classical Erdős–Rogers functions
+  authors:
+  - Dhruv Mubayi
+  - Jacques Verstraete
+  id: https://doi.org/10.1112/blms.13214
+  type: paper
+  location: Bulletin of the London Mathematical Society 57 (2025), 582–598
+  relationship: adapts
+  author_endorsement: not-contacted
+  note: Their O(√n log n) bound for the K₄-free case implies the eventual n^(1/2 + ε) upper inequality in Lean.
+- title: Erdős Problem 620
   id: https://www.erdosproblems.com/620
   type: web discussion
   location: erdosproblems.com/620
-  relationship: independently-proves
+  relationship: background
   author_endorsement: not-contacted
-  note: Independently proves Erdos620.erdos_620.variants.exponent_half.
+  note: Poses the original question about the order of growth of the Erdős–Rogers function for K₄-free graphs and summarizes the known bounds.
 related_formalizations:
 - id: https://github.com/google-deepmind/formal-conjectures
   relationship: builds-on

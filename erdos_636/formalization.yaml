@@ -17,13 +17,36 @@ classification:
   - 05C35
   - 05D10
 sources:
-- title: 'Erdos Problem 636: Best-Possible Exponent in Distinct Induced Subgraph Parameters'
+- title: Proof of a conjecture on induced subgraphs of Ramsey graphs
+  authors:
+  - Matthew Kwan
+  - Benny Sudakov
+  id: https://arxiv.org/abs/1712.05656
+  type: paper
+  location: Remark following Theorem 1.1, Transactions of the American Mathematical Society 372 (2019)
+  relationship: independently-proves
+  author_endorsement: not-contacted
+  note: The Lean theorem proves the existence conclusion of the sharpness remark. For every
+    sufficiently large n, some n-vertex graph has clique and independence numbers O(log n)
+    and realizes O(n^(5/2)) induced-subgraph (vertex count, edge count) pairs.
+- title: Induced subgraphs with distinct sizes
+  authors:
+  - Noga Alon
+  - A. V. Kostochka
+  id: https://doi.org/10.1002/rsa.20250
+  type: paper
+  location: Section 4 and Section 5, Remark 1, Random Structures & Algorithms 34 (2009)
+  relationship: adapts
+  author_endorsement: not-contacted
+  note: Summing the O(n^(3/2)) bound on distinct induced edge counts at each vertex count
+    in G(n, 1/2) over all vertex counts gives the O(n^(5/2)) pair bound used in the Lean statement.
+- title: Erdős Problem 636
   id: https://www.erdosproblems.com/636
   type: web discussion
   location: erdosproblems.com/636
-  relationship: independently-proves
+  relationship: background
   author_endorsement: not-contacted
-  note: Independently proves Erdos636.erdos_636.variants.best_possible.
+  note: Records the original lower-bound conjecture and places the sharpness result in context.
 related_formalizations:
 - id: https://github.com/google-deepmind/formal-conjectures
   relationship: builds-on

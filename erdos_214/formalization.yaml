@@ -18,13 +18,26 @@ classification:
   - 52C10
   - 05D10
 sources:
-- title: 'Erdős Problem #214 (Juhász 12-point upper bound)'
-  id: https://www.erdosproblems.com/214
-  type: web discussion
-  location: erdosproblems.com/214; Rozália Juhász (1979), J. Combin. Theory Ser. A, pp. 152-160
+- title: Ramsey Type Theorems in the Plane
+  authors:
+  - Rozália Juhász
+  id: https://doi.org/10.1016/0097-3165(79)90042-6
+  type: paper
+  location: Theorem 2 (p. 159), Journal of Combinatorial Theory, Series A 27(2) (1979), pp. 152–160
   relationship: independently-proves
   author_endorsement: not-contacted
-  note: Independently proves Erdos214.erdos_214.variants.juhasz_twelve_points.
+  note: >-
+    The Lean theorem `Erdos214.erdos_214.variants.juhasz_twelve_points` proves Theorem 2 by showing
+    that a red-blue coloring with no blue pair at unit distance can omit every red congruent copy
+    of a particular 12-point configuration.
+- title: 'Erdős Problem #214'
+  authors:
+  - Thomas F. Bloom
+  id: https://www.erdosproblems.com/214
+  type: web discussion
+  relationship: background
+  author_endorsement: not-contacted
+  note: Records the original unit-square question and puts Juhász's upper bound in context.
 related_formalizations:
 - id: https://github.com/google-deepmind/formal-conjectures
   relationship: builds-on

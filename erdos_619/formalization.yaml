@@ -16,13 +16,37 @@ classification:
   - 05C35
   - 05D10
 sources:
-- title: 'Erdos Problem 619: Lower Bound for Diameter-3 Augmentation of Triangle-Free Graphs'
+- title: How to decrease the diameter of triangle-free graphs
+  authors:
+  - Paul Erdős
+  - András Gyárfás
+  - Miklós Ruszinkó
+  id: https://doi.org/10.1007/s004930050035
+  type: paper
+  location: 'Combinatorica 18 (1998), Section 4, p. 499 (discussion following Theorem 4.2)'
+  relationship: independently-proves
+  author_endorsement: not-contacted
+  note: The paper states the n − c lower bound for paths. The Lean theorem independently proves
+    the resulting existence bound for connected triangle-free graphs of every positive order.
+- title: Decreasing the diameter of bounded degree graphs
+  authors:
+  - Noga Alon
+  - András Gyárfás
+  - Miklós Ruszinkó
+  id: 'https://doi.org/10.1002/1097-0118(200011)35:3<161::AID-JGT1>3.0.CO;2-Y'
+  type: paper
+  location: 'Journal of Graph Theory 35 (2000), Theorem 2.3'
+  relationship: adapts
+  author_endorsement: not-contacted
+  note: The underlying diameter-three lower bound applies to all extensions of bounded-degree
+    graphs. Specializing to paths gives the bound for triangle-free extensions.
+- title: Erdős Problem 619
   id: https://www.erdosproblems.com/619
   type: web discussion
   location: erdosproblems.com/619
-  relationship: independently-proves
+  relationship: background
   author_endorsement: not-contacted
-  note: Independently proves Erdos619.erdos_619.variants.h_three_lower.
+  note: Records the original diameter-four question and gives context for the diameter-three bound.
 related_formalizations:
 - id: https://github.com/google-deepmind/formal-conjectures
   relationship: builds-on

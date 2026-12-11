@@ -16,13 +16,23 @@ classification:
   - 11B75
   - 11N99
 sources:
-- title: 'Erdos Problem 18: Vose''s Upper Bound for Practical Numbers'
+- title: Egyptian Fractions
+  authors:
+  - Michael D. Vose
+  type: paper
+  id: https://doi.org/10.1112/blms/17.1.21
+  location: Bulletin of the London Mathematical Society 17(1) (1985), 21–24
+  relationship: independently-proves
+  author_endorsement: not-contacted
+  note: Erdos18.erdos_18_vose proves Vose's bound of O(sqrt(log n)) on the number of distinct
+    divisors needed to represent each positive integer up to n, for infinitely many practical n.
+- title: Erdős Problem 18
   id: https://www.erdosproblems.com/18
   type: web discussion
   location: erdosproblems.com/18
-  relationship: independently-proves
+  relationship: background
   author_endorsement: not-contacted
-  note: Independently proves Erdos18.erdos_18_vose.
+  note: Poses the broader conjectures about practical numbers and discusses Vose's upper bound.
 related_formalizations:
 - id: https://github.com/google-deepmind/formal-conjectures
   relationship: builds-on

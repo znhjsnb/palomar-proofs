@@ -16,13 +16,35 @@ classification:
   - 11B75
   - 11N99
 sources:
-- title: 'Erdos Problem 294: Erdos-Graham Egyptian Fraction Upper Bound'
+- title: Old and New Problems and Results in Combinatorial Number Theory
+  authors:
+  - Paul Erdős
+  - Ronald L. Graham
+  type: book
+  id: https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf
+  location: Monographies de L'Enseignement Mathématique, no. 28 (1980), p. 35
+  relationship: independently-proves
+  author_endorsement: not-contacted
+  note: The monograph states the upper bound t(N) = O(N / log N) without proof. The Lean theorem proves this bound.
+- title: On Further Questions Regarding Unit Fractions
+  authors:
+  - Yang P. Liu
+  - Mehtaab Sawhney
+  type: paper
+  id: https://doi.org/10.1093/imrn/rnaf382
+  location: International Mathematics Research Notices (2026), no. 2, rnaf382
+  relationship: adapts
+  author_endorsement: not-contacted
+  note: The Lean theorem proves the upper-bound part of Theorem 1.6, proved in Section 4 of arXiv:2404.07113.
+- title: 'Erdős Problem #294'
+  authors:
+  - Thomas F. Bloom
   id: https://www.erdosproblems.com/294
   type: web discussion
   location: erdosproblems.com/294
-  relationship: independently-proves
+  relationship: background
   author_endorsement: not-contacted
-  note: Independently proves Erdos294.erdos_294.variants.erdos_graham_upper.
+  note: Records the original problem of estimating t(N) and summarizes the known bounds.
 related_formalizations:
 - id: https://github.com/google-deepmind/formal-conjectures
   relationship: builds-on

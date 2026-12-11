@@ -16,13 +16,25 @@ classification:
   - 11N25
   - 11B75
 sources:
-- title: 'Erdos Problem 126: Erdos-Turan Bounds log n << f(n) << n / log n'
+- title: On a Problem in the Elementary Theory of Numbers
+  authors:
+  - Paul Erdős
+  - Paul Turán
+  id: https://doi.org/10.1080/00029890.1934.11987659
+  type: paper
+  location: Theorem I, The American Mathematical Monthly 41(10) (1934), pp. 608-611
+  relationship: adapts
+  author_endorsement: not-contacted
+  note: >
+    Erdos126.erdos_126.variants.IsBigO gives the logarithmic lower bound
+    implied by Theorem I and the upper bound O(n / log n) obtained by
+    counting primes up to 2n for A = {1, ..., n}.
+- title: 'Erdős Problem #126'
   id: https://www.erdosproblems.com/126
   type: web discussion
-  location: erdosproblems.com/126; Erdos and Turan (1934), pp. 608-611
-  relationship: independently-proves
+  relationship: background
   author_endorsement: not-contacted
-  note: Independently proves Erdos126.erdos_126.variants.IsBigO.
+  note: Records the question of whether f(n) / log n tends to infinity and gives historical context for the bounds.
 related_formalizations:
 - id: https://github.com/google-deepmind/formal-conjectures
   relationship: builds-on

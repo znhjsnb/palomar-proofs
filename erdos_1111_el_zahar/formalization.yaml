@@ -18,13 +18,25 @@ classification:
   - 05C35
   - 05D10
 sources:
-- title: 'Erdos Problem 1111: El-Zahar-Erdos Variant on Chi-Boundedness'
+- title: On the existence of two non-neighboring subgraphs in a graph
+  authors:
+  - M. El-Zahar
+  - P. Erdős
+  type: paper
+  id: https://doi.org/10.1007/BF02579243
+  location: Combinatorica 5 (1985), 295-300, Section 3 (Theorem 2 and Corollary 3)
+  relationship: independently-proves
+  author_endorsement: not-contacted
+  note: The Lean theorem independently proves the case c = 3, giving a chromatic threshold
+    for each forbidden clique size that guarantees two anticomplete induced subgraphs,
+    each of chromatic number at least 3.
+- title: Erdős Problem 1111
   id: https://www.erdosproblems.com/1111
   type: web discussion
   location: erdosproblems.com/1111
-  relationship: independently-proves
+  relationship: background
   author_endorsement: not-contacted
-  note: Independently proves Erdos1111.erdos_1111.variants.el_zahar_erdos.
+  note: Records the general conjecture and gives context for the c = 3 case.
 related_formalizations:
 - id: https://github.com/google-deepmind/formal-conjectures
   relationship: builds-on

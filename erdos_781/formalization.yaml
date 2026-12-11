@@ -18,13 +18,23 @@ classification:
   - 05D10
   - 11B25
 sources:
-- title: 'Erdős Problem #781 (Brown–Erdős–Freedman bounds)'
-  id: https://www.erdosproblems.com/781
-  type: web discussion
-  location: erdosproblems.com/781; Brown, Erdős, and Freedman (1990), J. Combin. Theory Ser. A, pp. 81-95
+- title: Quasi-progressions and descending waves
+  authors:
+  - T. C. Brown
+  - Paul Erdős
+  - A. R. Freedman
+  type: paper
+  id: https://www.sfu.ca/~vjungic/tbrown/tom-35.pdf
+  location: Theorem 4, Section 4, Journal of Combinatorial Theory, Series A 53 (1990), 81–95
   relationship: independently-proves
   author_endorsement: not-contacted
-  note: Independently proves Erdos781.erdos_781.variants.brown_erdos_freedman.
+  note: The Lean theorem proves both bounds in Theorem 4 for the two-colour threshold for monochromatic k-term descending waves.
+- title: 'Erdős Problem #781'
+  id: https://www.erdosproblems.com/781
+  type: web discussion
+  relationship: background
+  author_endorsement: not-contacted
+  note: Gives the context for the original question of whether the lower bound is always attained.
 related_formalizations:
 - id: https://github.com/google-deepmind/formal-conjectures
   relationship: builds-on

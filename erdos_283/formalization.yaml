@@ -16,14 +16,34 @@ classification:
   - 11B75
   - 11D68
 sources:
-- title: Erdos Problem 283 (Burr and van Doorn Variants)
-  id: https://www.erdosproblems.com/283
-  type: web discussion
-  location: erdosproblems.com/283; Burr; van Doorn (2025)
+- title: Old and New Problems and Results in Combinatorial Number Theory
+  authors:
+  - Paul Erdős
+  - Ronald L. Graham
+  id: https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf
+  type: book
+  location: Section 4 (Unit Fractions), p. 32 (1980)
   relationship: independently-proves
   author_endorsement: not-contacted
-  note: Independently proves Erdos283.erdos_283.variants.burr, Erdos283.erdos_283.variants.van_doorn_linear.
-    Bundles 2 theorems from FormalConjectures/ErdosProblems/283.lean in a single submission.
+  note: erdos_283.variants.burr independently proves Stefan A. Burr's unpublished result recorded here.
+    For each positive exponent k, every sufficiently large integer is a sum of k-th powers of positive
+    integers whose reciprocals sum to 1, with repetitions allowed.
+- title: The binomial case of Graham's conjecture on polynomial representations with prescribed sum of reciprocals
+  authors:
+  - Wouter van Doorn
+  type: preprint
+  location: Theorem 3
+  relationship: adapts
+  author_endorsement: not-contacted
+  note: erdos_283.variants.van_doorn_linear states the eventual representation for p(x) = x + b
+    and 1 <= b <= 5000, specializing Theorem 3 to reciprocal sum 1 and leaving the threshold implicit.
+- title: Erdős Problem 283
+  id: https://www.erdosproblems.com/283
+  type: web discussion
+  relationship: background
+  author_endorsement: not-contacted
+  note: States the original problem for polynomial sums with distinct positive denominators whose
+    reciprocals sum to 1 and summarizes the two variants.
 related_formalizations:
 - id: https://github.com/google-deepmind/formal-conjectures
   relationship: builds-on

@@ -16,13 +16,36 @@ classification:
   - 11A41
   - 11B75
 sources:
-- title: 'Erdos Problem 860: Erdos-Selfridge Lower Bound h(n) > (3 - o(1))n'
-  id: https://www.erdosproblems.com/860
-  type: web post
-  location: erdosproblems.com/860; Erdos and Pomerance (1980), p. 159
+- title: Matching the natural numbers up to n with distinct multiples in another interval
+  authors:
+  - Paul Erdős
+  - Carl Pomerance
+  id: https://math.dartmouth.edu/~carlp/PDF/matching.pdf
+  type: paper
+  location: Indagationes Mathematicae (Proceedings) 83(2) (1980), Section 6, equation (19), p. 159
   relationship: independently-proves
   author_endorsement: not-contacted
-  note: Independently proves Erdos860.erdos_860.variants.erdos_selfridge_lower.
+  note: >-
+    Lean proves the infinitely-often form of the limsup lower bound attributed to Erdős and Selfridge.
+    Using open integer intervals increases the length parameter by one and gives the same limsup.
+- title: Problems and results in combinatorial analysis and combinatorial number theory
+  authors:
+  - Paul Erdős
+  id: https://www.renyi.hu/~p_erdos/1978-36.pdf
+  type: paper
+  location: Congressus Numerantium XXI (1978), Section 6, Theorem 1, p. 36
+  relationship: adapts
+  author_endorsement: not-contacted
+  note: >-
+    Erdős presents joint work with John L. Selfridge. Their construction gives intervals of length
+    nearly three times the largest selected prime with too few distinct multiples to match all
+    the selected primes, yielding the lower bound in Lean.
+- title: 'Erdős Problem #860'
+  id: https://www.erdosproblems.com/860
+  type: web post
+  relationship: background
+  author_endorsement: not-contacted
+  note: Poses the open problem of estimating h(n) and gives context for the lower bound.
 related_formalizations:
 - id: https://github.com/google-deepmind/formal-conjectures
   relationship: builds-on

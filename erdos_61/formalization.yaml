@@ -15,13 +15,25 @@ classification:
   - 05C35
   - 05D10
 sources:
+- title: Erdős–Hajnal for graphs with no 5-hole
+  authors:
+  - Maria Chudnovsky
+  - Alex Scott
+  - Paul Seymour
+  - Sophie Spirkl
+  type: paper
+  id: https://doi.org/10.1112/plms.12504
+  location: Theorem 1.4, Proceedings of the London Mathematical Society 126(3) (2023), 997–1014
+  relationship: adapts
+  author_endorsement: not-contacted
+  note: Erdos61.erdos_61.variants.c5 proves the polynomial clique-or-independent-set bound for graphs with no induced 5-cycle, with the bound stated for all sufficiently large graph orders.
 - title: 'Erdos Problem 61: Erdos-Hajnal Property for C5'
   id: https://www.erdosproblems.com/61
   type: web discussion
   location: erdosproblems.com/61
-  relationship: independently-proves
+  relationship: background
   author_endorsement: not-contacted
-  note: Independently proves Erdos61.erdos_61.variants.c5.
+  note: Provides the general Erdos-Hajnal conjecture and context for the C5 case.
 related_formalizations:
 - id: https://github.com/google-deepmind/formal-conjectures
   relationship: builds-on

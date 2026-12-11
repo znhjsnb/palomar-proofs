@@ -16,15 +16,37 @@ classification:
   - 11B75
   - 11N99
 sources:
-- title: 'Erdos Problem 1100: Consecutive Coprime Divisor Counts (Erdos-Hall & Erdos-Tenenbaum Bounds)'
+- title: On some unconventional problems on the divisors of integers
+  authors:
+  - Pál Erdős
+  - R. R. Hall
+  id: https://www.renyi.hu/~p_erdos/1978-26.pdf
+  type: paper
+  location: Theorem 1, p. 480, J. Austral. Math. Soc. Ser. A 25 (1978)
+  relationship: independently-proves
+  author_endorsement: not-contacted
+  note: The Lean theorem `erdos_hall` proves the maximum-order lower bound by expressing it as the
+    existence of an integer n < x with sufficiently many consecutive coprime divisor pairs.
+- title: Sur les fonctions arithmétiques liées aux diviseurs consécutifs
+  authors:
+  - Pál Erdős
+  - Gérald Tenenbaum
+  id: https://www.renyi.hu/~p_erdos/1989-37.pdf
+  type: paper
+  location: Theorem 1, eq. (1.3), p. 287, and Theorem 4, eq. (1.13), p. 289, J. Number Theory 31 (1989)
+  relationship: adapts
+  author_endorsement: not-contacted
+  note: The Lean theorem `erdos_tenenbaum_g` specializes Theorem 1 to squarefree integers with k
+    prime factors and takes the maximum over them. The Lean theorem `erdos_tenenbaum_max` gives
+    Theorem 4's lower bound as an eventual existence statement with an explicit positive error tolerance.
+- title: Erdős Problem 1100
   id: https://www.erdosproblems.com/1100
   type: web discussion
   location: erdosproblems.com/1100
-  relationship: independently-proves
+  relationship: background
   author_endorsement: not-contacted
-  note: Independently proves Erdos1100.erdos_1100.variants.erdos_tenenbaum_g, Erdos1100.erdos_1100.variants.erdos_hall,
-    Erdos1100.erdos_1100.variants.erdos_tenenbaum_max. Bundles 3 theorems from FormalConjectures/ErdosProblems/1100.lean
-    in a single submission.
+  note: Provides the open-problem context for the squarefree and maximum-order bounds on consecutive
+    coprime divisor pairs.
 related_formalizations:
 - id: https://github.com/google-deepmind/formal-conjectures
   relationship: builds-on

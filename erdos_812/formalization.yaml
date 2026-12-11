@@ -16,13 +16,26 @@ classification:
   - 05C35
   - 05D10
 sources:
-- title: 'Erdos Problem 812: Diagonal Ramsey Difference Lower Bound'
+- title: On the Difference between Consecutive Ramsey Numbers
+  authors:
+  - Stefan A. Burr
+  - Paul Erdős
+  - Ralph J. Faudree
+  - R. H. Schelp
+  id: https://users.renyi.hu/~p_erdos/1989-21.pdf
+  type: paper
+  location: Corollary to Theorem 1, Utilitas Mathematica 35 (1989), p. 115
+  relationship: adapts
+  author_endorsement: not-contacted
+  note: Erdos812.erdos_812.variants.lower_bound proves the bound R(n+1) - R(n) >= 4n - 8
+    for n >= 2, which follows by taking equal arguments in the corollary.
+- title: 'Erdős Problem #812'
   id: https://www.erdosproblems.com/812
   type: web discussion
   location: erdosproblems.com/812
-  relationship: independently-proves
+  relationship: background
   author_endorsement: not-contacted
-  note: Independently proves Erdos812.erdos_812.variants.lower_bound.
+  note: States the open questions on gaps between consecutive diagonal Ramsey numbers and records the known lower bound.
 related_formalizations:
 - id: https://github.com/google-deepmind/formal-conjectures
   relationship: builds-on

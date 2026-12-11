@@ -17,13 +17,22 @@ classification:
   - 11B75
   - 11A05
 sources:
-- title: 'Erdős Problem #856 (Upper bound variant)'
+- title: Some Extremal Problems in Combinatorial Number Theory
+  authors:
+  - Paul Erdős
+  type: paper
+  id: https://users.renyi.hu/~p_erdos/1970-21.pdf
+  location: 'Mathematical Essays Dedicated to A. J. Macintyre (1970), p. 127, equations (19)–(20)'
+  relationship: adapts
+  author_endorsement: not-contacted
+  note: The Lean theorem Erdos856.erdos_856.variants.erdos_upper gives the eventual O(log N / log log N)
+    bound for each fixed k by quantifying Erdős's prime-multiplier counting argument.
+- title: 'Erdős Problem #856'
   id: https://www.erdosproblems.com/856
   type: web discussion
-  location: erdosproblems.com/856; Erdős (1970), p. 127
-  relationship: independently-proves
+  relationship: background
   author_endorsement: not-contacted
-  note: Independently proves Erdos856.erdos_856.variants.erdos_upper.
+  note: States the open problem of determining the asymptotic order of f_k(N) and summarizes known bounds.
 related_formalizations:
 - id: https://github.com/google-deepmind/formal-conjectures
   relationship: builds-on

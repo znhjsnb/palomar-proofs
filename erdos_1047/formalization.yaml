@@ -19,14 +19,24 @@ classification:
   - 30C10
   - 52A10
 sources:
-- title: 'Erdős Problem #1047 (Goodman simple-roots example)'
+- title: On the convexity of the level curves of a polynomial
+  authors:
+  - A. W. Goodman
+  type: paper
+  id: https://doi.org/10.1090/S0002-9939-1966-0188408-3
+  location: Proc. Amer. Math. Soc. 17 (1966), 358-361, Section 3 (theorem on p. 361)
+  relationship: adapts
+  author_endorsement: not-contacted
+  note: Goodman gives a simple-root quartic with a nonconvex component of an open sublevel set.
+    The Lean theorem uses a different monic quartic with four distinct roots and proves that its
+    closed sublevel set at a positive threshold has four components, including a nonconvex one.
+- title: 'Erdős Problem #1047'
   id: https://www.erdosproblems.com/1047
   type: web discussion
-  location: erdosproblems.com/1047; A. W. Goodman (1966), Proc. Amer. Math. Soc., pp. 358-361
-  relationship: independently-proves
+  relationship: background
   author_endorsement: not-contacted
-  note: Independently proves Erdos1047.erdos_1047.variants.goodman_simple_roots with an explicit degree-4
-    polynomial.
+  note: Records Grunsky's question about convexity of polynomial sublevel-set components and
+    summarizes Goodman's counterexamples.
 related_formalizations:
 - id: https://github.com/google-deepmind/formal-conjectures
   relationship: builds-on

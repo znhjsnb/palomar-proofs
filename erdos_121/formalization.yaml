@@ -16,16 +16,26 @@ classification:
   - 11B75
   - 11N99
 sources:
+- title: 'On Product Representations of Powers, I'
+  authors:
+  - Paul Erdős
+  - András Sárközy
+  - Vera T. Sós
+  type: paper
+  id: https://doi.org/10.1016/0195-6698(95)90039-X
+  location: European Journal of Combinatorics 16 (1995), 567–588, Theorem 2
+  relationship: independently-proves
+  author_endorsement: not-contacted
+  note: The Lean theorem independently proves F_3(N) ~ N, the asymptotic consequence of the
+    bounds in Theorem 2 for sets with no square product of three distinct elements.
 - title: 'Erdős Problem 121'
   id: https://www.erdosproblems.com/121
   type: web discussion
   location: erdosproblems.com/121
-  relationship: independently-proves
+  relationship: background
   author_endorsement: not-contacted
-  note: The Lean formalization independently proves the asymptotic F_3(N) ~ N established by
-    P. Erdős, A. Sárközy, and V. T. Sós in "On Product Representations of Powers, I",
-    European Journal of Combinatorics 16 (1995), 567–588, Theorem 2.
-    https://doi.org/10.1016/0195-6698(95)90039-X
+  note: The problem page provides context for the broader question about F_k(N) for odd k
+    and records the known k = 3 result.
 related_formalizations:
 - id: https://github.com/google-deepmind/formal-conjectures
   relationship: builds-on

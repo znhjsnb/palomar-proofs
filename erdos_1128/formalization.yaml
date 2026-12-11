@@ -18,14 +18,25 @@ classification:
   - 03E05
   - 05D10
 sources:
-- title: Erdos Problem 1128 (Prikry-Mills Theorems)
-  id: https://www.erdosproblems.com/1128
-  type: web discussion
-  location: erdosproblems.com/1128; Prikry and Mills (1978, unpublished)
+- title: Some recent results about partitions of ω₁
+  authors:
+  - C. Mills
+  - Karel Prikry
+  type: preprint
+  location: Unpublished manuscript cited as reference 126 in Péter Komjáth's The Erdős–Hajnal Problem List
   relationship: independently-proves
   author_endorsement: not-contacted
-  note: Independently proves Erdos1128.erdos_1128.prikryMills, Erdos1128.erdos_1128.variants.prikryMills_explicit.
-    Bundles 2 theorems from FormalConjectures/ErdosProblems/1128.lean in a single submission.
+  note: The Lean theorems independently prove the 1978 Prikry–Mills counterexample, both for a set of
+    cardinality ℵ₁ and for the ordinals below ω₁. The 2-colouring has no monochromatic box with three
+    countably infinite factors.
+- title: Erdős Problem 1128
+  authors:
+  - Thomas F. Bloom
+  id: https://www.erdosproblems.com/1128
+  type: web discussion
+  relationship: background
+  author_endorsement: not-contacted
+  note: Records the original question of Erdős and Hajnal and credits Prikry and Mills with the negative answer.
 related_formalizations:
 - id: https://github.com/google-deepmind/formal-conjectures
   relationship: builds-on

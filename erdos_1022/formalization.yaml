@@ -16,13 +16,25 @@ classification:
   - 05C35
   - 05D10
 sources:
-- title: 'Erdos Problem 1022: Upper Threshold c < 2 for Property B Hypergraphs'
+- title: Hypergraph Colouring and Degeneracy
+  authors:
+  - David R. Wood
+  type: preprint
+  id: https://arxiv.org/abs/1310.2972
+  location: Theorem 3
+  relationship: independently-proves
+  author_endorsement: not-contacted
+  note: >
+    Wood's 2-degenerate, 3-chromatic uniform hypergraphs imply the c < 2 bound
+    in Erdos1022.erdos_1022.variants.lt_two. Lean proves the bound directly
+    with a tree construction.
+- title: 'Erdős Problem #1022'
   id: https://www.erdosproblems.com/1022
   type: web discussion
   location: erdosproblems.com/1022
-  relationship: independently-proves
+  relationship: background
   author_endorsement: not-contacted
-  note: Independently proves Erdos1022.erdos_1022.variants.lt_two.
+  note: Records the original Property B question and the discussion of counterexamples.
 related_formalizations:
 - id: https://github.com/google-deepmind/formal-conjectures
   relationship: builds-on

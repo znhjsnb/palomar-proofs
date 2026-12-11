@@ -16,13 +16,23 @@ classification:
   - 11B75
   - 11N99
 sources:
+- title: 'Irrationalité de la somme des inverses de certaines suites récurrentes'
+  authors:
+  - Richard André-Jeannin
+  type: paper
+  location: C. R. Acad. Sci. Paris Sér. I Math. 308 (1989), no. 19, 539–541
+  relationship: independently-proves
+  author_endorsement: not-contacted
+  note: The Lean theorem proves the paper's irrationality result for the sum of reciprocals
+    of the positive-index Fibonacci numbers.
 - title: 'Erdos Problem 267'
   id: https://www.erdosproblems.com/267
   type: web discussion
   location: erdosproblems.com/267
-  relationship: independently-proves
+  relationship: background
   author_endorsement: not-contacted
-  note: Independently proves Erdos267.erdos_267.variants.fibonacci_inverse_sum.
+  note: Provides context through the open problem on reciprocal sums over Fibonacci subsequences
+    and records the known irrationality of the full sum.
 related_formalizations:
 - id: https://github.com/google-deepmind/formal-conjectures
   relationship: builds-on

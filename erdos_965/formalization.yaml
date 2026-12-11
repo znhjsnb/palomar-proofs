@@ -19,13 +19,34 @@ classification:
   - 05C35
   - 05D10
 sources:
-- title: 'Erdos Problem 965: Generalization of Erdos-Szekeres / Sumset Variant'
+- title: A Certain 2-Coloring of the Reals
+  authors:
+  - Péter Komjáth
+  id: https://doi.org/10.14321/realanalexch.41.1.0227
+  type: paper
+  location: Corollary 2, Real Analysis Exchange 41(1), 2015/2016
+  relationship: adapts
+  author_endorsement: not-contacted
+  note: The Lean proof uses Komjáth's reduction from k-term sums to pair sums to rule out
+    monochromatic k-term sums on every uncountable subset of the reals for a single colouring.
+- title: Sums and Anti-Ramsey Colourings of ℝ
+  authors:
+  - Dániel T. Soukup
+  - William Weiss
+  id: https://danieltsoukup.github.io/academic/finset_colouring.pdf
+  type: preprint
+  location: Corollary 3.2
+  relationship: independently-proves
+  author_endorsement: not-contacted
+  note: Corollary 3.2 gives the two-colouring whose existence is equivalent to
+    Erdos965.erdos_965.variants.generalization.
+- title: Erdős Problem 965
   id: https://www.erdosproblems.com/965
   type: web discussion
   location: erdosproblems.com/965
-  relationship: independently-proves
+  relationship: background
   author_endorsement: not-contacted
-  note: Independently proves Erdos965.erdos_965.variants.generalization.
+  note: Provides the original question about monochromatic pairwise sums and context for the k-term variant.
 related_formalizations:
 - id: https://github.com/google-deepmind/formal-conjectures
   relationship: builds-on

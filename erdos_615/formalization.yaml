@@ -17,13 +17,22 @@ classification:
   - 05C35
   - 05D10
 sources:
-- title: 'Erdos Problem 615: Sudakov Ramsey-Type Independent Set Bound'
+- title: 'A few remarks on Ramsey–Turán-type problems'
+  authors:
+  - Benny Sudakov
+  type: paper
+  id: https://doi.org/10.1016/S0095-8956(02)00038-2
+  location: 'Theorem 3.1 and its K4 corollary, Journal of Combinatorial Theory, Series B 88 (2003), 99–106'
+  relationship: adapts
+  author_endorsement: not-contacted
+  note: Erdos615.erdos_615.variants.sudakov specializes Theorem 3.1 to K4 and expresses the subquadratic edge bound as an eventual inequality for every positive epsilon.
+- title: 'Erdős Problem 615'
   id: https://www.erdosproblems.com/615
   type: web discussion
   location: erdosproblems.com/615
-  relationship: independently-proves
+  relationship: background
   author_endorsement: not-contacted
-  note: Independently proves Erdos615.erdos_615.variants.sudakov.
+  note: Records the original Ramsey–Turán question and places Sudakov's upper bound in context.
 related_formalizations:
 - id: https://github.com/google-deepmind/formal-conjectures
   relationship: builds-on

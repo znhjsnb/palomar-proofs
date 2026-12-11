@@ -17,13 +17,27 @@ classification:
   - 05C35
   - 05C55
 sources:
-- title: 'Erdos Problem 579: EHSS Octahedron-Free Linear Independent Set (delta > 1/8)'
+- title: More results on Ramsey—Turán type problems
+  authors:
+  - Paul Erdős
+  - András Hajnal
+  - Vera T. Sós
+  - Endre Szemerédi
+  id: https://doi.org/10.1007/BF02579342
+  type: paper
+  location: Combinatorica 3(1), 69–81 (1983), Theorem 1 and the octahedron bound on p. 72
+  relationship: adapts
+  author_endorsement: not-contacted
+  note: The Lean theorem specializes Theorem 1 to the octahedron K_{2,2,2}, giving a linear
+    independent set in sufficiently large octahedron-free graphs with at least delta*n^2 edges
+    for each delta > 1/8.
+- title: Erdős Problem 579
   id: https://www.erdosproblems.com/579
   type: web discussion
-  location: erdosproblems.com/579; Erdos, Hajnal, Sos, and Szemeredi (1983), pp. 69-81
-  relationship: independently-proves
+  location: Problem 579
+  relationship: background
   author_endorsement: not-contacted
-  note: Independently proves Erdos579.erdos_579.variants.ehss_large_delta.
+  note: States the open problem for arbitrary positive delta and records the partial result for delta > 1/8.
 related_formalizations:
 - id: https://github.com/google-deepmind/formal-conjectures
   relationship: builds-on

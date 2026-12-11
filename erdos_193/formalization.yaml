@@ -16,13 +16,24 @@ classification:
   - 05C35
   - 05D10
 sources:
+- title: On certain sequences of lattice points
+  authors:
+  - Joseph L. Gerver
+  - L. Thomas Ramsey
+  id: https://msp.org/pjm/1979/83-2/pjm-v83-n2-p08-p.pdf
+  type: paper
+  location: Theorem 1 (Pacific Journal of Mathematics 83(2), 1979)
+  relationship: adapts
+  author_endorsement: not-contacted
+  note: Erdos193.erdos_193_z2 is the three-point consequence of the planar bound for infinite
+    walks that visit infinitely many distinct lattice points.
 - title: 'Erdos Problem 193: Collinear Points in Bounded-Step Walks in Z^2'
   id: https://www.erdosproblems.com/193
   type: web discussion
   location: erdosproblems.com/193
-  relationship: independently-proves
+  relationship: background
   author_endorsement: not-contacted
-  note: Independently proves Erdos193.erdos_193_z2.
+  note: The problem listing provides context for the collinearity question for bounded-step lattice walks.
 related_formalizations:
 - id: https://github.com/google-deepmind/formal-conjectures
   relationship: builds-on

@@ -18,13 +18,35 @@ classification:
   - 11K55
   - 28A75
 sources:
-- title: 'Erdos Problem 1195: Infinite-Measure Integer-Ratio-Free Set'
-  id: https://www.erdosproblems.com/1195
-  type: web discussion
-  location: erdosproblems.com/1195; Haight (1970), Szemeredi (1971)
+- title: A linear set of infinite measure with no two points having integral ratio
+  authors:
+  - J. A. Haight
+  type: paper
+  id: https://doi.org/10.1112/S0025579300002801
+  location: Mathematika 17(1) (1970), pp. 133–138
   relationship: independently-proves
   author_endorsement: not-contacted
-  note: Independently proves Erdos1195.erdos_1195.variants.exists_set.
+  note: >-
+    The Lean theorem independently proves Haight's existence result for a measurable set of
+    positive reals of infinite Lebesgue measure with no integer ratio between distinct elements.
+- title: On a problem of W. Schmidt
+  authors:
+  - Endre Szemerédi
+  type: paper
+  location: Studia Scientiarum Mathematicarum Hungarica 6 (1971), pp. 287–288
+  relationship: independently-proves
+  author_endorsement: not-contacted
+  note: >-
+    The Lean theorem independently proves the same existence result established by Szemerédi
+    in his solution to Schmidt's question.
+- title: 'Erdős Problem #1195'
+  id: https://www.erdosproblems.com/1195
+  type: web discussion
+  relationship: background
+  author_endorsement: not-contacted
+  note: >-
+    The problem page records the historical existence question and asks how fast the measure
+    of such a set below a given bound can grow.
 related_formalizations:
 - id: https://github.com/google-deepmind/formal-conjectures
   relationship: builds-on

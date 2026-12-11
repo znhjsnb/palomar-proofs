@@ -17,13 +17,37 @@ classification:
   - 05C35
   - 05D10
 sources:
-- title: 'Erdos Problem 88: Erdos-McKay Variant on Induced Subgraph Edge Counts'
+- title: Some of my favourite problems in various branches of combinatorics
+  authors:
+  - Paul Erdős
+  id: https://lematematiche.dmi.unict.it/index.php/lematematiche/article/view/587
+  type: paper
+  location: Le Matematiche 47(2), item 12, p. 234
+  relationship: independently-proves
+  author_endorsement: not-contacted
+  note: Erdős reports the joint result with Brendan McKay for graphs with a quadratic edge-density
+    lower bound. The Lean theorem independently proves the same logarithmic-squared edge-count
+    range from the clique and independence bounds alone.
+- title: Anticoncentration in Ramsey graphs and a proof of the Erdős-McKay conjecture
+  authors:
+  - Matthew Kwan
+  - Ashwin Sah
+  - Lisa Sauermann
+  - Mehtaab Sawhney
+  id: https://arxiv.org/abs/2208.02874
+  type: paper
+  location: Forum of Mathematics, Pi 11 (2023), e21, Theorem 1.1 and footnote 2
+  relationship: adapts
+  author_endorsement: not-contacted
+  note: The Lean statement follows by restricting the quadratic edge-count range deduced
+    in footnote 2 from Theorem 1.1 to a logarithmic-squared range.
+- title: Erdős Problems, Problem 88
   id: https://www.erdosproblems.com/88
   type: web discussion
   location: erdosproblems.com/88
-  relationship: independently-proves
+  relationship: background
   author_endorsement: not-contacted
-  note: Independently proves Erdos88.erdos_88.variants.erdos_mckay.
+  note: Provides the original conjecture and its context, including the earlier logarithmic-squared bound.
 related_formalizations:
 - id: https://github.com/google-deepmind/formal-conjectures
   relationship: builds-on

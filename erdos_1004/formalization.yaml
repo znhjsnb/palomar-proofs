@@ -16,13 +16,25 @@ classification:
   - 11B75
   - 11N99
 sources:
-- title: 'Erdos Problem 1004: Bound on Consecutive Distinct Totient Runs'
+- title: Some problems and results in number theory
+  authors:
+  - Paul Erdős
+  type: paper
+  id: https://www.renyi.hu/~p_erdos/1985-32.pdf
+  location: Number Theory and Combinatorics, Japan 1984 (1985), p. 67
+  relationship: adapts
+  author_endorsement: not-contacted
+  note: >-
+    Erdős announces a strict upper bound on distinct totient run lengths with exponent
+    constant 1, crediting joint work with Carl Pomerance and András Sárközy.
+    The Lean theorem gives a non-strict bound with some positive exponent constant.
+- title: 'Erdős Problem #1004'
   id: https://www.erdosproblems.com/1004
   type: web discussion
   location: erdosproblems.com/1004
-  relationship: independently-proves
+  relationship: background
   author_endorsement: not-contacted
-  note: Independently proves Erdos1004.erdos_1004.variants.le_of_isDistinctTotientRun.
+  note: States the open existence question about long runs of pairwise distinct totient values.
 related_formalizations:
 - id: https://github.com/google-deepmind/formal-conjectures
   relationship: builds-on

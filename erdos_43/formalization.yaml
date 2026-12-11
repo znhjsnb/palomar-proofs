@@ -19,13 +19,33 @@ classification:
   - 11B75
   - 11N99
 sources:
-- title: 'Erdos Problem 43 (Part II): Disjoint Difference Sidon Sets'
+- title: Negative answer to Erdős Problem 43, Part II
+  authors:
+  - Kevin Barreto
+  id: https://www.erdosproblems.com/forum/thread/43
+  type: web discussion
+  location: Barreto's solution post in the Erdős Problem 43 discussion
+  relationship: independently-proves
+  author_endorsement: not-contacted
+  note: Erdos43.erdos_43.parts.ii proves Barreto's negative answer that no fixed proportional
+    improvement holds for equal-sized Sidon sets with disjoint nonzero differences.
+- title: Solving a linear equation in a set of integers I
+  authors:
+  - Imre Z. Ruzsa
+  id: https://doi.org/10.4064/aa-65-3-259-282
+  type: paper
+  location: Acta Arithmetica 65 (1993), Theorem 4.4
+  relationship: adapts
+  author_endorsement: not-contacted
+  note: The Lean proof splits Ruzsa's modular Sidon set by parity and rescales each half to
+    obtain equal-sized Sidon sets with disjoint nonzero differences.
+- title: 'Erdős Problem #43'
   id: https://www.erdosproblems.com/43
   type: web discussion
   location: erdosproblems.com/43
-  relationship: independently-proves
+  relationship: background
   author_endorsement: not-contacted
-  note: Independently proves Erdos43.erdos_43.parts.ii.
+  note: Records the original question and gives context for the equal-size variant.
 related_formalizations:
 - id: https://github.com/google-deepmind/formal-conjectures
   relationship: builds-on

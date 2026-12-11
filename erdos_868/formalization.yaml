@@ -19,13 +19,25 @@ classification:
   - 11B75
   - 11N99
 sources:
-- title: 'Erdos Problem 868: Fixed-Epsilon Variant on Additive Bases'
+- title: Systems of distinct representatives and minimal bases in additive number theory
+  authors:
+  - Paul Erdős
+  - Melvyn B. Nathanson
+  type: paper
+  id: https://doi.org/10.1007/BFb0062704
+  location: Theorem 2, Number Theory, Carbondale 1979 (Lecture Notes in Mathematics 751)
+  relationship: independently-proves
+  author_endorsement: not-contacted
+  note: The Lean fixed-ε theorem proves the same logarithmic criterion for a minimal
+    asymptotic subbasis of order two, counting two-term representations up to order.
+- title: 'Erdős Problem #868'
   id: https://www.erdosproblems.com/868
   type: web discussion
   location: erdosproblems.com/868
-  relationship: independently-proves
+  relationship: background
   author_endorsement: not-contacted
-  note: Independently proves Erdos868.erdos_868.variants.fixed_ε.
+  note: States the broader problem about the existence of minimal asymptotic subbases
+    of order two and provides context for the fixed-ε variant.
 related_formalizations:
 - id: https://github.com/google-deepmind/formal-conjectures
   relationship: builds-on

@@ -16,14 +16,38 @@ classification:
   - 05C35
   - 05D10
 sources:
-- title: 'Erdos Problem 750: Infinite Chromatic Number Graphs with High-Bipartite Subgraphs'
+- title: On chromatic graphs
+  authors:
+  - Paul Erdős
+  - András Hajnal
+  id: https://users.renyi.hu/~p_erdos/1967-07.pdf
+  type: paper
+  location: Matematikai Lapok 18 (1967), 1–4, ordered-pair construction on p. 3
+  relationship: independently-proves
+  author_endorsement: not-contacted
+  note: Erdos750.erdos_750.variants.c_gt_quarter proves the infinite-chromatic case of the
+    ordered-pair construction's independence bound, written as at least (1/2 - c)m for c > 1/4.
+- title: On almost bipartite large chromatic graphs
+  authors:
+  - Paul Erdős
+  - András Hajnal
+  - Endre Szemerédi
+  id: https://www.renyi.hu/~p_erdos/1982-11.pdf
+  type: paper
+  location: Theory and Practice of Combinatorics, Annals of Discrete Mathematics 12 (1982), 117–123, Section 2, Theorem 1
+  relationship: adapts
+  author_endorsement: not-contacted
+  note: Erdos750.erdos_750.variants.epsilon proves the independent-set consequence of Theorem 1.
+    With the paper's error parameter set to twice the Lean parameter, the larger part of the induced
+    bipartite subgraph gives an independent set of size at least m/2 - εm.
+- title: 'Erdős Problem #750'
   id: https://www.erdosproblems.com/750
   type: web discussion
   location: erdosproblems.com/750
-  relationship: independently-proves
+  relationship: background
   author_endorsement: not-contacted
-  note: Independently proves Erdos750.erdos_750.variants.c_gt_quarter, Erdos750.erdos_750.variants.epsilon.
-    Bundles 2 theorems from FormalConjectures/ErdosProblems/750.lean in a single submission.
+  note: States the open problem for an arbitrary function f(m) tending to infinity and gives historical
+    context for the two linear-error variants.
 related_formalizations:
 - id: https://github.com/google-deepmind/formal-conjectures
   relationship: builds-on

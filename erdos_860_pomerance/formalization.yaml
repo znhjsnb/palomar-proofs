@@ -16,13 +16,35 @@ classification:
   - 11B75
   - 11N99
 sources:
-- title: 'Erdos Problem 860: Erdos-Pomerance Prime-Covering Interval Upper Bound'
+- title: Matching the natural numbers up to n with distinct multiples in another interval
+  authors:
+  - Paul Erdős
+  - Carl Pomerance
+  type: paper
+  id: https://www.renyi.hu/~p_erdos/1980-13.pdf
+  location: Section 6, equation (20), Indagationes Mathematicae 42 (1980)
+  relationship: independently-proves
+  author_endorsement: not-contacted
+  note: >-
+    Erdos860.erdos_860.variants.erdos_pomerance_upper proves the same
+    O(n^(3/2) / sqrt(log n)) bound for matching primes up to n to distinct
+    multiples. Lean uses open intervals, which costs at most one extra unit of length.
+- title: Some of my forgotten problems in number theory
+  authors:
+  - Paul Erdős
+  type: paper
+  id: https://hrj.episciences.org/125/pdf
+  location: Section 1, Hardy-Ramanujan Journal 15 (1992)
+  relationship: background
+  author_endorsement: not-contacted
+  note: Restates the joint upper bound and discusses related bounds for prime matchings.
+- title: Erdős Problem 860
   id: https://www.erdosproblems.com/860
   type: web discussion
   location: erdosproblems.com/860
-  relationship: independently-proves
+  relationship: background
   author_endorsement: not-contacted
-  note: Independently proves Erdos860.erdos_860.variants.erdos_pomerance_upper.
+  note: States the open problem of estimating h(n) and summarizes the known bounds.
 related_formalizations:
 - id: https://github.com/google-deepmind/formal-conjectures
   relationship: builds-on

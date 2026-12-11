@@ -19,14 +19,25 @@ classification:
   - 05C35
   - 11B30
 sources:
-- title: 'Erdős Problem #808 (Positive integers variant)'
+- title: Sums, products, and ratios along the edges of a graph
+  authors:
+  - Noga Alon
+  - Imre Ruzsa
+  - József Solymosi
+  id: https://doi.org/10.5565/PUBLMAT6412006
+  type: paper
+  location: Theorem 3, Publicacions Matemàtiques 64(1) (2020), 143–155
+  relationship: adapts
+  author_endorsement: not-contacted
+  note: Erdos808.erdos_808.variants.positive proves the positive-integer disproof implied by
+    Theorem 3, whose construction gives arbitrarily large graphs with enough edges to violate
+    the conjectured bound on the maximum of the edge sumset and product set sizes.
+- title: 'Erdős Problem #808'
   id: https://www.erdosproblems.com/808
   type: web discussion
-  location: erdosproblems.com/808; Alon, Ruzsa, and Solymosi (2020), Theorem 3
-  relationship: independently-proves
+  relationship: background
   author_endorsement: not-contacted
-  note: Independently proves the disproof Erdos808.erdos_808.variants.positive for positive integer vertex
-    labels.
+  note: States the graph sum-product problem and gives context for the positive-integer disproof.
 related_formalizations:
 - id: https://github.com/google-deepmind/formal-conjectures
   relationship: builds-on

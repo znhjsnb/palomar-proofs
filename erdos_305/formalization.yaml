@@ -16,13 +16,24 @@ classification:
   - 11B75
   - 11N99
 sources:
-- title: 'Erdos Problem 305: Bleicher-Erdos Egyptian Fraction Denominator Bound'
+- title: Denominators of Egyptian Fractions II
+  authors:
+  - Michael N. Bleicher
+  - Paul Erdős
+  type: paper
+  id: https://combinatorica.hu/~p_erdos/1976-10.pdf
+  location: Theorem 1, Illinois Journal of Mathematics 20 (1976), 598-613
+  relationship: adapts
+  author_endorsement: not-contacted
+  note: The Lean theorem gives the eventual bound Dmax(b) <= C * b * (log b)^2,
+    which follows from Theorem 1 by bounding its multiplier by an absolute constant.
+- title: Erdős Problem 305
   id: https://www.erdosproblems.com/305
   type: web discussion
   location: erdosproblems.com/305
-  relationship: independently-proves
+  relationship: background
   author_endorsement: not-contacted
-  note: Independently proves Erdos305.erdos_305.variants.bleicher_erdos.
+  note: Provides the original problem statement and context for bounds on Egyptian fraction denominators.
 related_formalizations:
 - id: https://github.com/google-deepmind/formal-conjectures
   relationship: builds-on

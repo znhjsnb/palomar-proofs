@@ -16,8 +16,8 @@ classification:
   - math.NT
   - math.AC
   msc2020:
-  - 11D41
-  - 12E05
+  - '11D41'
+  - '12E05'
 sources:
 - title: Perfect cuboids and irreducible polynomials (Sharipov, 2011)
   id: https://arxiv.org/abs/1108.5348

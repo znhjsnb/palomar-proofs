@@ -15,8 +15,8 @@ classification:
   - math.LO
   - math.CO
   msc2020:
-  - 03E05
-  - 05D10
+  - '03E05'
+  - '05D10'
 sources:
 - title: Some recent results about partitions of ω₁
   authors:

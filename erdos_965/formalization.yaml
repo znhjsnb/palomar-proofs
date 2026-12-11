@@ -14,10 +14,10 @@ classification:
   - math.LO
   - math.CO
   msc2020:
-  - 03E05
-  - 03E10
-  - 05C35
-  - 05D10
+  - '03E05'
+  - '03E10'
+  - '05C35'
+  - '05D10'
 sources:
 - title: A Certain 2-Coloring of the Reals
   authors:
